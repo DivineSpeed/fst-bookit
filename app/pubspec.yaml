@@ -70,6 +70,7 @@ flutter:
     - assets/
     - assets/fonts/Montserrat/
     - assets/fonts/OpenSans/
+    - assets/images/
     - assets/images/splash/
 
   # An image asset can refer to one or more resolution-specific "variants", see
