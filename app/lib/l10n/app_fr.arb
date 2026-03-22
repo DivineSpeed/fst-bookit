@@ -1,3 +1,27 @@
 {
-    "@@locale": "fr"
+    "@@locale": "fr",
+    "onboarding_appTitle": "FST-BookIT",
+    "@onboarding_appTitle": {
+        "description": "Application title displayed in the onboarding screen AppBar"
+    },
+    "onboarding_heading": "Réservation Facile de Salles et d'Équipements",
+    "@onboarding_heading": {
+        "description": "Main heading on the onboarding screen"
+    },
+    "onboarding_subtitle": "Trouvez et réservez instantanément les salles de classe et équipements disponibles.",
+    "@onboarding_subtitle": {
+        "description": "Subtitle description on the onboarding screen"
+    },
+    "onboarding_ctaButton": "Commencer",
+    "@onboarding_ctaButton": {
+        "description": "Call-to-action button text on the onboarding screen"
+    },
+    "langEnglish": "Anglais",
+    "@langEnglish": {
+        "description": "English language label in the language selection dropdown"
+    },
+    "langFrench": "Français",
+    "@langFrench": {
+        "description": "French language label in the language selection dropdown"
+    }
 }

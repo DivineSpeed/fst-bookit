@@ -1,12 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
+import 'config/app_config.dart';
+import 'data/repositories/locale_repository.dart';
+import 'data/services/locale_service.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
 import 'ui/core/theme/app_fonts.dart';
 import 'ui/core/theme/text_theme_builder.dart';
 import 'ui/core/theme/theme.dart';
+import 'ui/onboarding/view_model/onboarding_view_model.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize AppConfig (SharedPreferences)
+  await AppConfig.init();
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
   runApp(const MyApp());
 }
 
@@ -15,8 +31,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = View.of(context).platformDispatcher.platformBrightness;
-
     TextTheme textTheme = createTextTheme(
       context: context,
       displayFontFamily: AppFonts.displayFont,
@@ -25,12 +39,28 @@ class MyApp extends StatelessWidget {
 
     MaterialTheme theme = MaterialTheme(textTheme);
 
-    return MaterialApp.router(
-      title: 'FST BookIT',
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: brightness == Brightness.light ? theme.light() : theme.dark(),
-      routerConfig: router,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<OnboardingViewModel>(
+          create: (_) => OnboardingViewModel(
+            LocaleRepository(localeService: LocaleService()),
+          ),
+        ),
+      ],
+      child: Consumer<OnboardingViewModel>(
+        builder: (context, onboardingVM, _) {
+          return MaterialApp.router(
+            title: 'FST BookIT',
+            locale: onboardingVM.currentLocale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            themeMode: ThemeMode.light,
+            theme: theme.light(),
+            darkTheme: theme.dark(),
+            routerConfig: router,
+          );
+        },
+      ),
     );
   }
 }

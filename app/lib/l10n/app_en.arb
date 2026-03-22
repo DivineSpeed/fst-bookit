@@ -1,4 +1,27 @@
 {
-    "@@locale": "en"
-
+    "@@locale": "en",
+    "onboarding_appTitle": "FST-BookIT",
+    "@onboarding_appTitle": {
+        "description": "Application title displayed in the onboarding screen AppBar"
+    },
+    "onboarding_heading": "Effortless Room & Gear Booking",
+    "@onboarding_heading": {
+        "description": "Main heading on the onboarding screen"
+    },
+    "onboarding_subtitle": "Instantly find and reserve available classrooms and equipments.",
+    "@onboarding_subtitle": {
+        "description": "Subtitle description on the onboarding screen"
+    },
+    "onboarding_ctaButton": "Get Started",
+    "@onboarding_ctaButton": {
+        "description": "Call-to-action button text on the onboarding screen"
+    },
+    "langEnglish": "English",
+    "@langEnglish": {
+        "description": "English language label in the language selection dropdown"
+    },
+    "langFrench": "French",
+    "@langFrench": {
+        "description": "French language label in the language selection dropdown"
+    }
 }

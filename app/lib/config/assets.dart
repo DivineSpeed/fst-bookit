@@ -1,0 +1,10 @@
+/// Assets configuration class for managing app assets.
+///
+/// This class contains string constants for all asset paths used throughout the app.
+/// Use this class to reference assets consistently and avoid hardcoding paths.
+class Assets {
+  Assets._();
+
+  /// Path to the onboarding image asset.
+  static const String onboardingImg = 'assets/images/onboarding_img.png';
+}
