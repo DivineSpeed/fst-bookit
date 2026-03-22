@@ -49,3 +49,7 @@ lib/l10n/app_localizations*.dart
 
 # Environment configuration files
 env.json
+
+# Freezed generated files
+*.freezed.dart
+*.g.dart
