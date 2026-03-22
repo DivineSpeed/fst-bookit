@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'config/app_config.dart';
 import 'data/repositories/locale_repository.dart';
 import 'data/services/locale_service.dart';
+import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
 import 'ui/core/theme/app_fonts.dart';
@@ -14,6 +16,7 @@ import 'ui/onboarding/view_model/onboarding_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Initialize AppConfig (SharedPreferences)
   await AppConfig.init();
