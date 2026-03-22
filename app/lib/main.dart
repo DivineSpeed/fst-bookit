@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
-import 'data/repository/locale_repository.dart';
+import 'data/repositories/locale_repository.dart';
 import 'data/services/locale_service.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
