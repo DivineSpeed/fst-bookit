@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../data/repository/locale_repository.dart';
+import '../../../data/repositories/locale_repository.dart';
 
 /// ViewModel for managing app locale using ChangeNotifier.
 /// Exposes the current locale and provides methods to change it.
