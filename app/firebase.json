@@ -1,0 +1,22 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "fst-bookit",
+                    "appId": "1:591931648757:android:829a99f5f333f3f5d9b3bc",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "fst-bookit",
+                    "configurations": {
+                        "android": "1:591931648757:android:829a99f5f333f3f5d9b3bc",
+                        "ios": "1:591931648757:ios:2e20d1fc438bd369d9b3bc"
+                    }
+                }
+            }
+        }
+    }
+}
