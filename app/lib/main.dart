@@ -31,8 +31,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = View.of(context).platformDispatcher.platformBrightness;
-
     TextTheme textTheme = createTextTheme(
       context: context,
       displayFontFamily: AppFonts.displayFont,
@@ -56,9 +54,9 @@ class MyApp extends StatelessWidget {
             locale: onboardingVM.currentLocale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            theme: brightness == Brightness.light
-                ? theme.light()
-                : theme.dark(),
+            themeMode: ThemeMode.light,
+            theme: theme.light(),
+            darkTheme: theme.dark(),
             routerConfig: router,
           );
         },
