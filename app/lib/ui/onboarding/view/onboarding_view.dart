@@ -4,12 +4,38 @@ import 'package:provider/provider.dart';
 import '../../../config/assets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/shared/custom_app_bar.dart';
+import '../../core/animations/fade_animation.dart';
+import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../view_model/onboarding_view_model.dart';
 
-class OnboardingView extends StatelessWidget {
+class OnboardingView extends StatefulWidget {
   static String routeName = '/onboarding';
 
   const OnboardingView({super.key});
+
+  @override
+  State<OnboardingView> createState() => _OnboardingViewState();
+}
+
+class _OnboardingViewState extends State<OnboardingView>
+    with TickerProviderStateMixin {
+  late AnimationController _animationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 3500),
+      vsync: this,
+    );
+    _animationController.forward();
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,36 +58,53 @@ class OnboardingView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 32,
               children: [
-                Image.asset(Assets.onboardingImg, fit: BoxFit.cover),
-                Text(
-                  l10n.onboarding_heading,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                FadeAnimation(
+                  animationController: _animationController,
+                  index: 0,
+                  animationDuration: 0.6,
+                  child: Image.asset(Assets.onboardingImg, fit: BoxFit.cover),
                 ),
-                Text(
-                  l10n.onboarding_subtitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                FilledButton.icon(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 32,
-                      vertical: 16,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
+                StaggeredFadeSlideAnimation(
+                  animationController: _animationController,
+                  index: 1,
+                  child: Text(
+                    l10n.onboarding_heading,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  icon: const Icon(Icons.arrow_forward, color: Colors.white),
-                  label: Text(
-                    l10n.onboarding_ctaButton,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                ),
+                StaggeredFadeSlideAnimation(
+                  animationController: _animationController,
+                  index: 2,
+                  child: Text(
+                    l10n.onboarding_subtitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                StaggeredFadeSlideAnimation(
+                  animationController: _animationController,
+                  index: 3,
+                  child: FilledButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 32,
+                        vertical: 16,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    icon: const Icon(Icons.arrow_forward, color: Colors.white),
+                    label: Text(
+                      l10n.onboarding_ctaButton,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
