@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "591931648757",
+    "project_id": "fst-bookit",
+    "storage_bucket": "fst-bookit.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591931648757:android:829a99f5f333f3f5d9b3bc",
+        "android_client_info": {
+          "package_name": "app.fstbookit.fst_book_it"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzCklovfDMQ-IPjOmkOI1H1toB7vEZlEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
