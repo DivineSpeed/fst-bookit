@@ -7,4 +7,7 @@ class Assets {
 
   /// Path to the onboarding image asset.
   static const String onboardingImg = 'assets/images/onboarding_img.png';
+
+  /// Path to the Google logo asset.
+  static const String googleLogo = 'assets/images/google.png';
 }
