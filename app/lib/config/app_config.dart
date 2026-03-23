@@ -24,4 +24,25 @@ class AppConfig {
   static void reset() {
     _sharedPreferences = null;
   }
+
+  /// Cloudinary cloud name
+  static const String cloudName = String.fromEnvironment(
+    'CLOUDINARY_CLOUD_NAME',
+  );
+
+  /// Cloudinary API key
+  static const String cloudinaryApiKey = String.fromEnvironment(
+    'CLOUDINARY_API_KEY',
+  );
+
+  /// Cloudinary API secret
+  static const String cloudinaryApiSecret = String.fromEnvironment(
+    'CLOUDINARY_API_SECRET',
+  );
+
+  /// Cloudinary unsigned upload preset
+  static const String uploadPreset = 'default';
+
+  /// Folder where profile images will be stored
+  static const String profileImagesFolder = 'fst_book_it/profile_images';
 }
