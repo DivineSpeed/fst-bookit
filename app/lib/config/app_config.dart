@@ -3,6 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Central configuration for app-wide dependencies.
 /// Initializes SharedPreferences once and provides it to services.
 class AppConfig {
+  // Private constructor to prevent instantiation
+  AppConfig._();
+
+  /// SharedPreferences instance, initialized once at app startup
   static SharedPreferences? _sharedPreferences;
 
   /// Initialize SharedPreferences.
