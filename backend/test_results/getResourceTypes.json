@@ -1,0 +1,29 @@
+{
+    "success": true,
+    "data": [
+        {
+            "_id": "69c0df6f3d8919faf1a07203",
+            "name": "Room",
+            "description": null,
+            "icon": null,
+            "customFields": [
+                {
+                    "fieldName": "capacity",
+                    "label": "Capacity",
+                    "fieldType": "number",
+                    "required": true,
+                    "enumValues": [],
+                    "defaultValue": null
+                }
+            ],
+            "createdAt": "2026-03-23T06:36:31.419Z",
+            "updatedAt": "2026-03-23T06:36:31.419Z"
+        }
+    ],
+    "pagination": {
+        "page": 1,
+        "limit": 10,
+        "totalDocs": 1,
+        "totalPages": 1
+    }
+}

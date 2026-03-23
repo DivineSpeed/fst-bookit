@@ -1,0 +1,60 @@
+import express from 'express';
+import admin from '../config/firebase.js';
+import User from '../models/user.js';
+import { authMiddleware } from '../middlewares/auth.js';
+import asyncHandler from '../utils/asyncHandler.js';
+import ApiError from '../utils/ApiError.js';
+
+const router = express.Router();
+
+/**
+ * POST /api/auth/sync
+ * Called after Firebase login on the Flutter side.
+ * Creates the MongoDB user if it doesn't exist yet, or returns the existing one.
+ *
+ * Headers: Authorization: Bearer <Firebase ID Token>
+ * Body:    { name, role } — role is only used on first sync (account creation)
+ */
+router.post('/sync', asyncHandler(async (req, res) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    throw new ApiError(401, 'No token provided');
+  }
+
+  const token = authHeader.split('Bearer ')[1];
+  const decodedToken = await admin.auth().verifyIdToken(token);
+
+  // Check if user already exists in MongoDB
+  let user = await User.findOne({ firebaseUid: decodedToken.uid });
+
+  if (user) {
+    return res.json({ success: true, message: 'User already synced', data: user });
+  }
+
+  // Create new user in MongoDB
+  const { name, role } = req.body;
+
+  if (!name || !role) {
+    throw new ApiError(400, 'Name and role are required for new users');
+  }
+
+  user = await User.create({
+    firebaseUid: decodedToken.uid,
+    name,
+    email: decodedToken.email,
+    role,
+  });
+
+  res.status(201).json({ success: true, message: 'User created', data: user });
+}));
+
+/**
+ * GET /api/auth/me
+ * Returns the current authenticated user's profile.
+ */
+router.get('/me', authMiddleware, asyncHandler(async (req, res) => {
+  res.json({ success: true, data: req.user });
+}));
+
+export default router;

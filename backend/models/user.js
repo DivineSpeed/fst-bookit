@@ -1,7 +1,13 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
  
 const userSchema = new mongoose.Schema(
   {
+    firebaseUid: {
+      type: String,
+      required: true,
+      unique: true,
+      // The Firebase Auth UID — links this MongoDB user to their Firebase identity
+    },
     name: {
       type: String,
       required: true,
@@ -14,15 +20,10 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    password: {
-      type: String,
-      required: true,
-      // Hash with bcrypt before saving
-    },
     role: {
       type: String,
       enum: ['admin', 'teacher', 'club'],
-      default: 'admin',
+      required: true,
     },
     profileImage: {
       type: String, // URL or file path
@@ -32,4 +33,4 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
  
-module.exports = mongoose.model('User', userSchema);
+export default mongoose.model('User', userSchema);

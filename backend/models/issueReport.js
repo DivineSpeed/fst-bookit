@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const issueReportSchema = new mongoose.Schema(
   {
@@ -35,4 +35,4 @@ const issueReportSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('IssueReport', issueReportSchema);
+export default mongoose.model('IssueReport', issueReportSchema);

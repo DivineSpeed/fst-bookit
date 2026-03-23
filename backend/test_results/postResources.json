@@ -1,0 +1,35 @@
+{
+    "success": true,
+    "data": {
+        "name": "Room B201",
+        "resourceType": {
+            "_id": "69c0df6f3d8919faf1a07203",
+            "name": "Room",
+            "description": null,
+            "icon": null,
+            "customFields": [
+                {
+                    "fieldName": "capacity",
+                    "label": "Capacity",
+                    "fieldType": "number",
+                    "required": true,
+                    "enumValues": [],
+                    "defaultValue": null
+                }
+            ],
+            "createdAt": "2026-03-23T06:36:31.419Z",
+            "updatedAt": "2026-03-23T06:36:31.419Z",
+            "__v": 0
+        },
+        "status": "available",
+        "customFieldValues": {
+            "capacity": 30
+        },
+        "location": null,
+        "image": "https://res.cloudinary.com/dooqylvar/image/upload/v1774248337/fst-bookit/resources/ql88vyif1lgxakrtpmh2.jpg",
+        "_id": "69c0e19004a7b33553d2a2b1",
+        "createdAt": "2026-03-23T06:45:36.067Z",
+        "updatedAt": "2026-03-23T06:45:36.067Z",
+        "__v": 0
+    }
+}

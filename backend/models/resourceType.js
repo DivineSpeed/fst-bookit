@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const customFieldSchema = new mongoose.Schema(
   {
@@ -59,4 +59,4 @@ const resourceTypeSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('ResourceType', resourceTypeSchema);
+export default mongoose.model('ResourceType', resourceTypeSchema);

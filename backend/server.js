@@ -2,6 +2,10 @@ import express from 'express';
 import 'dotenv/config'
 import cors from 'cors'
 import connectDB from './config/db.js'
+import authRoutes from './routes/authRoutes.js'
+import resourceTypeRoutes from './routes/resourceTypeRoutes.js'
+import resourceRoutes from './routes/resourceRoutes.js'
+import errorHandler from './middlewares/errorHandler.js'
 
 const app = express()
 
@@ -13,6 +17,12 @@ app.use(express.json())
 
 //Routes
 app.get('/', (req, res)=> res.send("API is Working!"))
+app.use('/api/auth', authRoutes)
+app.use('/api/resource-types', resourceTypeRoutes)
+app.use('/api/resources', resourceRoutes)
+
+// Error handler — must be registered LAST, after all routes
+app.use(errorHandler)
 
 
 const PORT = process.env.PORT || 3000;
