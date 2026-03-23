@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema(
       type: String, // URL or file path
       default: null,
     },
+    onesignalPlayerId: {
+      type: String, // OneSignal player ID for push notifications
+      default: null,
+    },
   },
   { timestamps: true }
 );

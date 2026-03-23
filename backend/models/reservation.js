@@ -42,8 +42,16 @@ const reservationSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    adminNote: {
+      type: String,
+      default: null,
+      // Reason for rejection or approval note
+    },
   },
   { timestamps: true }
 );
+
+// Index for efficient time-slot overlap queries
+reservationSchema.index({ resource: 1, startTime: 1, endTime: 1 });
 
 export default mongoose.model('Reservation', reservationSchema);
