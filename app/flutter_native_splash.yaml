@@ -28,7 +28,7 @@ flutter_native_splash:
   # ios: false
   # web: false
   
-  color: "#7C3AED"  
+  color: "#342158"  
   image: "assets/images/splash/splash.png"
   # image alignment (default center if not specified, or speccified something else):
   android_gravity: center 
@@ -42,7 +42,7 @@ flutter_native_splash:
   #! ANDROID 12+ configuration:
   android_12:
     # background color
-    color: "#7C3AED"  
+    color: "#342158"  
     # color_dark: "#042a49"
 
     # center-logo
