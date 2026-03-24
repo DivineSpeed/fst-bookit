@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:fst_book_it/ui/language/view/language_view.dart';
 
 import '../../../l10n/app_localizations.dart';
-import 'language_selector_button.dart';
 
 /// A reusable AppBar widget with integrated language selector.
 /// Used across screens that need localization support.
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  /// Callback when language is selected.
-  final Function(Locale locale) onLanguageSelected;
-
   /// Whether to center the title. Defaults to true.
   final bool centerTitle;
 
   const CustomAppBar({
-    required this.onLanguageSelected,
     this.centerTitle = true,
     super.key,
   });
@@ -29,7 +25,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: Theme.of(context).colorScheme.primary,
         fontWeight: FontWeight.bold,
       ),
-      actions: [LanguageSelectorButton(onLanguageSelected: onLanguageSelected)],
+      actions: [LanguageSelectorButton()],
     );
   }
 
