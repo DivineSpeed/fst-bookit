@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:fst_book_it/config/app_config.dart';
+import 'package:fst_book_it/ui/login/view/login_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../../../config/assets.dart';
 import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/email_validator.dart';
@@ -16,6 +16,7 @@ import '../../../utils/password_validator.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/account_prompt_row.dart';
+import '../../core/shared/continue_with_google_button.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../core/shared/divider_with_text.dart';
 import '../view_model/sign_up_view_model.dart';
@@ -344,21 +345,7 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
                         index: 7,
                         child: SizedBox(
                           width: double.infinity,
-                          child: FilledButton.icon(
-                            onPressed: () {},
-                            style: FilledButton.styleFrom(
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.secondaryContainer,
-                            ),
-                            icon: Image.asset(
-                              Assets.googleLogo,
-                              height: 24,
-                              width: 24,
-                              color: Colors.white,
-                            ),
-                            label: Text(l10n.signUpContinueWithGoogle),
-                          ),
+                          child: ContinueWithGoogleButton(onPressed: () {}),
                         ),
                       ),
                       StaggeredFadeSlideAnimation(
@@ -367,7 +354,9 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
                         child: AccountPromptRow(
                           promptText: l10n.signUpAlreadyHaveAccount,
                           actionText: l10n.signUpLogIn,
-                          onActionPressed: () {},
+                          onActionPressed: () {
+                            context.go(LoginView.routeName);
+                          },
                         ),
                       ),
                     ],
