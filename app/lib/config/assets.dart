@@ -5,6 +5,9 @@
 class Assets {
   Assets._();
 
+  /// Path to the splash screen image asset.
+  static const String splashImg = 'assets/images/splash/splash.png';
+
   /// Path to the onboarding image asset.
   static const String onboardingImg = 'assets/images/onboarding_img.png';
 
