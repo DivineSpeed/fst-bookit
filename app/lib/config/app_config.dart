@@ -45,8 +45,16 @@ class AppConfig {
   );
 
   /// Cloudinary unsigned upload preset
-  static const String uploadPreset = 'default';
+  static const String uploadPreset = 'fst_book_it';
 
   /// Folder where profile images will be stored
   static const String profileImagesFolder = 'fst_book_it/profile_images';
+
+  /// List of valid email domains for user authentication
+  /// - Teachers: @fst.utm.tn
+  /// - Students: @etudiant-fst.utm.tn
+  static const List<String> validEmailDomains = [
+    'fst.utm.tn',
+    'etudiant-fst.utm.tn',
+  ];
 }
