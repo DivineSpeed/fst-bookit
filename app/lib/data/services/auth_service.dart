@@ -17,6 +17,19 @@ class AuthService {
     );
   }
 
+  /// Log in an existing user with email and password.
+  /// Returns the UserCredential on successful login.
+  /// Throws an exception if login fails.
+  Future<UserCredential> logIn({
+    required String email,
+    required String password,
+  }) async {
+    return await _auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  }
+
   /// Log out the currently authenticated user.
   Future<void> logOut() async {
     await _auth.signOut();
