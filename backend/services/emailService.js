@@ -73,7 +73,7 @@ export const sendBulkEmail = async (recipients, subject, html) => {
 };
 
 /**
- * Builds a nicely formatted HTML email for a room reservation notification.
+ * Builds a premium HTML email for a room reservation notification.
  *
  * @param {object} params
  * @param {string} params.resourceName  - e.g. "Room B201"
@@ -88,24 +88,169 @@ export const sendBulkEmail = async (recipients, subject, html) => {
 export const buildReservationEmailHtml = ({ resourceName, reservedBy, purpose, startTime, endTime, section, club }) => {
   const start = new Date(startTime).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
   const end = new Date(endTime).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
-  const target = section ? `Section: ${section}` : `Club: ${club}`;
+  const target = section ? `Section ${section}` : `Club ${club}`;
+  const year = new Date().getFullYear();
 
   return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-      <div style="background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 20px; border-radius: 10px 10px 0 0; color: white;">
-        <h1 style="margin: 0; font-size: 22px;">📚 FST BookIT — Room Reservation</h1>
-      </div>
-      <div style="background: #f8f9fa; padding: 20px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 10px 10px;">
-        <p style="font-size: 16px; color: #333;">A room has been reserved for your <strong>${target}</strong>:</p>
-        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
-          <tr><td style="padding: 8px; color: #666; width: 120px;">Room</td><td style="padding: 8px; font-weight: bold;">${resourceName}</td></tr>
-          <tr style="background: #fff;"><td style="padding: 8px; color: #666;">Reserved by</td><td style="padding: 8px;">${reservedBy}</td></tr>
-          <tr><td style="padding: 8px; color: #666;">Purpose</td><td style="padding: 8px;">${purpose || 'N/A'}</td></tr>
-          <tr style="background: #fff;"><td style="padding: 8px; color: #666;">Start</td><td style="padding: 8px;">${start}</td></tr>
-          <tr><td style="padding: 8px; color: #666;">End</td><td style="padding: 8px;">${end}</td></tr>
-        </table>
-        <p style="font-size: 13px; color: #999; margin-top: 20px;">This is an automated message from FST BookIT. Please do not reply.</p>
-      </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#f0f2f5;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+
+  <!-- Outer wrapper -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f2f5;padding:32px 16px;">
+    <tr><td align="center">
+
+      <!-- Email card -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#0d47a1 0%,#1565c0 40%,#00acc1 100%);padding:32px 36px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+              <tr>
+                <td width="40" valign="middle">
+                  <span style="font-size:32px;">📚</span>
+                </td>
+                <td style="padding-left:14px;" valign="middle">
+                  <h1 style="margin:0;font-size:22px;font-weight:700;color:#ffffff;letter-spacing:0.5px;">FST BookIT</h1>
+                  <p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.8);font-weight:400;">Room Reservation Notification</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="background-color:#ffffff;padding:36px;">
+
+            <!-- Badge -->
+            <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+              <tr>
+                <td style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:24px;padding:8px 18px;">
+                  <span style="font-size:13px;font-weight:600;color:#2e7d32;">✅ Reservation Confirmed</span>
+                </td>
+              </tr>
+            </table>
+
+            <p style="font-size:16px;color:#333333;margin:0 0 8px;line-height:1.6;">
+              A room has been booked for <strong style="color:#0d47a1;">${target}</strong>.
+              Here are the details:
+            </p>
+
+            <!-- Details card -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;border:1px solid #e8edf2;margin:20px 0;">
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #e8edf2;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="28" valign="top" style="padding-top:2px;">
+                        <span style="font-size:18px;">🏫</span>
+                      </td>
+                      <td style="padding-left:12px;">
+                        <p style="margin:0;font-size:12px;font-weight:600;color:#90a4ae;text-transform:uppercase;letter-spacing:0.8px;">Room</p>
+                        <p style="margin:4px 0 0;font-size:16px;font-weight:700;color:#1a237e;">${resourceName}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #e8edf2;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="28" valign="top" style="padding-top:2px;">
+                        <span style="font-size:18px;">👤</span>
+                      </td>
+                      <td style="padding-left:12px;">
+                        <p style="margin:0;font-size:12px;font-weight:600;color:#90a4ae;text-transform:uppercase;letter-spacing:0.8px;">Reserved by</p>
+                        <p style="margin:4px 0 0;font-size:15px;color:#37474f;">${reservedBy}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #e8edf2;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="28" valign="top" style="padding-top:2px;">
+                        <span style="font-size:18px;">📝</span>
+                      </td>
+                      <td style="padding-left:12px;">
+                        <p style="margin:0;font-size:12px;font-weight:600;color:#90a4ae;text-transform:uppercase;letter-spacing:0.8px;">Purpose</p>
+                        <p style="margin:4px 0 0;font-size:15px;color:#37474f;">${purpose || 'Not specified'}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #e8edf2;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="28" valign="top" style="padding-top:2px;">
+                        <span style="font-size:18px;">🕐</span>
+                      </td>
+                      <td style="padding-left:12px;">
+                        <p style="margin:0;font-size:12px;font-weight:600;color:#90a4ae;text-transform:uppercase;letter-spacing:0.8px;">Start</p>
+                        <p style="margin:4px 0 0;font-size:15px;color:#37474f;">${start}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td width="28" valign="top" style="padding-top:2px;">
+                        <span style="font-size:18px;">🕕</span>
+                      </td>
+                      <td style="padding-left:12px;">
+                        <p style="margin:0;font-size:12px;font-weight:600;color:#90a4ae;text-transform:uppercase;letter-spacing:0.8px;">End</p>
+                        <p style="margin:4px 0 0;font-size:15px;color:#37474f;">${end}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Info box -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#e3f2fd,#e1f5fe);border-radius:10px;border-left:4px solid #1565c0;margin-top:20px;">
+              <tr>
+                <td style="padding:16px 20px;">
+                  <p style="margin:0;font-size:14px;color:#1565c0;line-height:1.5;">
+                    💡 <strong>Note:</strong> Please be present at the scheduled time. If you have any questions, contact your teacher or club representative.
+                  </p>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#f8fafc;border-top:1px solid #e8edf2;padding:24px 36px;text-align:center;">
+            <p style="margin:0 0 6px;font-size:13px;color:#90a4ae;">
+              This is an automated notification from <strong style="color:#546e7a;">FST BookIT</strong>
+            </p>
+            <p style="margin:0;font-size:12px;color:#b0bec5;">
+              Faculté des Sciences de Tunis · © ${year}
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- /Email card -->
+
+    </td></tr>
+  </table>
+
+</body>
+</html>
   `;
 };

@@ -23,7 +23,7 @@ async function testEmail() {
   });
 
   const result = await sendBulkEmail(
-    ['fstbookit@gmail.com'],
+    ['chbinoumed06@gmail.com'],
     '📚 Room Reserved: Room B201',
     html
   );

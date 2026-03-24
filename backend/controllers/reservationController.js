@@ -29,14 +29,39 @@ export const createReservation = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'endTime must be after startTime');
   }
 
+  // ── Issue 2 fix: Time boundary validations ──
+  const now = new Date();
+
+  if (start < now) {
+    throw new ApiError(400, 'Cannot create reservations in the past');
+  }
+
+  // Max 30 days in the future
+  const maxFuture = new Date();
+  maxFuture.setDate(maxFuture.getDate() + 30);
+  if (start > maxFuture) {
+    throw new ApiError(400, 'Reservations cannot be more than 30 days in advance');
+  }
+
+  // Max 8 hours per reservation
+  const durationHours = (end - start) / (1000 * 60 * 60);
+  if (durationHours > 8) {
+    throw new ApiError(400, 'Reservation duration cannot exceed 8 hours');
+  }
+
   // Verify resource exists
   const resourceDoc = await Resource.findById(resource);
   if (!resourceDoc) throw new ApiError(404, 'Resource not found');
 
-  // Check for overlapping reservations (pending or approved)
+  // ── Issue 3 fix: Check resource availability ──
+  if (resourceDoc.status !== 'available') {
+    throw new ApiError(400, `Resource is currently "${resourceDoc.status}" and cannot be reserved`);
+  }
+
+  // ── Issue 1 fix: Only block on approved reservations (admin picks between pending) ──
   const overlap = await Reservation.findOne({
     resource,
-    status: { $in: ['pending', 'approved'] },
+    status: 'approved',
     startTime: { $lt: end },
     endTime: { $gt: start },
   });
@@ -44,7 +69,7 @@ export const createReservation = asyncHandler(async (req, res) => {
   if (overlap) {
     throw new ApiError(
       409,
-      'Time slot conflict: another reservation already exists for this resource during the requested time'
+      'Time slot conflict: an approved reservation already exists for this resource during the requested time'
     );
   }
 
@@ -107,8 +132,9 @@ export const cancelReservation = asyncHandler(async (req, res) => {
     throw new ApiError(403, 'You can only cancel your own reservations');
   }
 
-  if (reservation.status !== 'pending') {
-    throw new ApiError(400, 'Only pending reservations can be cancelled');
+  // ── Issue 4 fix: Allow cancelling both pending and approved reservations ──
+  if (!['pending', 'approved'].includes(reservation.status)) {
+    throw new ApiError(400, 'Only pending or approved reservations can be cancelled');
   }
 
   reservation.status = 'cancelled';
@@ -186,6 +212,39 @@ export const approveReservation = asyncHandler(async (req, res) => {
   reservation.status = 'approved';
   reservation.adminNote = adminNote || null;
   await reservation.save();
+
+  // ── Issue 1 fix: Auto-reject competing pending reservations for same time slot ──
+  const competing = await Reservation.find({
+    resource: reservation.resource._id,
+    status: 'pending',
+    _id: { $ne: reservation._id },
+    startTime: { $lt: reservation.endTime },
+    endTime: { $gt: reservation.startTime },
+  }).populate('user');
+
+  for (const r of competing) {
+    r.status = 'rejected';
+    r.adminNote = 'Auto-rejected: another reservation was approved for this time slot';
+    await r.save();
+
+    // Notify each auto-rejected user
+    await Notification.create({
+      user: r.user._id,
+      title: 'Reservation Rejected ❌',
+      message: 'Your reservation was auto-rejected because another was approved for the same time slot.',
+      type: 'reservation_rejected',
+      relatedReservation: r._id,
+    });
+
+    if (r.user?.onesignalPlayerId) {
+      await sendPushNotification(
+        r.user.onesignalPlayerId,
+        'Reservation Rejected ❌',
+        'Your reservation was auto-rejected because another was approved for the same time slot.',
+        { reservationId: r._id.toString(), type: 'reservation_rejected' }
+      );
+    }
+  }
 
   const resourceName = reservation.resource?.name || 'Resource';
   const notifTitle = 'Reservation Approved ✅';
@@ -285,13 +344,15 @@ export const rejectReservation = asyncHandler(async (req, res) => {
  */
 async function notifyStudentsOfRoomReservation(reservation) {
   try {
-    const query = {};
-    if (reservation.section) query.section = reservation.section;
-    if (reservation.club) query.club = reservation.club;
+    // ── Issue 5 fix: Use OR logic so both section AND club students get notified ──
+    const conditions = [];
+    if (reservation.section) conditions.push({ section: reservation.section });
+    if (reservation.club) conditions.push({ club: reservation.club });
 
     // If neither section nor club is set, nothing to do
-    if (!query.section && !query.club) return;
+    if (conditions.length === 0) return;
 
+    const query = conditions.length === 1 ? conditions[0] : { $or: conditions };
     const students = await Student.find(query).select('email');
     const emails = students.map((s) => s.email).filter(Boolean);
 
