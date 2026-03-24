@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:fst_book_it/home_screen.dart';
-import 'package:fst_book_it/ui/signup/view/sign_up_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../config/assets.dart';
+import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../core/shared/custom_app_bar.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
+import '../../core/shared/custom_app_bar.dart';
+import '../../login/view/login_view.dart';
 import '../view_model/onboarding_view_model.dart';
 
 class OnboardingView extends StatefulWidget {
@@ -92,11 +92,9 @@ class _OnboardingViewState extends State<OnboardingView>
                       final isSignedIn =
                           await viewModel.authState.first != null;
                       if (!context.mounted) return;
-                      // Navigate to Home if signed in, otherwise go to Sign Up
+                      // Navigate to Home if signed in, otherwise go to Login
                       context.go(
-                        isSignedIn
-                            ? HomeScreen.routeName
-                            : SignUpView.routeName,
+                        isSignedIn ? HomeScreen.routeName : LoginView.routeName,
                       );
                     },
                     style: ElevatedButton.styleFrom(

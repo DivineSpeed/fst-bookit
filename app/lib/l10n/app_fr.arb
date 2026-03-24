@@ -120,9 +120,33 @@
     "@signUpOrSignUpWith": {
         "description": "Divider label before social sign-up options"
     },
-    "signUpContinueWithGoogle": "Continuer avec Google",
-    "@signUpContinueWithGoogle": {
-        "description": "Google sign-up button label"
+    "authContinueWithGoogle": "Continuer avec Google",
+    "@authContinueWithGoogle": {
+        "description": "Google auth button label shared by login and sign-up"
+    },
+    "authLogInButton": "Se connecter",
+    "@authLogInButton": {
+        "description": "Primary log in button label"
+    },
+    "authRememberMe": "Se souvenir de moi",
+    "@authRememberMe": {
+        "description": "Remember me checkbox label on login screen"
+    },
+    "authForgotPassword": "Mot de passe oublié ?",
+    "@authForgotPassword": {
+        "description": "Forgot password action label on login screen"
+    },
+    "authLogInWith": "Ou se connecter avec",
+    "@authLogInWith": {
+        "description": "Divider label before social login options"
+    },
+    "authDontHaveAccount": "Vous n'avez pas de compte ?",
+    "@authDontHaveAccount": {
+        "description": "Prompt text on login screen for users without account"
+    },
+    "authSignUp": "S'inscrire",
+    "@authSignUp": {
+        "description": "Action text on login screen to navigate to sign-up"
     },
     "signUpAlreadyHaveAccount": "Vous avez déjà un compte",
     "@signUpAlreadyHaveAccount": {
