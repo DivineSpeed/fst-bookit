@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:fst_book_it/home_screen.dart';
+import 'package:fst_book_it/ui/signup/view/sign_up_view.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../config/assets.dart';
@@ -44,11 +47,7 @@ class _OnboardingViewState extends State<OnboardingView>
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: CustomAppBar(
-        onLanguageSelected: (Locale locale) {
-          viewModel.changeLocale(locale);
-        },
-      ),
+      appBar: CustomAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -88,7 +87,18 @@ class _OnboardingViewState extends State<OnboardingView>
                   animationController: _animationController,
                   index: 3,
                   child: FilledButton.icon(
-                    onPressed: () {},
+                    onPressed: () async {
+                      // Check auth state to determine navigation
+                      final isSignedIn =
+                          await viewModel.authState.first != null;
+                      if (!context.mounted) return;
+                      // Navigate to Home if signed in, otherwise go to Sign Up
+                      context.go(
+                        isSignedIn
+                            ? HomeScreen.routeName
+                            : SignUpView.routeName,
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,

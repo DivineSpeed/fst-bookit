@@ -1,32 +1,15 @@
 import 'package:flutter/material.dart';
-import '../../../data/repositories/locale_repository.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-/// ViewModel for managing app locale using ChangeNotifier.
-/// Exposes the current locale and provides methods to change it.
+import '../../../data/repositories/auth_repository.dart';
+
+/// ViewModel for onboarding screen behavior.
+/// Exposes authentication state used for navigation decisions.
 class OnboardingViewModel extends ChangeNotifier {
-  final LocaleRepository _repository;
+  final AuthRepository _authRepository;
 
-  late Locale _currentLocale;
+  OnboardingViewModel(this._authRepository);
 
-  OnboardingViewModel(this._repository) {
-    _initializeLocale();
-  }
-
-  /// Initialize the locale from the cached value.
-  void _initializeLocale() {
-    _currentLocale = _repository.getCachedLocale();
-  }
-
-  /// Get the current locale.
-  Locale get currentLocale => _currentLocale;
-
-  /// Change the app locale.
-  /// Notifies listeners after successful change.
-  Future<void> changeLocale(Locale locale) async {
-    final success = await _repository.setLocale(locale);
-    if (success) {
-      _currentLocale = locale;
-      notifyListeners();
-    }
-  }
+  /// Exposes authentication state changes.
+  Stream<User?> get authState => _authRepository.authState;
 }
