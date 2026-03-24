@@ -23,5 +23,113 @@
     "langFrench": "French",
     "@langFrench": {
         "description": "French language label in the language selection dropdown"
+    },
+    "signUpAddProfilePhoto": "Add Profile Photo",
+    "@signUpAddProfilePhoto": {
+        "description": "Label under avatar picker in sign-up screen"
+    },
+    "signUpUserNameLabel": "User Name",
+    "@signUpUserNameLabel": {
+        "description": "Username text field label in sign-up screen"
+    },
+    "signUpUserNameHint": "Enter your user name",
+    "@signUpUserNameHint": {
+        "description": "Username text field placeholder in sign-up screen"
+    },
+    "signUpUserNameRequired": "User name is required",
+    "@signUpUserNameRequired": {
+        "description": "Validation message when username is empty"
+    },
+    "signUpUserNameMinLength": "User name must be at least 2 characters",
+    "@signUpUserNameMinLength": {
+        "description": "Validation message when username is too short"
+    },
+    "signUpUserNameInvalidChars": "User name can only contain letters, spaces, hyphens, and apostrophes",
+    "@signUpUserNameInvalidChars": {
+        "description": "Validation message when username has disallowed characters"
+    },
+    "authEmailLabel": "Email",
+    "@authEmailLabel": {
+        "description": "Email text field label in sign-up screen"
+    },
+    "authEmailHint": "Enter your email",
+    "@authEmailHint": {
+        "description": "Email text field placeholder in sign-up screen"
+    },
+    "authEmailRequired": "Email is required",
+    "@authEmailRequired": {
+        "description": "Validation message when email is empty"
+    },
+    "authEmailInvalid": "Invalid email format",
+    "@authEmailInvalid": {
+        "description": "Validation message when email format is invalid"
+    },
+    "authEmailDomainNotAllowed": "Email domain is not allowed",
+    "@authEmailDomainNotAllowed": {
+        "description": "Validation message when email domain is not in allowlist"
+    },
+    "authPasswordLabel": "Password",
+    "@authPasswordLabel": {
+        "description": "Password text field label in sign-up screen"
+    },
+    "authPasswordHint": "Enter your password",
+    "@authPasswordHint": {
+        "description": "Password text field placeholder in sign-up screen"
+    },
+    "authPasswordRequired": "Password is required",
+    "@authPasswordRequired": {
+        "description": "Validation message when password is empty"
+    },
+    "authPasswordMinLength": "Password must be at least 8 characters",
+    "@authPasswordMinLength": {
+        "description": "Validation message when password is too short"
+    },
+    "authPasswordNumber": "Password must contain at least one number",
+    "@authPasswordNumber": {
+        "description": "Validation message when password has no number"
+    },
+    "authPasswordSpecialChar": "Password must contain at least one special character",
+    "@authPasswordSpecialChar": {
+        "description": "Validation message when password has no special character"
+    },
+    "authPasswordUppercase": "Password must contain at least one uppercase letter",
+    "@authPasswordUppercase": {
+        "description": "Validation message when password has no uppercase letter"
+    },
+    "signUpConfirmPasswordLabel": "Confirm Password",
+    "@signUpConfirmPasswordLabel": {
+        "description": "Confirm password field label in sign-up screen"
+    },
+    "signUpConfirmPasswordHint": "Enter your password again",
+    "@signUpConfirmPasswordHint": {
+        "description": "Confirm password field placeholder in sign-up screen"
+    },
+    "signUpConfirmPasswordRequired": "Please confirm your password",
+    "@signUpConfirmPasswordRequired": {
+        "description": "Validation message when confirm password is empty"
+    },
+    "signUpConfirmPasswordMismatch": "Passwords do not match",
+    "@signUpConfirmPasswordMismatch": {
+        "description": "Validation message when password and confirmation differ"
+    },
+    "signUpButton": "Sign Up",
+    "@signUpButton": {
+        "description": "Primary call to action button label in sign-up screen"
+    },
+    "signUpOrSignUpWith": "Or Sign Up With",
+    "@signUpOrSignUpWith": {
+        "description": "Divider label before social sign-up options"
+    },
+    "signUpContinueWithGoogle": "Continue with Google",
+    "@signUpContinueWithGoogle": {
+        "description": "Google sign-up button label"
+    },
+    "signUpAlreadyHaveAccount": "Already Have an Account",
+    "@signUpAlreadyHaveAccount": {
+        "description": "Prompt text for users who already have an account"
+    },
+    "signUpLogIn": "Log In",
+    "@signUpLogIn": {
+        "description": "Action text to navigate to log in screen"
     }
 }
