@@ -9,11 +9,16 @@ import ApiError from '../utils/ApiError.js';
  */
 const storage = multer.memoryStorage();
 
+// Non-image file types that are also allowed (images are handled by startsWith check)
+const EXTRA_ALLOWED_MIMETYPES = [
+  'text/csv', 'application/vnd.ms-excel', // CSV files
+];
+
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype.startsWith('image/')) {
+  if (file.mimetype.startsWith('image/') || EXTRA_ALLOWED_MIMETYPES.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new ApiError(400, 'Only image files are allowed'), false);
+    cb(new ApiError(400, 'File type not allowed'), false);
   }
 };
 

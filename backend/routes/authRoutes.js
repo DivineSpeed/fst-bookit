@@ -57,4 +57,19 @@ router.get('/me', authMiddleware, asyncHandler(async (req, res) => {
   res.json({ success: true, data: req.user });
 }));
 
+/**
+ * PATCH /api/auth/onesignal
+ * Flutter calls this after login to register the device's OneSignal player ID.
+ * Required for push notifications to work.
+ */
+router.patch('/onesignal', authMiddleware, asyncHandler(async (req, res) => {
+  const { playerId } = req.body;
+  if (!playerId) throw new ApiError(400, 'playerId is required');
+
+  req.user.onesignalPlayerId = playerId;
+  await req.user.save();
+
+  res.json({ success: true, message: 'Player ID saved' });
+}));
+
 export default router;

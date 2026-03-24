@@ -23,7 +23,11 @@ export const getMyNotifications = asyncHandler(async (req, res) => {
     populate: { path: 'resource', select: 'name' },
   });
 
-  const pagination = await features.getPaginationInfo(Notification);
+  // Manual pagination — scoped to user's notifications only
+  const totalDocs = await Notification.countDocuments({ user: req.user._id });
+  const limit = parseInt(req.query.limit, 10) || 10;
+  const page = parseInt(req.query.page, 10) || 1;
+  const totalPages = Math.ceil(totalDocs / limit);
 
   // Also return unread count for badge display
   const unreadCount = await Notification.countDocuments({
@@ -31,7 +35,7 @@ export const getMyNotifications = asyncHandler(async (req, res) => {
     isRead: false,
   });
 
-  res.json({ success: true, data, pagination, unreadCount });
+  res.json({ success: true, data, pagination: { page, limit, totalDocs, totalPages }, unreadCount });
 });
 
 /**

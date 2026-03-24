@@ -84,9 +84,14 @@ export const getMyReservations = asyncHandler(async (req, res) => {
   const data = await features.query.populate([
     { path: 'resource', select: 'name resourceType location' },
   ]);
-  const pagination = await features.getPaginationInfo(Reservation);
 
-  res.json({ success: true, data, pagination });
+  // Manual pagination — scoped to user's reservations only
+  const totalDocs = await Reservation.countDocuments({ user: req.user._id });
+  const limit = parseInt(req.query.limit, 10) || 10;
+  const page = parseInt(req.query.page, 10) || 1;
+  const totalPages = Math.ceil(totalDocs / limit);
+
+  res.json({ success: true, data, pagination: { page, limit, totalDocs, totalPages } });
 });
 
 /**

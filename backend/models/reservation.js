@@ -47,6 +47,16 @@ const reservationSchema = new mongoose.Schema(
       default: null,
       // Reason for rejection or approval note
     },
+    reminded24h: {
+      type: Boolean,
+      default: false,
+      // Set to true after sending the 24-hour reminder
+    },
+    reminded1h: {
+      type: Boolean,
+      default: false,
+      // Set to true after sending the 1-hour reminder
+    },
   },
   { timestamps: true }
 );
