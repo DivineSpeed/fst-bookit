@@ -23,7 +23,7 @@ class ContinueWithGoogleButton extends StatelessWidget {
         width: 24,
         color: Colors.white,
       ),
-      label: Text(l10n.signUpContinueWithGoogle),
+      label: Text(l10n.authContinueWithGoogle),
     );
   }
 }
