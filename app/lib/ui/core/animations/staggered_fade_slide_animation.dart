@@ -27,8 +27,8 @@ class StaggeredFadeSlideAnimation extends StatelessWidget {
     required this.animationController,
     required this.index,
     required this.child,
-    this.staggerDelay = 0.2,
-    this.animationDuration = 0.4,
+    this.staggerDelay = 0.1,
+    this.animationDuration = 0.3,
     super.key,
   });
 
