@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:fst_book_it/ui/signup/view/sign_up_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -10,13 +9,14 @@ import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/email_validator.dart';
 import '../../../utils/password_validator.dart';
-import '../../email_verif/view/email_verif_view.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/account_prompt_row.dart';
 import '../../core/shared/continue_with_google_button.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../core/shared/divider_with_text.dart';
+import '../../email_verif/view/email_verif_view.dart';
+import '../../signup/view/sign_up_view.dart';
 import '../view_model/log_in_view_model.dart';
 
 class LoginView extends StatefulWidget {
@@ -35,6 +35,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
   String email = '';
   String password = '';
 
+  TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   bool _obscurePassword = true;
@@ -52,11 +53,27 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
       vsync: this,
     );
     _animationController.forward();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+
+      final viewModel = context.read<LogInViewModel>();
+      final cachedEmail = viewModel.getCachedEmail();
+
+      setState(() {
+        _rememberMe = cachedEmail != null && cachedEmail.isNotEmpty;
+        emailController.text = cachedEmail ?? '';
+      });
+    });
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
     _emailFocus.dispose();
     _passwordFocus.dispose();
     super.dispose();
@@ -124,6 +141,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                             animationController: _animationController,
                             index: 1,
                             child: TextFormField(
+                              controller: emailController,
                               focusNode: _emailFocus,
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
@@ -194,6 +212,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                                         viewModel.logIn(
                                           email: email,
                                           password: password,
+                                          rememberMe: _rememberMe,
                                         );
                                       },
                                 child: viewModel.isLoading

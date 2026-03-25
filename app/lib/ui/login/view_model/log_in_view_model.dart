@@ -2,12 +2,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/cache_repository.dart';
 
 class LogInViewModel extends ChangeNotifier {
   final AuthRepository _authRepository;
+  final CacheRepository _cacheRepository;
 
-  LogInViewModel({required AuthRepository authRepository})
-    : _authRepository = authRepository;
+  LogInViewModel({
+    required AuthRepository authRepository,
+    required CacheRepository cacheRepository,
+  }) : _authRepository = authRepository,
+       _cacheRepository = cacheRepository;
 
   // State variables
   bool _isLoading = false;
@@ -24,13 +29,26 @@ class LogInViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns cached email when available.
+  String? getCachedEmail() {
+    return _cacheRepository.getCachedUserEmail();
+  }
+
   /// Log in with email and password
-  Future<void> logIn({required String email, required String password}) async {
+  Future<void> logIn({
+    required String email,
+    required String password,
+    required bool rememberMe,
+  }) async {
     try {
       _isLoading = true;
       _errorMessage = null;
       notifyListeners();
       await _authRepository.logIn(email: email, password: password);
+      await _cacheRepository.cacheUserEmail(
+        email: email,
+        rememberMe: rememberMe,
+      );
     } on FirebaseAuthException catch (e) {
       _errorMessage = e.message ?? 'An unknown error occurred.';
       notifyListeners();
