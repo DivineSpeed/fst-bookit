@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../utils/email_validator.dart';
 import '../../../utils/name_validator.dart';
 import '../../../utils/password_validator.dart';
+import '../../email_verif/view/email_verif_view.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/account_prompt_row.dart';
@@ -103,9 +104,16 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
     return StreamBuilder<User?>(
       stream: viewModel.authState,
       builder: (context, snapshot) {
-        if (snapshot.hasData && snapshot.data != null) {
+        final user = snapshot.data;
+        if (snapshot.hasData && user != null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) context.go(HomeScreen.routeName);
+            if (mounted) {
+              context.go(
+                user.emailVerified
+                    ? HomeScreen.routeName
+                    : EmailVerifView.routeName,
+              );
+            }
           });
         }
 

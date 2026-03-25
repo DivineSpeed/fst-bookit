@@ -12,4 +12,7 @@ class OnboardingViewModel extends ChangeNotifier {
 
   /// Exposes authentication state changes.
   Stream<User?> get authState => _authRepository.authState;
+
+  /// Returns the current authenticated user, if any.
+  User? get currentUser => _authRepository.currentUser;
 }

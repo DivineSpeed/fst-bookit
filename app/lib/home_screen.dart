@@ -17,8 +17,15 @@ class HomeScreen extends StatelessWidget {
       body: StreamBuilder<User?>(
         stream: _authService.authState,
         builder: (context, snapshot) {
+          // Avoid redirecting while stream is still resolving current auth state.
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final user = snapshot.data;
+
           // If the user is not authenticated, navigate back to onboarding.
-          if (!snapshot.hasData) {
+          if (user == null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!context.mounted) return;
               context.go(OnboardingView.routeName);
@@ -29,9 +36,15 @@ class HomeScreen extends StatelessWidget {
 
           /// Temporary UI with a log out button to test authentication flow.
           return Center(
-            child: FilledButton(
-              onPressed: () => _authService.logOut(),
-              child: const Text('Log Out'),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('Welcome, ${user.email}!'),
+                FilledButton(
+                  onPressed: () => _authService.logOut(),
+                  child: const Text('Log Out'),
+                ),
+              ],
             ),
           );
         },

@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/custom_app_bar.dart';
+import '../../email_verif/view/email_verif_view.dart';
 import '../../login/view/login_view.dart';
 import '../view_model/onboarding_view_model.dart';
 
@@ -88,13 +89,16 @@ class _OnboardingViewState extends State<OnboardingView>
                   index: 3,
                   child: FilledButton.icon(
                     onPressed: () async {
-                      // Check auth state to determine navigation
-                      final isSignedIn =
-                          await viewModel.authState.first != null;
+                      // Read the current auth snapshot to avoid stream race redirects.
+                      final user = viewModel.currentUser;
                       if (!context.mounted) return;
-                      // Navigate to Home if signed in, otherwise go to Login
+                      // Verified users go to home; unverified users go to verification.
                       context.go(
-                        isSignedIn ? HomeScreen.routeName : LoginView.routeName,
+                        user == null
+                            ? LoginView.routeName
+                            : (user.emailVerified
+                                  ? HomeScreen.routeName
+                                  : EmailVerifView.routeName),
                       );
                     },
                     style: ElevatedButton.styleFrom(

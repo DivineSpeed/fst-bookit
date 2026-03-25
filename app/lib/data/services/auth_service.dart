@@ -5,16 +5,24 @@ class AuthService {
   /// FirebaseAuth instance for managing authentication.
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
+  /// Returns the currently authenticated user, if any.
+  User? get currentUser => _auth.currentUser;
+
   /// Expose auth state stream to listen for authentication changes.
   Stream<User?> get authState => _auth.userChanges();
 
   /// Sign up a new user with email and password.
   /// Throws an exception if sign-up fails.
   Future<void> signUp({required String email, required String password}) async {
-    await _auth.createUserWithEmailAndPassword(
+    final credential = await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
+
+    final user = credential.user;
+    if (user != null && !user.emailVerified) {
+      await user.sendEmailVerification();
+    }
   }
 
   /// Log in an existing user with email and password.
@@ -24,10 +32,41 @@ class AuthService {
     required String email,
     required String password,
   }) async {
-    return await _auth.signInWithEmailAndPassword(
+    final credential = await _auth.signInWithEmailAndPassword(
       email: email,
       password: password,
     );
+
+    final user = credential.user;
+    if (user != null && !user.emailVerified) {
+      await user.sendEmailVerification();
+    }
+
+    return credential;
+  }
+
+  /// Resend verification email for the currently authenticated user.
+  /// Throws [StateError] if no user is signed in.
+  Future<void> resendEmailVerification() async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw StateError('No authenticated user to verify.');
+    }
+
+    if (!user.emailVerified) {
+      await user.sendEmailVerification();
+    }
+  }
+
+  /// Reloads the current user from Firebase and returns the refreshed user.
+  Future<User?> reloadCurrentUser() async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      return null;
+    }
+
+    await user.reload();
+    return _auth.currentUser;
   }
 
   /// Log out the currently authenticated user.

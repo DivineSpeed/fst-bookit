@@ -16,6 +16,9 @@ class AuthRepository {
   /// Expose auth state stream from AuthService
   Stream<User?> get authState => _authService.authState;
 
+  /// Returns the currently authenticated user, if any.
+  User? get currentUser => _authService.currentUser;
+
   /// Sign up a new user with email and password.
   /// Throws an exception if sign-up fails.
   Future<void> signUp({required String email, required String password}) async {
@@ -41,6 +44,16 @@ class AuthRepository {
     required String password,
   }) async {
     return await _authService.logIn(email: email, password: password);
+  }
+
+  /// Resend verification email for the currently authenticated user.
+  Future<void> resendEmailVerification() async {
+    await _authService.resendEmailVerification();
+  }
+
+  /// Reloads and returns the currently authenticated user.
+  Future<User?> reloadCurrentUser() async {
+    return await _authService.reloadCurrentUser();
   }
 
   /// Log out the currently authenticated user.

@@ -16,6 +16,7 @@ import 'routing/router.dart';
 import 'ui/core/theme/app_fonts.dart';
 import 'ui/core/theme/text_theme_builder.dart';
 import 'ui/core/theme/theme.dart';
+import 'ui/email_verif/view_model/email_verif_view_model.dart';
 import 'ui/language/view_model/language_view_model.dart';
 import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
@@ -73,6 +74,14 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<LogInViewModel>(
           create: (context) => LogInViewModel(
+            authRepository: AuthRepository(
+              authService: AuthService(),
+              profileImageService: ProfileImageService(),
+            ),
+          ),
+        ),
+        ChangeNotifierProvider<EmailVerifViewModel>(
+          create: (context) => EmailVerifViewModel(
             authRepository: AuthRepository(
               authService: AuthService(),
               profileImageService: ProfileImageService(),
