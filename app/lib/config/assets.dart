@@ -13,4 +13,8 @@ class Assets {
 
   /// Path to the Google logo asset.
   static const String googleLogo = 'assets/images/google.png';
+
+  /// Path to the Lottie animation asset for email verification.
+  static const String emailVerifAnimation =
+      'assets/animations/lottie/email_verif.json';
 }
