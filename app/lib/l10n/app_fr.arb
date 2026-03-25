@@ -155,5 +155,38 @@
     "signUpLogIn": "Se connecter",
     "@signUpLogIn": {
         "description": "Action text to navigate to log in screen"
+    },
+    "emailVerifTitle": "Vérifiez votre e-mail",
+    "@emailVerifTitle": {
+        "description": "Title on the email verification screen"
+    },
+    "emailVerifSubtitle": "Un lien de vérification a été envoyé à votre adresse e-mail. Veuillez cliquer sur ce lien pour vérifier votre compte.",
+    "@emailVerifSubtitle": {
+        "description": "Description text on the email verification screen"
+    },
+    "emailVerifResendEmail": "Renvoyer l'e-mail",
+    "@emailVerifResendEmail": {
+        "description": "Label for resend verification email button"
+    },
+    "emailVerifResendIn": "Renvoyer dans {time}",
+    "@emailVerifResendIn": {
+        "description": "Cooldown label for resend button",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "emailVerifRefreshStatus": "Actualiser le statut",
+    "@emailVerifRefreshStatus": {
+        "description": "Label for refreshing verification status"
+    },
+    "emailVerifAlreadyVerifiedHint": "Déjà vérifié ? Veuillez actualiser le statut.",
+    "@emailVerifAlreadyVerifiedHint": {
+        "description": "Hint text below refresh button in verification screen"
+    },
+    "emailVerifBackToLogin": "Retour a la connexion",
+    "@emailVerifBackToLogin": {
+        "description": "Back to login action in verification screen"
     }
 }

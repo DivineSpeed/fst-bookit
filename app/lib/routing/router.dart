@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../home_screen.dart';
+import '../ui/email_verif/view/email_verif_view.dart';
 import '../ui/login/view/login_view.dart';
 import '../ui/onboarding/view/onboarding_view.dart';
 import '../ui/signup/view/sign_up_view.dart';
@@ -33,6 +34,12 @@ final router = GoRouter(
     GoRoute(
       path: LoginView.routeName,
       builder: (context, state) => LoginView(),
+    ),
+
+    /// Route for the email verification screen.
+    GoRoute(
+      path: EmailVerifView.routeName,
+      builder: (context, state) => const EmailVerifView(),
     ),
   ],
 );
