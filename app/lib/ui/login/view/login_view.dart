@@ -64,12 +64,12 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
         return _ResetPasswordDialog(
           initialEmail: emailController.text.trim(),
           title: l10n.authForgotPassword,
-          explanation:
-              'Enter your email address and we will send you a password reset link.',
+          explanation: l10n.authResetPasswordExplanation,
+          accountEmailNote: l10n.authResetPasswordUseAccountEmail,
           emailLabel: l10n.authEmailLabel,
           emailHint: l10n.authEmailHint,
-          cancelLabel: 'Cancel',
-          resetLabel: 'Reset Password',
+          cancelLabel: l10n.authCancel,
+          resetLabel: l10n.authResetPasswordButton,
           validator: (value) => _validateEmail(value, l10n),
         );
       },
@@ -84,11 +84,9 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Password reset email sent. Please check your inbox.'),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.authResetPasswordEmailSent)));
   }
 
   @override
@@ -359,6 +357,7 @@ class _ResetPasswordDialog extends StatefulWidget {
     required this.initialEmail,
     required this.title,
     required this.explanation,
+    required this.accountEmailNote,
     required this.emailLabel,
     required this.emailHint,
     required this.cancelLabel,
@@ -369,6 +368,7 @@ class _ResetPasswordDialog extends StatefulWidget {
   final String initialEmail;
   final String title;
   final String explanation;
+  final String accountEmailNote;
   final String emailLabel;
   final String emailHint;
   final String cancelLabel;
@@ -406,6 +406,8 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(widget.explanation),
+            const SizedBox(height: 8),
+            Text(widget.accountEmailNote),
             const SizedBox(height: 12),
             TextFormField(
               controller: _emailController,

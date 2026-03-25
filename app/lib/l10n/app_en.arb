@@ -136,6 +136,26 @@
     "@authForgotPassword": {
         "description": "Forgot password action label on login screen"
     },
+    "authResetPasswordExplanation": "Enter your email address and we will send you a password reset link.",
+    "@authResetPasswordExplanation": {
+        "description": "Explanation text in forgot-password dialog"
+    },
+    "authResetPasswordUseAccountEmail": "Use the same email address you use for your account.",
+    "@authResetPasswordUseAccountEmail": {
+        "description": "Reminder text in forgot-password dialog to use account email"
+    },
+    "authCancel": "Cancel",
+    "@authCancel": {
+        "description": "Cancel action label"
+    },
+    "authResetPasswordButton": "Reset",
+    "@authResetPasswordButton": {
+        "description": "Reset password confirmation button label"
+    },
+    "authResetPasswordEmailSent": "Password reset email sent. Please check your inbox.",
+    "@authResetPasswordEmailSent": {
+        "description": "Success message shown after sending password reset email"
+    },
     "authLogInWith": "Log in With",
     "@authLogInWith": {
         "description": "Divider label before social login options"

@@ -136,6 +136,26 @@
     "@authForgotPassword": {
         "description": "Forgot password action label on login screen"
     },
+    "authResetPasswordExplanation": "Entrez votre adresse e-mail et nous vous enverrons un lien de reinitialisation du mot de passe.",
+    "@authResetPasswordExplanation": {
+        "description": "Explanation text in forgot-password dialog"
+    },
+    "authResetPasswordUseAccountEmail": "Utilisez la meme adresse e-mail que celle de votre compte.",
+    "@authResetPasswordUseAccountEmail": {
+        "description": "Reminder text in forgot-password dialog to use account email"
+    },
+    "authCancel": "Annuler",
+    "@authCancel": {
+        "description": "Cancel action label"
+    },
+    "authResetPasswordButton": "Reinitialiser",
+    "@authResetPasswordButton": {
+        "description": "Reset password confirmation button label"
+    },
+    "authResetPasswordEmailSent": "E-mail de reinitialisation envoye. Veuillez verifier votre boite de reception.",
+    "@authResetPasswordEmailSent": {
+        "description": "Success message shown after sending password reset email"
+    },
     "authLogInWith": "Ou se connecter avec",
     "@authLogInWith": {
         "description": "Divider label before social login options"
