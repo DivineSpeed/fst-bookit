@@ -56,6 +56,11 @@ class AuthRepository {
     return await _authService.reloadCurrentUser();
   }
 
+  /// Sends a password reset email to the provided address.
+  Future<void> resetPassword({required String email}) async {
+    await _authService.resetPassword(email: email);
+  }
+
   /// Log out the currently authenticated user.
   Future<void> logOut() async {
     await _authService.logOut();

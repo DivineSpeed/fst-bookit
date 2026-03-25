@@ -34,6 +34,29 @@ class LogInViewModel extends ChangeNotifier {
     return _cacheRepository.getCachedUserEmail();
   }
 
+  /// Sends a password reset email.
+  Future<bool> resetPassword({required String email}) async {
+    try {
+      _isLoading = true;
+      _errorMessage = null;
+      notifyListeners();
+
+      await _authRepository.resetPassword(email: email);
+      return true;
+    } on FirebaseAuthException catch (e) {
+      _errorMessage = e.message ?? 'Failed to send password reset email.';
+      notifyListeners();
+      return false;
+    } catch (_) {
+      _errorMessage = 'An error occurred. Please try again.';
+      notifyListeners();
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   /// Log in with email and password
   Future<void> logIn({
     required String email,

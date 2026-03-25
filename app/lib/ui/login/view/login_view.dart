@@ -45,6 +45,52 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
 
   bool _rememberMe = false;
 
+  String? _validateEmail(String? value, AppLocalizations l10n) {
+    return EmailValidatorUtil(
+      requiredMessage: l10n.authEmailRequired,
+      invalidMessage: l10n.authEmailInvalid,
+      domainMessage: l10n.authEmailDomainNotAllowed,
+      allowedDomains: AppConfig.validEmailDomains,
+    ).validate(value);
+  }
+
+  Future<void> _showResetPasswordDialog(
+    LogInViewModel viewModel,
+    AppLocalizations l10n,
+  ) async {
+    final resetEmail = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return _ResetPasswordDialog(
+          initialEmail: emailController.text.trim(),
+          title: l10n.authForgotPassword,
+          explanation:
+              'Enter your email address and we will send you a password reset link.',
+          emailLabel: l10n.authEmailLabel,
+          emailHint: l10n.authEmailHint,
+          cancelLabel: 'Cancel',
+          resetLabel: 'Reset Password',
+          validator: (value) => _validateEmail(value, l10n),
+        );
+      },
+    );
+
+    if (!mounted || resetEmail == null) {
+      return;
+    }
+
+    final success = await viewModel.resetPassword(email: resetEmail);
+    if (!mounted || !success) {
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Password reset email sent. Please check your inbox.'),
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -148,12 +194,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                                 hintText: l10n.authEmailHint,
                               ),
                               keyboardType: TextInputType.emailAddress,
-                              validator: (value) => EmailValidatorUtil(
-                                requiredMessage: l10n.authEmailRequired,
-                                invalidMessage: l10n.authEmailInvalid,
-                                domainMessage: l10n.authEmailDomainNotAllowed,
-                                allowedDomains: AppConfig.validEmailDomains,
-                              ).validate(value),
+                              validator: (value) => _validateEmail(value, l10n),
                               onSaved: (value) => email = value ?? '',
                               textInputAction: TextInputAction.next,
                               onFieldSubmitted: (_) =>
@@ -259,7 +300,8 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                             ],
                           ),
                           TextButton(
-                            onPressed: () async {},
+                            onPressed: () =>
+                                _showResetPasswordDialog(viewModel, l10n),
                             child: Text(
                               l10n.authForgotPassword,
                               style: TextStyle(fontSize: 10),
@@ -308,6 +350,91 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
           ),
         );
       },
+    );
+  }
+}
+
+class _ResetPasswordDialog extends StatefulWidget {
+  const _ResetPasswordDialog({
+    required this.initialEmail,
+    required this.title,
+    required this.explanation,
+    required this.emailLabel,
+    required this.emailHint,
+    required this.cancelLabel,
+    required this.resetLabel,
+    required this.validator,
+  });
+
+  final String initialEmail;
+  final String title;
+  final String explanation;
+  final String emailLabel;
+  final String emailHint;
+  final String cancelLabel;
+  final String resetLabel;
+  final String? Function(String?) validator;
+
+  @override
+  State<_ResetPasswordDialog> createState() => _ResetPasswordDialogState();
+}
+
+class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _emailController;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController = TextEditingController(text: widget.initialEmail);
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.explanation),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(
+                labelText: widget.emailLabel,
+                hintText: widget.emailHint,
+              ),
+              validator: widget.validator,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(widget.cancelLabel),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!(_formKey.currentState?.validate() ?? false)) {
+              return;
+            }
+
+            Navigator.of(context).pop(_emailController.text.trim());
+          },
+          child: Text(widget.resetLabel),
+        ),
+      ],
     );
   }
 }
