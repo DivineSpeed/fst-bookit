@@ -1,4 +1,5 @@
 import ResourceType from '../models/resourceType.js';
+import Resource from '../models/resource.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import ApiError from '../utils/ApiError.js';
 import QueryFeatures from '../utils/QueryFeatures.js';
@@ -74,9 +75,19 @@ export const updateResourceType = asyncHandler(async (req, res) => {
  * Admin deletes a resource type
  */
 export const deleteResourceType = asyncHandler(async (req, res) => {
-  const resourceType = await ResourceType.findByIdAndDelete(req.params.id);
-
+  const resourceType = await ResourceType.findById(req.params.id);
   if (!resourceType) throw new ApiError(404, 'Resource type not found');
+
+  // Prevent deletion if any resources still reference this type
+  const dependentCount = await Resource.countDocuments({ resourceType: req.params.id });
+  if (dependentCount > 0) {
+    throw new ApiError(
+      409,
+      `Cannot delete: ${dependentCount} resource(s) still use this type. Reassign or delete them first.`
+    );
+  }
+
+  await resourceType.deleteOne();
 
   res.json({ success: true, message: 'Resource type deleted successfully' });
 });

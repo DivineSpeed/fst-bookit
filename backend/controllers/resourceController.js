@@ -1,5 +1,6 @@
 import Resource from '../models/resource.js';
 import ResourceType from '../models/resourceType.js';
+import Reservation from '../models/reservation.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import ApiError from '../utils/ApiError.js';
 import QueryFeatures from '../utils/QueryFeatures.js';
@@ -136,6 +137,18 @@ export const updateResource = asyncHandler(async (req, res) => {
 export const deleteResource = asyncHandler(async (req, res) => {
   const resource = await Resource.findById(req.params.id);
   if (!resource) throw new ApiError(404, 'Resource not found');
+
+  // Prevent deletion if active reservations exist for this resource
+  const activeCount = await Reservation.countDocuments({
+    resource: req.params.id,
+    status: { $in: ['pending', 'approved'] },
+  });
+  if (activeCount > 0) {
+    throw new ApiError(
+      409,
+      `Cannot delete: ${activeCount} active reservation(s) exist for this resource. Cancel or complete them first.`
+    );
+  }
 
   // Delete image from Cloudinary if it exists
   if (resource.image) {
