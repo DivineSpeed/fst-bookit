@@ -21,19 +21,11 @@ class AuthRepository {
 
   /// Sign up a new user with email and password.
   /// Throws an exception if sign-up fails.
-  Future<void> signUp({required String email, required String password}) async {
-    await _authService.signUp(email: email, password: password);
-  }
-
-  /// Upload a profile image and return the URL.
-  Future<String> uploadProfileImage({
-    required String filePath,
-    required String folder,
+  Future<UserCredential> signUp({
+    required String email,
+    required String password,
   }) async {
-    return _profileImageService.uploadProfileImage(
-      filePath: filePath,
-      folder: folder,
-    );
+    return await _authService.signUp(email: email, password: password);
   }
 
   /// Log in an existing user with email and password.
@@ -46,16 +38,6 @@ class AuthRepository {
     return await _authService.logIn(email: email, password: password);
   }
 
-  /// Resend verification email for the currently authenticated user.
-  Future<void> resendEmailVerification() async {
-    await _authService.resendEmailVerification();
-  }
-
-  /// Reloads and returns the currently authenticated user.
-  Future<User?> reloadCurrentUser() async {
-    return await _authService.reloadCurrentUser();
-  }
-
   /// Sends a password reset email to the provided address.
   Future<void> resetPassword({required String email}) async {
     await _authService.resetPassword(email: email);
@@ -64,5 +46,59 @@ class AuthRepository {
   /// Log out the currently authenticated user.
   Future<void> logOut() async {
     await _authService.logOut();
+  }
+
+  /// Sends a verification email to the currently authenticated user.
+  Future<void> sendVerificationEmailToCurrentUser() async {
+    await _authService.sendVerificationEmailToCurrentUser();
+  }
+
+  /// Reloads and returns the currently authenticated user.
+  Future<User?> reloadCurrentUser() async {
+    return await _authService.reloadCurrentUser();
+  }
+
+  /// Returns the current Firebase ID token for the signed-in user.
+  /// Throws [StateError] if no user is authenticated.
+  Future<String> getCurrentUserToken({bool forceRefresh = false}) async {
+    return await _authService.getCurrentUserToken(forceRefresh: forceRefresh);
+  }
+
+  /// Returns common authenticated headers with a Firebase bearer token.
+  Future<Map<String, String>> authHeaders({
+    bool forceRefreshToken = false,
+  }) async {
+    return await _authService.authHeaders(forceRefreshToken: forceRefreshToken);
+  }
+
+  /// POST /api/auth/sync
+  Future<Map<String, dynamic>> syncUser({
+    String? name,
+    String? role,
+    String? profileImage,
+    String? playerId,
+  }) async {
+    return await _authService.syncUser(
+      name: name,
+      role: role,
+      profileImage: profileImage,
+      playerId: playerId,
+    );
+  }
+
+  /// GET /api/auth/me
+  Future<Map<String, dynamic>> getMe() async {
+    return await _authService.getMe();
+  }
+
+  /// Upload a profile image and return the URL.
+  Future<String> uploadProfileImage({
+    required String filePath,
+    required String folder,
+  }) async {
+    return _profileImageService.uploadProfileImage(
+      filePath: filePath,
+      folder: folder,
+    );
   }
 }

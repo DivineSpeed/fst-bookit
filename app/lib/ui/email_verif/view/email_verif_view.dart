@@ -65,7 +65,7 @@ class _EmailVerifViewState extends State<EmailVerifView>
   }
 
   Future<void> _onResendEmailPressed(EmailVerifViewModel viewModel) async {
-    await viewModel.resendEmailVerification();
+    await viewModel.sendVerificationEmailToCurrentUser();
     _startResendCooldown();
   }
 

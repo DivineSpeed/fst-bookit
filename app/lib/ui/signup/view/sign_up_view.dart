@@ -105,9 +105,10 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
       stream: viewModel.authState,
       builder: (context, snapshot) {
         final user = snapshot.data;
-        if (snapshot.hasData && user != null) {
+        if (viewModel.signUpCompleted && snapshot.hasData && user != null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) {
+              viewModel.consumeSignUpCompleted();
               context.go(
                 user.emailVerified
                     ? HomeScreen.routeName

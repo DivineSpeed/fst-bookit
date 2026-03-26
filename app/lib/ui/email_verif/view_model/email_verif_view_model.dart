@@ -24,12 +24,12 @@ class EmailVerifViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> resendEmailVerification() async {
+  Future<void> sendVerificationEmailToCurrentUser() async {
     try {
       _isResending = true;
       _errorMessage = null;
       notifyListeners();
-      await _authRepository.resendEmailVerification();
+      await _authRepository.sendVerificationEmailToCurrentUser();
     } on FirebaseAuthException catch (e) {
       _errorMessage = e.message ?? 'Failed to resend verification email.';
       notifyListeners();
