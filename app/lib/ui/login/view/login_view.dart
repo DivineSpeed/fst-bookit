@@ -145,9 +145,10 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
       stream: viewModel.authState,
       builder: (context, snapshot) {
         final user = snapshot.data;
-        if (snapshot.hasData && user != null) {
+        if (viewModel.logInCompleted && snapshot.hasData && user != null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted) {
+              viewModel.consumeLogInCompleted();
               context.go(
                 user.emailVerified
                     ? HomeScreen.routeName
@@ -236,7 +237,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
 
                           StaggeredFadeSlideAnimation(
                             animationController: _animationController,
-                            index: 4,
+                            index: 3,
                             child: SizedBox(
                               width: double.infinity,
                               child: FilledButton(
