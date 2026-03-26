@@ -105,6 +105,7 @@ export const updateResource = asyncHandler(async (req, res) => {
     const parsedValues = safeParseJSON(customFieldValues);
     const typeId = resourceType || resource.resourceType;
     const type = await ResourceType.findById(typeId);
+    if (!type) throw new ApiError(404, 'Associated resource type not found');
     validateCustomFields(type.customFields, parsedValues);
     resource.customFieldValues = parsedValues;
   }

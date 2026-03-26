@@ -66,11 +66,9 @@ export const getMyIssueReports = asyncHandler(async (req, res) => {
     { path: 'resource', select: 'name resourceType location' },
   ]);
 
-  // Pagination — merge user scope with any additional query filters (e.g. ?status=open)
-  const totalDocs = await IssueReport.countDocuments({ reportedBy: req.user._id, ...features.filterObj });
-  const totalPages = Math.ceil(totalDocs / features.limit);
+  const pagination = await features.getPaginationInfo(IssueReport, { reportedBy: req.user._id });
 
-  res.json({ success: true, data, pagination: { page: features.page, limit: features.limit, totalDocs, totalPages } });
+  res.json({ success: true, data, pagination });
 });
 
 // ─── Admin endpoints ────────────────────────────────────────────────
@@ -188,10 +186,8 @@ export const deleteIssueReport = asyncHandler(async (req, res) => {
   const report = await IssueReport.findById(req.params.id);
   if (!report) throw new ApiError(404, 'Issue report not found');
 
-  // Delete all Cloudinary images
-  for (const imageUrl of report.images) {
-    await deleteCloudinaryImage(imageUrl);
-  }
+  // Delete all Cloudinary images in parallel
+  await Promise.all(report.images.map(deleteCloudinaryImage));
 
   await report.deleteOne();
 

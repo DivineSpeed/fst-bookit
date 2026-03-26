@@ -32,7 +32,8 @@ export const createReservation = asyncHandler(async (req, res) => {
   // ── Issue 2 fix: Time boundary validations ──
   const now = new Date();
 
-  if (start < now) {
+  const gracePeriodMs = 60 * 1000; // 1 minute grace for clock skew
+  if (start < new Date(now.getTime() - gracePeriodMs)) {
     throw new ApiError(400, 'Cannot create reservations in the past');
   }
 
@@ -110,11 +111,9 @@ export const getMyReservations = asyncHandler(async (req, res) => {
     { path: 'resource', select: 'name resourceType location' },
   ]);
 
-  // Pagination — merge user scope with any additional query filters (e.g. ?status=pending)
-  const totalDocs = await Reservation.countDocuments({ user: req.user._id, ...features.filterObj });
-  const totalPages = Math.ceil(totalDocs / features.limit);
+  const pagination = await features.getPaginationInfo(Reservation, { user: req.user._id });
 
-  res.json({ success: true, data, pagination: { page: features.page, limit: features.limit, totalDocs, totalPages } });
+  res.json({ success: true, data, pagination });
 });
 
 /**
@@ -205,6 +204,18 @@ export const approveReservation = asyncHandler(async (req, res) => {
   }
 
   const { adminNote } = req.body;
+
+  // Pre-approval overlap check: ensure no other approved reservation exists for the same slot
+  const existingApproved = await Reservation.findOne({
+    resource: reservation.resource._id,
+    status: 'approved',
+    _id: { $ne: reservation._id },
+    startTime: { $lt: reservation.endTime },
+    endTime: { $gt: reservation.startTime },
+  });
+  if (existingApproved) {
+    throw new ApiError(409, 'An approved reservation already exists for this time slot');
+  }
 
   // Update reservation status
   reservation.status = 'approved';

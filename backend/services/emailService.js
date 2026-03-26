@@ -88,7 +88,10 @@ export const sendBulkEmail = async (recipients, subject, html) => {
 export const buildReservationEmailHtml = ({ resourceName, reservedBy, purpose, startTime, endTime, section, club }) => {
   const start = new Date(startTime).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
   const end = new Date(endTime).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
-  const target = section ? `Section ${section}` : `Club ${club}`;
+  const parts = [];
+  if (section) parts.push(`Section ${section}`);
+  if (club) parts.push(`Club ${club}`);
+  const target = parts.join(' & ');
   const year = new Date().getFullYear();
 
   return `

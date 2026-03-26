@@ -37,7 +37,7 @@ app.use(errorHandler)
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, ()=>{
-    console.log("server is running on port" + PORT);
+    console.log("server is running on port " + PORT);
 
     // Start the reservation reminder cron job
     startReminderJob();

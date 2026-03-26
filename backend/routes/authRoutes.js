@@ -39,6 +39,12 @@ router.post('/sync', asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Name and role are required for new users');
   }
 
+  // Only allow self-registration as teacher or club — admins must be created manually
+  const ALLOWED_SELF_REGISTER_ROLES = ['teacher', 'club'];
+  if (!ALLOWED_SELF_REGISTER_ROLES.includes(role)) {
+    throw new ApiError(403, 'Cannot self-register with this role');
+  }
+
   user = await User.create({
     firebaseUid: decodedToken.uid,
     name,

@@ -62,6 +62,6 @@ const reservationSchema = new mongoose.Schema(
 );
 
 // Index for efficient time-slot overlap queries
-reservationSchema.index({ resource: 1, startTime: 1, endTime: 1 });
+reservationSchema.index({ resource: 1, status: 1, startTime: 1, endTime: 1 });
 
 export default mongoose.model('Reservation', reservationSchema);

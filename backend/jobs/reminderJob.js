@@ -59,8 +59,8 @@ async function checkReminders() {
 
     await sendReminder(
       r,
-      '📅 Reservation Tomorrow',
-      `Your reservation for "${resourceName}" is tomorrow at ${startFormatted}.`,
+      '📅 Upcoming Reservation',
+      `Your reservation for "${resourceName}" starts at ${startFormatted}.`,
       r.user
     );
 

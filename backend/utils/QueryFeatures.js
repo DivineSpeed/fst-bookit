@@ -105,8 +105,8 @@ class QueryFeatures {
    * @param {Model} Model - The Mongoose model to count documents
    * @returns {{ page, limit, totalDocs, totalPages }}
    */
-  async getPaginationInfo(Model) {
-    const totalDocs = await Model.countDocuments(this.filterObj);
+  async getPaginationInfo(Model, baseFilter = {}) {
+    const totalDocs = await Model.countDocuments({ ...baseFilter, ...this.filterObj });
     const totalPages = Math.ceil(totalDocs / this.limit);
 
     return {
