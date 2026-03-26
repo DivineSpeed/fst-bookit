@@ -40,6 +40,15 @@ class _OnboardingViewState extends State<OnboardingView>
     _animationController.forward();
 
     _requestNotificationPermission();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      context
+          .read<OnboardingViewModel>()
+          .logCurrentBackendUserIfAuthenticated();
+    });
   }
 
   @override
@@ -53,6 +62,16 @@ class _OnboardingViewState extends State<OnboardingView>
     final l10n = AppLocalizations.of(context)!;
     // Watch the viewmodel for reactive updates
     final viewModel = context.watch<OnboardingViewModel>();
+
+    if (viewModel.shouldRedirectToLogin) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) {
+          return;
+        }
+        viewModel.consumeRedirectToLogin();
+        context.go(LoginView.routeName);
+      });
+    }
 
     return Scaffold(
       appBar: CustomAppBar(),
@@ -95,19 +114,22 @@ class _OnboardingViewState extends State<OnboardingView>
                   animationController: _animationController,
                   index: 3,
                   child: FilledButton.icon(
-                    onPressed: () async {
-                      // Read the current auth snapshot to avoid stream race redirects.
-                      final user = viewModel.currentUser;
-                      if (!context.mounted) return;
-                      // Verified users go to home; unverified users go to verification.
-                      context.go(
-                        user == null
-                            ? LoginView.routeName
-                            : (user.emailVerified
-                                  ? HomeScreen.routeName
-                                  : EmailVerifView.routeName),
-                      );
-                    },
+                    onPressed: viewModel.isCheckingCurrentUser
+                        ? null
+                        : () async {
+                            // Read the current auth snapshot to avoid stream race redirects.
+                            final user = viewModel.currentUser;
+                            if (!context.mounted) return;
+
+                            // Verified users go to home; unverified users go to verification.
+                            context.go(
+                              user == null
+                                  ? LoginView.routeName
+                                  : (user.emailVerified
+                                        ? HomeScreen.routeName
+                                        : EmailVerifView.routeName),
+                            );
+                          },
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,
