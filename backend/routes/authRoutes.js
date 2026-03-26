@@ -13,7 +13,7 @@ const router = express.Router();
  * Creates the MongoDB user if it doesn't exist yet, or returns the existing one.
  *
  * Headers: Authorization: Bearer <Firebase ID Token>
- * Body:    { name, role, profileImage? } — role and profileImage are only used on first sync (account creation)
+ * Body:    { name, role, profileImage?, playerId? } — role, profileImage, and playerId are only used on first sync (account creation); playerId is also saved for returning users if provided
  */
 router.post('/sync', asyncHandler(async (req, res) => {
   const authHeader = req.headers.authorization;
@@ -29,11 +29,17 @@ router.post('/sync', asyncHandler(async (req, res) => {
   let user = await User.findOne({ firebaseUid: decodedToken.uid });
 
   if (user) {
+    // Update playerId on every login (device may change between sessions)
+    const { playerId } = req.body;
+    if (playerId) {
+      user.onesignalPlayerId = playerId;
+      await user.save();
+    }
     return res.json({ success: true, message: 'User already synced', data: user });
   }
 
   // Create new user in MongoDB
-  const { name, role, profileImage } = req.body;
+  const { name, role, profileImage, playerId } = req.body;
 
   if (!name || !role) {
     throw new ApiError(400, 'Name and role are required for new users');
@@ -51,6 +57,7 @@ router.post('/sync', asyncHandler(async (req, res) => {
     email: decodedToken.email,
     role,
     ...(profileImage && { profileImage }),
+    ...(playerId && { onesignalPlayerId: playerId }),
   });
 
   res.status(201).json({ success: true, message: 'User created', data: user });
