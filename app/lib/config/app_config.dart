@@ -57,4 +57,17 @@ class AppConfig {
     'fst.utm.tn',
     'etudiant-fst.utm.tn',
   ];
+
+  /// Base URL for API calls
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:3000/api',
+  );
+
+  /// Central registry for backend API endpoint paths.
+  static const String authSyncEndpoint = '/auth/sync';
+  static const String authMeEndpoint = '/auth/me';
+
+  /// Builds a full API URI from [apiBaseUrl] and a relative endpoint path.
+  static Uri apiUri(String endpoint) => Uri.parse('$apiBaseUrl$endpoint');
 }
