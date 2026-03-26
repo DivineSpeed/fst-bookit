@@ -155,4 +155,17 @@ class AuthService with ExternalApiResponseMixin {
 
     return payload;
   }
+
+  /// GET /api/auth/me.
+  Future<Map<String, dynamic>> getCurrentBackendUser() async {
+    final response = await getMe();
+    final data = response['data'];
+    if (data is! Map<String, dynamic>) {
+      throw const FormatException(
+        'Invalid API response: expected "data" object for current user.',
+      );
+    }
+
+    return data;
+  }
 }

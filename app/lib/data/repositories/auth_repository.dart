@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../models/user/user_model.dart';
 import '../services/auth_service.dart';
 import '../services/profile_image_service.dart';
 
@@ -89,6 +90,11 @@ class AuthRepository {
   /// GET /api/auth/me
   Future<Map<String, dynamic>> getMe() async {
     return await _authService.getMe();
+  }
+
+  /// GET /api/auth/me as a typed [UserModel].
+  Future<Map<String, dynamic>> getCurrentBackendUser() async {
+    return await _authService.getCurrentBackendUser();
   }
 
   /// Upload a profile image and return the URL.
