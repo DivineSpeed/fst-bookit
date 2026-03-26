@@ -6,6 +6,8 @@ part 'user_model.g.dart';
 @freezed
 abstract class UserModel with _$UserModel {
   const factory UserModel({
+    required String firebaseUid,
+    String? onesignalPlayerId,
     required String name,
     required String email,
     required String role,
@@ -17,8 +19,6 @@ abstract class UserModel with _$UserModel {
       'https://res.cloudinary.com/dvc2qvxjv/image/upload/v1774360371/Default_pfp_wftbqp.jpg',
     )
     String imageURL,
-    required DateTime createdAt,
-    required DateTime updatedAt,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, Object?> json) =>
