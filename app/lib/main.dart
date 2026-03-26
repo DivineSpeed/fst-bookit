@@ -1,6 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
@@ -25,11 +27,25 @@ import 'ui/signup/view_model/sign_up_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  if (kDebugMode) {
+    // Enable verbose logging for debugging (remove in production)
+    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+  } else {
+    // Disable logging in production
+    OneSignal.Debug.setLogLevel(OSLogLevel.none);
+  }
+
+  // Initialize with your OneSignal App ID
+  OneSignal.initialize("7639da69-e07e-4251-b6b9-fb46cba21e28");
 
   // Initialize AppConfig (SharedPreferences)
   await AppConfig.init();
 
+  // Lock orientation to portrait
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

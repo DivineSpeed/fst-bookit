@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../config/assets.dart';
@@ -25,6 +26,10 @@ class _OnboardingViewState extends State<OnboardingView>
     with TickerProviderStateMixin {
   late AnimationController _animationController;
 
+  void _requestNotificationPermission() async {
+    await OneSignal.Notifications.requestPermission(false);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -33,6 +38,8 @@ class _OnboardingViewState extends State<OnboardingView>
       vsync: this,
     );
     _animationController.forward();
+
+    _requestNotificationPermission();
   }
 
   @override
