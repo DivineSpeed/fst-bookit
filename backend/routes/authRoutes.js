@@ -13,7 +13,7 @@ const router = express.Router();
  * Creates the MongoDB user if it doesn't exist yet, or returns the existing one.
  *
  * Headers: Authorization: Bearer <Firebase ID Token>
- * Body:    { name, role } — role is only used on first sync (account creation)
+ * Body:    { name, role, profileImage? } — role and profileImage are only used on first sync (account creation)
  */
 router.post('/sync', asyncHandler(async (req, res) => {
   const authHeader = req.headers.authorization;
@@ -33,7 +33,7 @@ router.post('/sync', asyncHandler(async (req, res) => {
   }
 
   // Create new user in MongoDB
-  const { name, role } = req.body;
+  const { name, role, profileImage } = req.body;
 
   if (!name || !role) {
     throw new ApiError(400, 'Name and role are required for new users');
@@ -44,6 +44,7 @@ router.post('/sync', asyncHandler(async (req, res) => {
     name,
     email: decodedToken.email,
     role,
+    ...(profileImage && { profileImage }),
   });
 
   res.status(201).json({ success: true, message: 'User created', data: user });

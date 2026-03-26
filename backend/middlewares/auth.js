@@ -10,7 +10,7 @@ const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'No token provided' });
+    return res.status(401).json({ success: false, message: 'No token provided' });
   }
 
   const token = authHeader.split('Bearer ')[1];
@@ -23,6 +23,7 @@ const authMiddleware = async (req, res, next) => {
 
     if (!user) {
       return res.status(401).json({
+        success: false,
         message: 'User not registered. Please sync your account first.',
       });
     }
@@ -31,7 +32,7 @@ const authMiddleware = async (req, res, next) => {
     next();
   } catch (error) {
     console.error('Auth error:', error.message);
-    return res.status(401).json({ message: 'Invalid or expired token' });
+    return res.status(401).json({ success: false, message: 'Invalid or expired token' });
   }
 };
 
@@ -42,11 +43,11 @@ const authMiddleware = async (req, res, next) => {
 const authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {
-      return res.status(401).json({ message: 'Not authenticated' });
+      return res.status(401).json({ success: false, message: 'Not authenticated' });
     }
 
     if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ message: 'Insufficient permissions' });
+      return res.status(403).json({ success: false, message: 'Insufficient permissions' });
     }
 
     next();
