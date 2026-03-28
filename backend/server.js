@@ -40,7 +40,7 @@ app.listen(PORT, ()=>{
     console.log("server is running on port " + PORT);
 
     // Start the reservation reminder cron job
-    startReminderJob();
+    //startReminderJob();
 })
 
 export default app;
