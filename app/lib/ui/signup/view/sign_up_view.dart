@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fst_book_it/config/app_config.dart';
 import 'package:fst_book_it/ui/login/view/login_view.dart';
 import 'package:go_router/go_router.dart';
@@ -44,16 +45,30 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
   String password = '';
 
   XFile? _selectedProfilePicture;
+  bool _isPickingProfilePhoto = false;
 
   Future<void> _selectProfilePhoto() async {
-    final XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 100,
-    );
-    if (image != null) {
-      setState(() {
-        _selectedProfilePicture = image;
-      });
+    if (_isPickingProfilePhoto) {
+      return;
+    }
+
+    _isPickingProfilePhoto = true;
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 100,
+      );
+      if (image != null && mounted) {
+        setState(() {
+          _selectedProfilePicture = image;
+        });
+      }
+    } on PlatformException catch (e) {
+      if (e.code != 'already_active') {
+        rethrow;
+      }
+    } finally {
+      _isPickingProfilePhoto = false;
     }
   }
 
