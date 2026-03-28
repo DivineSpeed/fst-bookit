@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../config/assets.dart';
+import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../core/shared/custom_app_bar.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
+import '../../core/shared/custom_app_bar.dart';
+import '../../email_verif/view/email_verif_view.dart';
+import '../../login/view/login_view.dart';
 import '../view_model/onboarding_view_model.dart';
 
 class OnboardingView extends StatefulWidget {
@@ -21,6 +26,10 @@ class _OnboardingViewState extends State<OnboardingView>
     with TickerProviderStateMixin {
   late AnimationController _animationController;
 
+  void _requestNotificationPermission() async {
+    await OneSignal.Notifications.requestPermission(false);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -29,6 +38,17 @@ class _OnboardingViewState extends State<OnboardingView>
       vsync: this,
     );
     _animationController.forward();
+
+    _requestNotificationPermission();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      context
+          .read<OnboardingViewModel>()
+          .logCurrentBackendUserIfAuthenticated();
+    });
   }
 
   @override
@@ -43,12 +63,18 @@ class _OnboardingViewState extends State<OnboardingView>
     // Watch the viewmodel for reactive updates
     final viewModel = context.watch<OnboardingViewModel>();
 
+    if (viewModel.shouldRedirectToLogin) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) {
+          return;
+        }
+        viewModel.consumeRedirectToLogin();
+        context.go(LoginView.routeName);
+      });
+    }
+
     return Scaffold(
-      appBar: CustomAppBar(
-        onLanguageSelected: (Locale locale) {
-          viewModel.changeLocale(locale);
-        },
-      ),
+      appBar: CustomAppBar(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Center(
@@ -88,7 +114,22 @@ class _OnboardingViewState extends State<OnboardingView>
                   animationController: _animationController,
                   index: 3,
                   child: FilledButton.icon(
-                    onPressed: () {},
+                    onPressed: viewModel.isCheckingCurrentUser
+                        ? null
+                        : () async {
+                            // Read the current auth snapshot to avoid stream race redirects.
+                            final user = viewModel.currentUser;
+                            if (!context.mounted) return;
+
+                            // Verified users go to home; unverified users go to verification.
+                            context.go(
+                              user == null
+                                  ? LoginView.routeName
+                                  : (user.emailVerified
+                                        ? HomeScreen.routeName
+                                        : EmailVerifView.routeName),
+                            );
+                          },
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,

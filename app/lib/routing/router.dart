@@ -1,6 +1,10 @@
 import 'package:go_router/go_router.dart';
 
+import '../home_screen.dart';
+import '../ui/email_verif/view/email_verif_view.dart';
+import '../ui/login/view/login_view.dart';
 import '../ui/onboarding/view/onboarding_view.dart';
+import '../ui/signup/view/sign_up_view.dart';
 
 /// GoRouter configuration for the FST BookIT application.
 ///
@@ -11,8 +15,31 @@ final router = GoRouter(
     /// Route for the onboarding screen.
     GoRoute(
       path: OnboardingView.routeName,
-
       builder: (context, state) => OnboardingView(),
+    ),
+
+    /// Route for the sign-up screen.
+    GoRoute(
+      path: SignUpView.routeName,
+      builder: (context, state) => SignUpView(),
+    ),
+
+    /// Route for the home screen.
+    GoRoute(
+      path: HomeScreen.routeName,
+      builder: (context, state) => HomeScreen(),
+    ),
+
+    /// Route for the login screen.
+    GoRoute(
+      path: LoginView.routeName,
+      builder: (context, state) => LoginView(),
+    ),
+
+    /// Route for the email verification screen.
+    GoRoute(
+      path: EmailVerifView.routeName,
+      builder: (context, state) => const EmailVerifView(),
     ),
   ],
 );

@@ -5,6 +5,16 @@
 class Assets {
   Assets._();
 
+  /// Path to the splash screen image asset.
+  static const String splashImg = 'assets/images/splash/splash.png';
+
   /// Path to the onboarding image asset.
   static const String onboardingImg = 'assets/images/onboarding_img.png';
+
+  /// Path to the Google logo asset.
+  static const String googleLogo = 'assets/images/google.png';
+
+  /// Path to the Lottie animation asset for email verification.
+  static const String emailVerifAnimation =
+      'assets/animations/lottie/email_verif.json';
 }

@@ -3,6 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Central configuration for app-wide dependencies.
 /// Initializes SharedPreferences once and provides it to services.
 class AppConfig {
+  // Private constructor to prevent instantiation
+  AppConfig._();
+
+  /// SharedPreferences instance, initialized once at app startup
   static SharedPreferences? _sharedPreferences;
 
   /// Initialize SharedPreferences.
@@ -24,4 +28,46 @@ class AppConfig {
   static void reset() {
     _sharedPreferences = null;
   }
+
+  /// Cloudinary cloud name
+  static const String cloudName = String.fromEnvironment(
+    'CLOUDINARY_CLOUD_NAME',
+  );
+
+  /// Cloudinary API key
+  static const String cloudinaryApiKey = String.fromEnvironment(
+    'CLOUDINARY_API_KEY',
+  );
+
+  /// Cloudinary API secret
+  static const String cloudinaryApiSecret = String.fromEnvironment(
+    'CLOUDINARY_API_SECRET',
+  );
+
+  /// Cloudinary unsigned upload preset
+  static const String uploadPreset = 'fst_book_it';
+
+  /// Folder where profile images will be stored
+  static const String profileImagesFolder = 'fst_book_it/profile_images';
+
+  /// List of valid email domains for user authentication
+  /// - Teachers: @fst.utm.tn
+  /// - Students: @etudiant-fst.utm.tn
+  static const List<String> validEmailDomains = [
+    'fst.utm.tn',
+    'etudiant-fst.utm.tn',
+  ];
+
+  /// Base URL for API calls
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:3000/api',
+  );
+
+  /// Central registry for backend API endpoint paths.
+  static const String authSyncEndpoint = '/auth/sync';
+  static const String authMeEndpoint = '/auth/me';
+
+  /// Builds a full API URI from [apiBaseUrl] and a relative endpoint path.
+  static Uri apiUri(String endpoint) => Uri.parse('$apiBaseUrl$endpoint');
 }

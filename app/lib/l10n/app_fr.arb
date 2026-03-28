@@ -23,5 +23,190 @@
     "langFrench": "Français",
     "@langFrench": {
         "description": "French language label in the language selection dropdown"
+    },
+    "signUpAddProfilePhoto": "Ajouter une photo de profil",
+    "@signUpAddProfilePhoto": {
+        "description": "Label under avatar picker in sign-up screen"
+    },
+    "signUpUserNameLabel": "Nom d'utilisateur",
+    "@signUpUserNameLabel": {
+        "description": "Username text field label in sign-up screen"
+    },
+    "signUpUserNameHint": "Entrez votre nom d'utilisateur",
+    "@signUpUserNameHint": {
+        "description": "Username text field placeholder in sign-up screen"
+    },
+    "signUpUserNameRequired": "Le nom d'utilisateur est requis",
+    "@signUpUserNameRequired": {
+        "description": "Validation message when username is empty"
+    },
+    "signUpUserNameMinLength": "Le nom d'utilisateur doit contenir au moins 2 caractères",
+    "@signUpUserNameMinLength": {
+        "description": "Validation message when username is too short"
+    },
+    "signUpUserNameInvalidChars": "Le nom d'utilisateur ne peut contenir que des lettres, des espaces, des tirets et des apostrophes",
+    "@signUpUserNameInvalidChars": {
+        "description": "Validation message when username has disallowed characters"
+    },
+    "authEmailLabel": "E-mail",
+    "@authEmailLabel": {
+        "description": "Email text field label in sign-up screen"
+    },
+    "authEmailHint": "Entrez votre e-mail",
+    "@authEmailHint": {
+        "description": "Email text field placeholder in sign-up screen"
+    },
+    "authEmailRequired": "L'e-mail est requis",
+    "@authEmailRequired": {
+        "description": "Validation message when email is empty"
+    },
+    "authEmailInvalid": "Format d'e-mail invalide",
+    "@authEmailInvalid": {
+        "description": "Validation message when email format is invalid"
+    },
+    "authEmailDomainNotAllowed": "Le domaine de l'e-mail n'est pas autorisé",
+    "@authEmailDomainNotAllowed": {
+        "description": "Validation message when email domain is not in allowlist"
+    },
+    "authPasswordLabel": "Mot de passe",
+    "@authPasswordLabel": {
+        "description": "Password text field label in sign-up screen"
+    },
+    "authPasswordHint": "Entrez votre mot de passe",
+    "@authPasswordHint": {
+        "description": "Password text field placeholder in sign-up screen"
+    },
+    "authPasswordRequired": "Le mot de passe est requis",
+    "@authPasswordRequired": {
+        "description": "Validation message when password is empty"
+    },
+    "authPasswordMinLength": "Le mot de passe doit contenir au moins 8 caractères",
+    "@authPasswordMinLength": {
+        "description": "Validation message when password is too short"
+    },
+    "authPasswordNumber": "Le mot de passe doit contenir au moins un chiffre",
+    "@authPasswordNumber": {
+        "description": "Validation message when password has no number"
+    },
+    "authPasswordSpecialChar": "Le mot de passe doit contenir au moins un caractère spécial",
+    "@authPasswordSpecialChar": {
+        "description": "Validation message when password has no special character"
+    },
+    "authPasswordUppercase": "Le mot de passe doit contenir au moins une lettre majuscule",
+    "@authPasswordUppercase": {
+        "description": "Validation message when password has no uppercase letter"
+    },
+    "signUpConfirmPasswordLabel": "Confirmer le mot de passe",
+    "@signUpConfirmPasswordLabel": {
+        "description": "Confirm password field label in sign-up screen"
+    },
+    "signUpConfirmPasswordHint": "Entrez à nouveau votre mot de passe",
+    "@signUpConfirmPasswordHint": {
+        "description": "Confirm password field placeholder in sign-up screen"
+    },
+    "signUpConfirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+    "@signUpConfirmPasswordRequired": {
+        "description": "Validation message when confirm password is empty"
+    },
+    "signUpConfirmPasswordMismatch": "Les mots de passe ne correspondent pas",
+    "@signUpConfirmPasswordMismatch": {
+        "description": "Validation message when password and confirmation differ"
+    },
+    "signUpButton": "S'inscrire",
+    "@signUpButton": {
+        "description": "Primary call to action button label in sign-up screen"
+    },
+    "signUpOrSignUpWith": "Ou s'inscrire avec",
+    "@signUpOrSignUpWith": {
+        "description": "Divider label before social sign-up options"
+    },
+    "authContinueWithGoogle": "Continuer avec Google",
+    "@authContinueWithGoogle": {
+        "description": "Google auth button label shared by login and sign-up"
+    },
+    "authLogInButton": "Se connecter",
+    "@authLogInButton": {
+        "description": "Primary log in button label"
+    },
+    "authRememberMe": "Se souvenir de moi",
+    "@authRememberMe": {
+        "description": "Remember me checkbox label on login screen"
+    },
+    "authForgotPassword": "Mot de passe oublié ?",
+    "@authForgotPassword": {
+        "description": "Forgot password action label on login screen"
+    },
+    "authResetPasswordExplanation": "Entrez votre adresse e-mail et nous vous enverrons un lien de reinitialisation du mot de passe.",
+    "@authResetPasswordExplanation": {
+        "description": "Explanation text in forgot-password dialog"
+    },
+    "authResetPasswordUseAccountEmail": "Utilisez la meme adresse e-mail que celle de votre compte.",
+    "@authResetPasswordUseAccountEmail": {
+        "description": "Reminder text in forgot-password dialog to use account email"
+    },
+    "authCancel": "Annuler",
+    "@authCancel": {
+        "description": "Cancel action label"
+    },
+    "authResetPasswordButton": "Reinitialiser",
+    "@authResetPasswordButton": {
+        "description": "Reset password confirmation button label"
+    },
+    "authResetPasswordEmailSent": "E-mail de reinitialisation envoye. Veuillez verifier votre boite de reception.",
+    "@authResetPasswordEmailSent": {
+        "description": "Success message shown after sending password reset email"
+    },
+    "authLogInWith": "Ou se connecter avec",
+    "@authLogInWith": {
+        "description": "Divider label before social login options"
+    },
+    "authDontHaveAccount": "Vous n'avez pas de compte ?",
+    "@authDontHaveAccount": {
+        "description": "Prompt text on login screen for users without account"
+    },
+    "authSignUp": "S'inscrire",
+    "@authSignUp": {
+        "description": "Action text on login screen to navigate to sign-up"
+    },
+    "signUpAlreadyHaveAccount": "Vous avez déjà un compte",
+    "@signUpAlreadyHaveAccount": {
+        "description": "Prompt text for users who already have an account"
+    },
+    "signUpLogIn": "Se connecter",
+    "@signUpLogIn": {
+        "description": "Action text to navigate to log in screen"
+    },
+    "emailVerifTitle": "Vérifiez votre e-mail",
+    "@emailVerifTitle": {
+        "description": "Title on the email verification screen"
+    },
+    "emailVerifSubtitle": "Un lien de vérification a été envoyé à votre adresse e-mail. Veuillez cliquer sur ce lien pour vérifier votre compte.",
+    "@emailVerifSubtitle": {
+        "description": "Description text on the email verification screen"
+    },
+    "emailVerifResendEmail": "Renvoyer l'e-mail",
+    "@emailVerifResendEmail": {
+        "description": "Label for resend verification email button"
+    },
+    "emailVerifResendIn": "Renvoyer dans {time}",
+    "@emailVerifResendIn": {
+        "description": "Cooldown label for resend button",
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "emailVerifRefreshStatus": "Actualiser le statut",
+    "@emailVerifRefreshStatus": {
+        "description": "Label for refreshing verification status"
+    },
+    "emailVerifAlreadyVerifiedHint": "Déjà vérifié ? Veuillez actualiser le statut.",
+    "@emailVerifAlreadyVerifiedHint": {
+        "description": "Hint text below refresh button in verification screen"
+    },
+    "emailVerifBackToLogin": "Retour a la connexion",
+    "@emailVerifBackToLogin": {
+        "description": "Back to login action in verification screen"
     }
 }

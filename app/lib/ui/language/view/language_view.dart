@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../view_model/language_view_model.dart';
 
 /// A reusable language selector button widget.
-/// Displays a popup menu with available language options.
+/// Displays a popup menu with available language options and updates locale
+/// through LanguageViewModel.
 class LanguageSelectorButton extends StatelessWidget {
-  /// Callback when a language is selected.
-  final Function(Locale locale) onLanguageSelected;
-
-  const LanguageSelectorButton({required this.onLanguageSelected, super.key});
+  const LanguageSelectorButton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final currentLanguageCode = Localizations.localeOf(context).languageCode;
+    final languageViewModel = context.watch<LanguageViewModel>();
+    final currentLanguageCode = languageViewModel.currentLocale.languageCode;
 
     return PopupMenuButton<Locale>(
-      onSelected: onLanguageSelected,
+      onSelected: languageViewModel.changeLocale,
       itemBuilder: (BuildContext context) => [
         PopupMenuItem<Locale>(
           value: const Locale('en'),

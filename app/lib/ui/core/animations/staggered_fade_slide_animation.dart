@@ -27,20 +27,22 @@ class StaggeredFadeSlideAnimation extends StatelessWidget {
     required this.animationController,
     required this.index,
     required this.child,
-    this.staggerDelay = 0.2,
-    this.animationDuration = 0.4,
+    this.staggerDelay = 0.1,
+    this.animationDuration = 0.3,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final delay = staggerDelay * index;
+    final start = delay.clamp(0.0, 0.95);
+    final end = (start + animationDuration).clamp(start + 0.01, 1.0);
 
     // Fade animation
     final fadeAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(
         parent: animationController,
-        curve: Interval(delay, delay + animationDuration, curve: Curves.easeIn),
+        curve: Interval(start, end, curve: Curves.easeIn),
       ),
     );
 
@@ -49,11 +51,7 @@ class StaggeredFadeSlideAnimation extends StatelessWidget {
         Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
           CurvedAnimation(
             parent: animationController,
-            curve: Interval(
-              delay,
-              delay + animationDuration,
-              curve: Curves.easeOut,
-            ),
+            curve: Interval(start, end, curve: Curves.easeOut),
           ),
         );
 
