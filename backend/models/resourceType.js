@@ -48,8 +48,14 @@ const resourceTypeSchema = new mongoose.Schema(
       default: null,
     },
     icon: {
-      type: String, // Icon name or URL for the Flutter UI
-      default: null,
+      codePoint: {
+        type: Number, // Flutter IconData codePoint
+        default: null,
+      },
+      fontFamily: {
+        type: String, // Flutter IconData fontFamily (e.g. 'MaterialIcons')
+        default: null,
+      },
     },
     customFields: {
       type: [customFieldSchema],

@@ -13,7 +13,7 @@ import { safeParseJSON, deleteCloudinaryImage } from '../utils/helpers.js';
  * Accepts multipart/form-data with an optional 'image' field
  */
 export const createResource = asyncHandler(async (req, res) => {
-  const { name, resourceType, status, customFieldValues, location } = req.body;
+  const { name, resourceType, status, customFieldValues, location, blockedPeriods } = req.body;
 
   if (!name || !resourceType) {
     throw new ApiError(400, 'Name and resourceType are required');
@@ -35,6 +35,9 @@ export const createResource = asyncHandler(async (req, res) => {
     imageUrl = await uploadToCloudinary(req.file.buffer, 'fst-bookit/resources');
   }
 
+  // Parse blockedPeriods (arrives as JSON string from form-data)
+  const parsedBlockedPeriods = safeParseJSON(blockedPeriods);
+
   const resource = await Resource.create({
     name,
     resourceType,
@@ -42,6 +45,7 @@ export const createResource = asyncHandler(async (req, res) => {
     customFieldValues: parsedValues,
     location,
     image: imageUrl,
+    ...(parsedBlockedPeriods && { blockedPeriods: parsedBlockedPeriods }),
   });
 
   // Populate the resourceType for the response
@@ -92,7 +96,7 @@ export const updateResource = asyncHandler(async (req, res) => {
   const resource = await Resource.findById(req.params.id);
   if (!resource) throw new ApiError(404, 'Resource not found');
 
-  const { name, resourceType, status, customFieldValues, location } = req.body;
+  const { name, resourceType, status, customFieldValues, location, blockedPeriods } = req.body;
 
   // If changing the resource type, validate the new type exists
   if (resourceType && resourceType !== resource.resourceType.toString()) {
@@ -124,6 +128,9 @@ export const updateResource = asyncHandler(async (req, res) => {
   if (resourceType) resource.resourceType = resourceType;
   if (status) resource.status = status;
   if (location !== undefined) resource.location = location;
+  if (blockedPeriods !== undefined) {
+    resource.blockedPeriods = safeParseJSON(blockedPeriods) || blockedPeriods;
+  }
 
   await resource.save();
   await resource.populate('resourceType');

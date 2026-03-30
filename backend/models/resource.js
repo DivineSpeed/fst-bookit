@@ -33,6 +33,15 @@ const resourceSchema = new mongoose.Schema(
       type: String, // Photo URL
       default: null,
     },
+    blockedPeriods: {
+      type: [
+        {
+          startDate: { type: Date, required: true },
+          endDate: { type: Date, required: true },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true }
 );

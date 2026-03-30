@@ -59,6 +59,17 @@ export const createReservation = asyncHandler(async (req, res) => {
     throw new ApiError(400, `Resource is currently "${resourceDoc.status}" and cannot be reserved`);
   }
 
+  // Check if the requested time falls within a blocked period
+  const blocked = resourceDoc.blockedPeriods?.find(
+    (bp) => new Date(bp.startDate) < end && new Date(bp.endDate) > start
+  );
+  if (blocked) {
+    throw new ApiError(
+      409,
+      `Resource is blocked from ${blocked.startDate.toISOString()} to ${blocked.endDate.toISOString()}`
+    );
+  }
+
   // ── Issue 1 fix: Only block on approved reservations (admin picks between pending) ──
   const overlap = await Reservation.findOne({
     resource,
