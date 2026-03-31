@@ -52,7 +52,13 @@ class SignUpViewModel extends ChangeNotifier {
       _signUpCompleted = false;
       notifyListeners();
 
-      // Step 1: Upload profile image if provided
+      // Step 1: Sign up through auth repository to get Firebase uid
+      final credential = await _authRepository.signUp(
+        email: email,
+        password: password,
+      );
+
+      // Step 2: Upload profile image if provided
       String? imageUrl;
       if (imagePath != null) {
         imageUrl = await _authRepository.uploadProfileImage(
@@ -61,15 +67,9 @@ class SignUpViewModel extends ChangeNotifier {
         );
       }
 
-      // Step 2: Sign up through auth repository to get Firebase uid
-      final credential = await _authRepository.signUp(
-        email: email,
-        password: password,
-      );
-
-      // Step 3: Sync with backend — this persists the data in MongoDB
       final role = UserRoleUtil.assignRole(email: email).name;
 
+      // Step 3: Sync with backend — this persists the data in MongoDB
       try {
         final response = await _authRepository.syncUser(
           name: userName,
@@ -77,22 +77,20 @@ class SignUpViewModel extends ChangeNotifier {
           profileImage: imageUrl,
           playerId: OneSignal.User.pushSubscription.id,
         );
-        // Step 4: Parse the response
+        // Parse the response
         final user = UserModel.fromJson(response['data']);
         log('userModel after sync: ${user.toJson()}');
-
-        // Step 5: Send verification email only after successful backend sync.
-        await _authRepository.sendVerificationEmailToCurrentUser();
-
         _signUpCompleted = true;
       } catch (e) {
         // Sync failed — roll back by deleting the Firebase account
-        final createdUser = credential.user;
-        if (createdUser != null) {
-          await createdUser.delete();
-        } else {}
+        if (credential.user != null) {
+          await credential.user?.delete();
+        }
         throw Exception('Account setup failed. Please try again.');
       }
+
+      // Step 4: Send verification email only after successful backend sync.
+      await _authRepository.sendVerificationEmailToCurrentUser();
 
       notifyListeners();
     } on FirebaseAuthException catch (e) {
