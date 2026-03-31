@@ -22,6 +22,7 @@ import 'ui/core/theme/theme.dart';
 import 'ui/email_verif/view_model/email_verif_view_model.dart';
 import 'ui/language/view_model/language_view_model.dart';
 import 'ui/login/view_model/log_in_view_model.dart';
+import 'ui/logout/view_model/log_out_view_model.dart';
 import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
 
@@ -99,6 +100,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<EmailVerifViewModel>(
           create: (context) =>
               EmailVerifViewModel(authRepository: authRepository),
+        ),
+        ChangeNotifierProvider<LogOutViewModel>(
+          create: (context) => LogOutViewModel(authRepository: authRepository),
         ),
       ],
       child: Consumer<LanguageViewModel>(
