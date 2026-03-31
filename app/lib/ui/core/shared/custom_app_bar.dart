@@ -9,8 +9,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Whether to center the title. Defaults to true.
   final bool centerTitle;
 
+  /// Optional leading widget (e.g. back button).
+  final Widget? leading;
+
+  /// Optional action widgets.
+  ///
+  /// If provided, these replace the default language selector button.
+  final List<Widget>? actions;
+
   const CustomAppBar({
     this.centerTitle = true,
+    this.leading,
+    this.actions,
     super.key,
   });
 
@@ -19,13 +29,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return AppBar(
+      leading: leading,
       title: Text(l10n.onboarding_appTitle),
       centerTitle: centerTitle,
-      titleTextStyle: Theme.of(context).textTheme.headlineLarge?.copyWith(
+      titleTextStyle: Theme.of(context).textTheme.headlineMedium?.copyWith(
         color: Theme.of(context).colorScheme.primary,
         fontWeight: FontWeight.bold,
       ),
-      actions: [LanguageSelectorButton()],
+      actions: actions ?? [LanguageSelectorButton()],
     );
   }
 
