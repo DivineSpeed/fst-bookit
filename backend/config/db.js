@@ -7,7 +7,7 @@ const connectDB = async () => {
         mongoose.connection.on('connected', ()=> console.log
         ("Database Connected")
         )
-        await mongoose.connect(`${process.env.MONGODB_URI}/fstbookit`)
+        await mongoose.connect(`${process.env.MONGODB_URI}`)
         
     } catch (error) {
         console.error('DB connection failed:', error.message);
