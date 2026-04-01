@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../config/assets.dart';
-import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
+import '../../navbar/view/narbar_view.dart';
 import '../../login/view/login_view.dart';
 import '../view_model/email_verif_view_model.dart';
 
@@ -175,7 +175,7 @@ class _EmailVerifViewState extends State<EmailVerifView>
                               }
 
                               if (isVerified && context.mounted) {
-                                context.go(HomeScreen.routeName);
+                                context.go(NavBarView.routeName);
                               }
                             },
 

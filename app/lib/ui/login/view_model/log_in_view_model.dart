@@ -7,16 +7,20 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 import '../../../data/models/user/user_model.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/repositories/cache_repository.dart';
+import '../../../data/repositories/profile_repository.dart';
 
 class LogInViewModel extends ChangeNotifier {
   final AuthRepository _authRepository;
   final CacheRepository _cacheRepository;
+  final ProfileRepository _profileRepository;
 
   LogInViewModel({
     required AuthRepository authRepository,
     required CacheRepository cacheRepository,
+    required ProfileRepository profileRepository,
   }) : _authRepository = authRepository,
-       _cacheRepository = cacheRepository;
+       _cacheRepository = cacheRepository,
+       _profileRepository = profileRepository;
 
   // State variables
   bool _isLoading = false;
@@ -88,6 +92,7 @@ class LogInViewModel extends ChangeNotifier {
         // Step 4: Parse the response
         final user = UserModel.fromJson(response['data']);
         log('userModel after sync: ${user.toJson()}');
+        _profileRepository.setProfileFromSyncResponse(user);
 
         // Step 5: Send verification email only after successful backend sync.
         await _authRepository.sendVerificationEmailToCurrentUser();

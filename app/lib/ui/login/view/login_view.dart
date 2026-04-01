@@ -5,10 +5,10 @@ import 'package:provider/provider.dart';
 
 import '../../../config/app_config.dart';
 import '../../../config/assets.dart';
-import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/email_validator.dart';
 import '../../../utils/password_validator.dart';
+import '../../navbar/view/narbar_view.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/account_prompt_row.dart';
@@ -151,7 +151,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
               viewModel.consumeLogInCompleted();
               context.go(
                 user.emailVerified
-                    ? HomeScreen.routeName
+                    ? NavBarView.routeName
                     : EmailVerifView.routeName,
               );
             }

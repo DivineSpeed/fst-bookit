@@ -4,12 +4,12 @@ import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../config/assets.dart';
-import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../email_verif/view/email_verif_view.dart';
+import '../../navbar/view/narbar_view.dart';
 import '../../login/view/login_view.dart';
 import '../view_model/onboarding_view_model.dart';
 
@@ -126,7 +126,7 @@ class _OnboardingViewState extends State<OnboardingView>
                               user == null
                                   ? LoginView.routeName
                                   : (user.emailVerified
-                                        ? HomeScreen.routeName
+                                        ? NavBarView.routeName
                                         : EmailVerifView.routeName),
                             );
                           },

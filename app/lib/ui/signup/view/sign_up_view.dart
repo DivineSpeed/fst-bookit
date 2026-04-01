@@ -9,11 +9,11 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../../../home_screen.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../utils/email_validator.dart';
 import '../../../utils/name_validator.dart';
 import '../../../utils/password_validator.dart';
+import '../../navbar/view/narbar_view.dart';
 import '../../email_verif/view/email_verif_view.dart';
 import '../../core/animations/fade_animation.dart';
 import '../../core/animations/staggered_fade_slide_animation.dart';
@@ -126,7 +126,7 @@ class _SignUpViewState extends State<SignUpView> with TickerProviderStateMixin {
               viewModel.consumeSignUpCompleted();
               context.go(
                 user.emailVerified
-                    ? HomeScreen.routeName
+                    ? NavBarView.routeName
                     : EmailVerifView.routeName,
               );
             }

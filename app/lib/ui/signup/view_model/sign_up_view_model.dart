@@ -2,18 +2,23 @@ import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:fst_book_it/config/app_config.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 
+import '../../../config/app_config.dart';
 import '../../../data/models/user/user_model.dart';
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/profile_repository.dart';
 import '../../../utils/user_role_util.dart';
 
 class SignUpViewModel extends ChangeNotifier {
   final AuthRepository _authRepository;
+  final ProfileRepository _profileRepository;
 
-  SignUpViewModel({required AuthRepository authRepository})
-    : _authRepository = authRepository;
+  SignUpViewModel({
+    required AuthRepository authRepository,
+    required ProfileRepository profileRepository,
+  }) : _authRepository = authRepository,
+       _profileRepository = profileRepository;
 
   // State variables
   bool _isLoading = false;
@@ -80,6 +85,7 @@ class SignUpViewModel extends ChangeNotifier {
         // Parse the response
         final user = UserModel.fromJson(response['data']);
         log('userModel after sync: ${user.toJson()}');
+        _profileRepository.setProfileFromSyncResponse(user);
         _signUpCompleted = true;
       } catch (e) {
         // Sync failed — roll back by deleting the Firebase account
