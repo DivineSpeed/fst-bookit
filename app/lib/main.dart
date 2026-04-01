@@ -9,6 +9,7 @@ import 'config/app_config.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cache_repository.dart';
 import 'data/repositories/locale_repository.dart';
+import 'data/repositories/profile_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cache_service.dart';
 import 'data/services/locale_service.dart';
@@ -20,10 +21,13 @@ import 'ui/core/theme/app_fonts.dart';
 import 'ui/core/theme/text_theme_builder.dart';
 import 'ui/core/theme/theme.dart';
 import 'ui/email_verif/view_model/email_verif_view_model.dart';
+import 'ui/home/view_model/home_view_model.dart';
 import 'ui/language/view_model/language_view_model.dart';
 import 'ui/login/view_model/log_in_view_model.dart';
 import 'ui/logout/view_model/log_out_view_model.dart';
+import 'ui/navbar/view_model/navbar_view_model.dart';
 import 'ui/onboarding/view_model/onboarding_view_model.dart';
+import 'ui/profile/view_model/profile_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
 
 void main() async {
@@ -79,6 +83,7 @@ class MyApp extends StatelessWidget {
     );
     final cacheRepository = CacheRepository(cacheService: cacheService);
     final localeRepository = LocaleRepository(localeService: localeService);
+    final profileRepository = ProfileRepository(authRepository: authRepository);
 
     return MultiProvider(
       providers: [
@@ -88,14 +93,31 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<OnboardingViewModel>(
           create: (_) => OnboardingViewModel(authRepository),
         ),
+        ChangeNotifierProvider<HomeViewModel>(
+          create: (_) => HomeViewModel(profileRepository: profileRepository),
+        ),
+        ChangeNotifierProvider<NavBarViewModel>(
+          create: (_) => NavBarViewModel(
+            authRepository: authRepository,
+            profileRepository: profileRepository,
+          ),
+        ),
         ChangeNotifierProvider<SignUpViewModel>(
-          create: (_) => SignUpViewModel(authRepository: authRepository),
+          create: (_) => SignUpViewModel(
+            authRepository: authRepository,
+            profileRepository: profileRepository,
+          ),
         ),
         ChangeNotifierProvider<LogInViewModel>(
           create: (context) => LogInViewModel(
             authRepository: authRepository,
             cacheRepository: cacheRepository,
+            profileRepository: profileRepository,
           ),
+        ),
+        ChangeNotifierProvider<ProfileViewModel>(
+          create: (context) =>
+              ProfileViewModel(profileRepository: profileRepository),
         ),
         ChangeNotifierProvider<EmailVerifViewModel>(
           create: (context) =>
