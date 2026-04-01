@@ -36,6 +36,12 @@ final router = GoRouter(
       builder: (context, state) => LoginView(),
     ),
 
+    /// Route for the profile screen.
+    GoRoute(
+      path: ProfileView.routeName,
+      builder: (context, state) => const ProfileView(),
+    ),
+
     /// Route for the email verification screen.
     GoRoute(
       path: EmailVerifView.routeName,
