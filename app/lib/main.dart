@@ -28,6 +28,7 @@ import 'ui/logout/view_model/log_out_view_model.dart';
 import 'ui/navbar/view_model/navbar_view_model.dart';
 import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/profile/view_model/profile_view_model.dart';
+import 'ui/reservations/view_model/reservation_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
 
 void main() async {
@@ -95,6 +96,10 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<HomeViewModel>(
           create: (_) => HomeViewModel(profileRepository: profileRepository),
+        ),
+        ChangeNotifierProvider<ReservationViewModel>(
+          create: (_) =>
+              ReservationViewModel(profileRepository: profileRepository),
         ),
         ChangeNotifierProvider<NavBarViewModel>(
           create: (_) => NavBarViewModel(

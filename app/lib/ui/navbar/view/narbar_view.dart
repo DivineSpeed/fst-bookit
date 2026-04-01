@@ -1,24 +1,29 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:fst_book_it/ui/reservations/view/reservation_view.dart';
+import 'package:fst_book_it/ui/resources/view/resources_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/shared/custom_app_bar.dart';
+import '../../history/view/history_view.dart';
 import '../../home/view/home_view.dart';
+import '../../types/view/types_view.dart';
 import '../view_model/navbar_view_model.dart';
 import '../../logout/view/log_out_view.dart';
 import '../../onboarding/view/onboarding_view.dart';
 import '../../profile/view/profile_view.dart';
 
-/// Main authenticated landing screen.
+/// Authenticated navigation shell for the app.
 ///
 /// Responsibilities:
-/// - Displays top-level app chrome (app bar + drawer).
-/// - Reacts to Firebase auth state and redirects unauthenticated users.
-/// - Shows profile avatar in the app bar using data exposed by [NavBarViewModel].
-/// - Triggers an initial, cache-first profile load when needed.
+/// - Renders the shared app chrome (app bar + drawer).
+/// - Hosts a 4-item bottom navigation bar with role-based page sets.
+/// - Redirects unauthenticated sessions back to onboarding.
+/// - Displays the current user's avatar from [NavBarViewModel].
+/// - Triggers a one-time cache-first profile hydration.
 class NavBarView extends StatefulWidget {
-  /// /navbar
+  /// Route path used by [GoRouter] for this navigation shell.
   static String routeName = '/navbar';
   const NavBarView({super.key});
 
@@ -34,16 +39,33 @@ class _NavBarViewState extends State<NavBarView> {
     final viewModel = context.watch<NavBarViewModel>();
     final imageUrl = viewModel.profileImageUrl;
     final navLabels = viewModel.isAdmin
-        ? const ['Feature One', 'Feature Two', 'Feature Three', 'Feature Four']
-        : const ['Feature One', 'Feature Two', 'Feature Three', 'Feature Four'];
-    final navIcons = viewModel.isAdmin
         ? const [
-            Icons.admin_panel_settings,
-            Icons.manage_accounts,
-            Icons.analytics,
-            Icons.settings,
+            'Home',
+            'Types',
+            'Resources',
+            'Reservations',
           ]
-        : const [Icons.school, Icons.groups, Icons.event, Icons.book];
+        : const [
+            'Home',
+            'Resources',
+            'Reservations',
+            'History',
+          ];
+    final navIcons = viewModel.isAdmin
+        // Admin icons
+        ? const [
+            Icons.home,
+            Icons.category,
+            Icons.source,
+            Icons.event,
+          ]
+        // Regular user icons
+        : const [
+            Icons.home,
+            Icons.source,
+            Icons.event,
+            Icons.history,
+          ];
 
     // Perform initial profile hydration once per view-model lifecycle.
     // This keeps the first render lightweight and avoids duplicate network calls.
@@ -110,28 +132,23 @@ class _NavBarViewState extends State<NavBarView> {
             return const SizedBox.shrink();
           }
 
-          final roleLabel = viewModel.isAdmin
-              ? 'Admin'
-              : (viewModel.isTeacherOrClub ? 'Teacher/Club' : 'Unknown');
-
-          final displayedPages = <Widget>[
+          final adminPages = <Widget>[
             const HomeView(),
-            _FeaturePlaceholder(
-              title: navLabels[1],
-              roleLabel: roleLabel,
-              email: user.email ?? '',
-            ),
-            _FeaturePlaceholder(
-              title: navLabels[2],
-              roleLabel: roleLabel,
-              email: user.email ?? '',
-            ),
-            _FeaturePlaceholder(
-              title: navLabels[3],
-              roleLabel: roleLabel,
-              email: user.email ?? '',
-            ),
+            const TypesView(),
+            const ResourcesView(),
+            const ReservationView(),
           ];
+
+          final teacherClubPages = <Widget>[
+            const HomeView(),
+            const ResourcesView(),
+            const ReservationView(),
+            const HistoryView(),
+          ];
+
+          final displayedPages = viewModel.isAdmin
+              ? adminPages
+              : teacherClubPages;
 
           return displayedPages[_currentIndex];
         },
@@ -163,35 +180,6 @@ class _NavBarViewState extends State<NavBarView> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Simple placeholder widget for non-implemented features, showing user email and role.
-class _FeaturePlaceholder extends StatelessWidget {
-  final String title;
-  final String roleLabel;
-  final String email;
-
-  const _FeaturePlaceholder({
-    required this.title,
-    required this.roleLabel,
-    required this.email,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 8),
-          Text('Role: $roleLabel'),
-          const SizedBox(height: 8),
-          Text('Welcome, $email!'),
-        ],
       ),
     );
   }

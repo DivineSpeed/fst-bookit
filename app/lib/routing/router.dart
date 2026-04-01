@@ -1,11 +1,16 @@
 import 'package:go_router/go_router.dart';
 
 import '../ui/email_verif/view/email_verif_view.dart';
-import '../ui/navbar/view/narbar_view.dart';
+import '../ui/history/view/history_view.dart';
+import '../ui/home/view/home_view.dart';
 import '../ui/login/view/login_view.dart';
+import '../ui/navbar/view/narbar_view.dart';
 import '../ui/onboarding/view/onboarding_view.dart';
 import '../ui/profile/view/profile_view.dart';
+import '../ui/reservations/view/reservation_view.dart';
+import '../ui/resources/view/resources_view.dart';
 import '../ui/signup/view/sign_up_view.dart';
+import '../ui/types/view/types_view.dart';
 
 /// GoRouter configuration for the FST BookIT application.
 ///
@@ -25,12 +30,6 @@ final router = GoRouter(
       builder: (context, state) => SignUpView(),
     ),
 
-    /// Route for the home screen.
-    GoRoute(
-      path: NavBarView.routeName,
-      builder: (context, state) => const NavBarView(),
-    ),
-
     /// Route for the login screen.
     GoRoute(
       path: LoginView.routeName,
@@ -47,6 +46,42 @@ final router = GoRouter(
     GoRoute(
       path: EmailVerifView.routeName,
       builder: (context, state) => const EmailVerifView(),
+    ),
+
+    /// Route for the navbar screen.
+    GoRoute(
+      path: NavBarView.routeName,
+      builder: (context, state) => const NavBarView(),
+    ),
+
+    /// Route to Home screen (admin/teacher/club navbar first screen).
+    GoRoute(
+      path: HomeView.routeName,
+      builder: (context, state) => const HomeView(),
+    ),
+
+    /// Route for the resources types screen (admin navbar second screen).
+    GoRoute(
+      path: TypesView.routeName,
+      builder: (context, state) => const TypesView(),
+    ),
+
+    /// Route for the resources screen (admin navbar third screen | teacher/club second screen).
+    GoRoute(
+      path: ResourcesView.routeName,
+      builder: (context, state) => const ResourcesView(),
+    ),
+
+    /// Route for the reservations screen (admin navbar fourth screen | teacher/club third screen).
+    GoRoute(
+      path: ReservationView.routeName,
+      builder: (context, state) => const ReservationView(),
+    ),
+
+    /// Route for the history screen (teacher/club navbar fourth screen).
+    GoRoute(
+      path: HistoryView.routeName,
+      builder: (context, state) => const HistoryView(),
     ),
   ],
 );

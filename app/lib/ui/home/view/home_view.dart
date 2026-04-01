@@ -6,6 +6,7 @@ import 'admin_home.dart';
 import 'teacher_club_home.dart';
 
 class HomeView extends StatelessWidget {
+  static const routeName = '/home';
   const HomeView({super.key});
 
   @override
