@@ -139,14 +139,19 @@ class _OnboardingViewState extends State<OnboardingView>
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    icon: const Icon(Icons.arrow_forward, color: Colors.white),
-                    label: Text(
-                      l10n.onboarding_ctaButton,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    icon: viewModel.isCheckingCurrentUser
+                        ? null
+                        : const Icon(Icons.arrow_forward, color: Colors.white),
+                    label: viewModel.isCheckingCurrentUser
+                        ? CircularProgressIndicator()
+                        : Text(
+                            l10n.onboarding_ctaButton,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
                   ),
                 ),
               ],
