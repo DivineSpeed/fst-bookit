@@ -7,6 +7,7 @@ import ApiError from '../utils/ApiError.js';
 import QueryFeatures from '../utils/QueryFeatures.js';
 import { sendPushNotification } from '../services/onesignalService.js';
 import { sendBulkEmail, buildReservationEmailHtml } from '../services/emailService.js';
+import { findBlockedSession } from '../config/sessions.js';
 
 // ─── Teacher / Club endpoints ───────────────────────────────────────
 
@@ -67,6 +68,15 @@ export const createReservation = asyncHandler(async (req, res) => {
     throw new ApiError(
       409,
       `Resource is blocked from ${blocked.startDate.toISOString()} to ${blocked.endDate.toISOString()}`
+    );
+  }
+
+  // Check if the requested time overlaps a blocked session in the weekly schedule
+  const blockedSession = findBlockedSession(start, end, resourceDoc.weeklySchedule);
+  if (blockedSession) {
+    throw new ApiError(
+      409,
+      `Resource is blocked on ${blockedSession.dayName} during ${blockedSession.session}`
     );
   }
 

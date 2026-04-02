@@ -42,6 +42,18 @@ const resourceSchema = new mongoose.Schema(
       ],
       default: [],
     },
+    // Weekly recurring schedule — which sessions are blocked each day.
+    // Shape: { monday: [0,1,0,0,0,0], tuesday: [0,0,0,0,0,0], ... }
+    // 0 = available, 1 = blocked. Array indices map to config/sessions.js.
+    weeklySchedule: {
+      monday: { type: [Number], default: [] },
+      tuesday: { type: [Number], default: [] },
+      wednesday: { type: [Number], default: [] },
+      thursday: { type: [Number], default: [] },
+      friday: { type: [Number], default: [] },
+      saturday: { type: [Number], default: [] },
+      sunday: { type: [Number], default: [] },
+    },
   },
   { timestamps: true }
 );
