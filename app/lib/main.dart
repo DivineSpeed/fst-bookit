@@ -10,10 +10,12 @@ import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cache_repository.dart';
 import 'data/repositories/locale_repository.dart';
 import 'data/repositories/profile_repository.dart';
+import 'data/repositories/resources_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cache_service.dart';
 import 'data/services/locale_service.dart';
 import 'data/services/profile_image_service.dart';
+import 'data/services/resources_service.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
@@ -30,6 +32,7 @@ import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/profile/view_model/profile_view_model.dart';
 import 'ui/reservations/view_model/reservation_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
+import 'ui/resources/view_model/resources_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,6 +80,8 @@ class MyApp extends StatelessWidget {
     final profileImageService = ProfileImageService();
     final cacheService = CacheService();
     final localeService = LocaleService();
+    final resourcesService = ResourcesService();
+
 
     final authRepository = AuthRepository(
       authService: authService,
@@ -85,6 +90,7 @@ class MyApp extends StatelessWidget {
     final cacheRepository = CacheRepository(cacheService: cacheService);
     final localeRepository = LocaleRepository(localeService: localeService);
     final profileRepository = ProfileRepository(authRepository: authRepository);
+    final resourcesRepository = ResourcesRepository(resourcesService: resourcesService);
 
     return MultiProvider(
       providers: [
@@ -127,6 +133,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<EmailVerifViewModel>(
           create: (context) =>
               EmailVerifViewModel(authRepository: authRepository),
+        ),
+        ChangeNotifierProvider<ResourcesViewModel>(
+          create: (_) => ResourcesViewModel(resourcesRepository: resourcesRepository),
         ),
         ChangeNotifierProvider<LogOutViewModel>(
           create: (context) => LogOutViewModel(authRepository: authRepository),
