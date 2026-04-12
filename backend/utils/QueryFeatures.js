@@ -12,6 +12,7 @@
  *   const pagination = await features.getPaginationInfo(Resource);
  *
  * Supported query params:
+ *   ?search=B2                            → name search (case-insensitive regex)
  *   ?status=available&capacity[gte]=20   → filtering
  *   ?sort=-createdAt,name                → sorting (- prefix = descending)
  *   ?fields=name,status,location         → field selection
@@ -35,7 +36,7 @@ class QueryFeatures {
     const queryObj = { ...this.queryString };
 
     // Remove non-filter params
-    const excludedFields = ['page', 'limit', 'sort', 'fields'];
+    const excludedFields = ['page', 'limit', 'sort', 'fields', 'search'];
     excludedFields.forEach((field) => delete queryObj[field]);
 
     // Add $ prefix to comparison operators (gte → $gte, etc.)
@@ -47,6 +48,21 @@ class QueryFeatures {
 
     this.filterObj = JSON.parse(queryStr);
     this.query = this.query.find(this.filterObj);
+    return this;
+  }
+
+  /**
+   * Search: case-insensitive regex match on the 'name' field.
+   *
+   * Example: ?search=B2
+   * Becomes: { name: { $regex: 'B2', $options: 'i' } }
+   */
+  search() {
+    if (this.queryString.search) {
+      const searchRegex = { name: { $regex: this.queryString.search, $options: 'i' } };
+      this.query = this.query.find(searchRegex);
+      this.filterObj = { ...this.filterObj, ...searchRegex };
+    }
     return this;
   }
 

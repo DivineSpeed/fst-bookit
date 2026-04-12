@@ -33,6 +33,7 @@ export const createResourceType = asyncHandler(async (req, res) => {
 export const getAllResourceTypes = asyncHandler(async (req, res) => {
   const features = new QueryFeatures(ResourceType.find(), req.query)
     .filter()
+    .search()
     .sort()
     .selectFields()
     .paginate();

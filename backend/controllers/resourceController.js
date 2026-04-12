@@ -68,6 +68,7 @@ export const createResource = asyncHandler(async (req, res) => {
 export const getAllResources = asyncHandler(async (req, res) => {
   const features = new QueryFeatures(Resource.find(), req.query)
     .filter()
+    .search()
     .sort()
     .selectFields()
     .paginate();

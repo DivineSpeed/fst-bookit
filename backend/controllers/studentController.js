@@ -82,6 +82,7 @@ export const uploadStudents = asyncHandler(async (req, res) => {
 export const getAllStudents = asyncHandler(async (req, res) => {
   const features = new QueryFeatures(Student.find(), req.query)
     .filter()
+    .search()
     .sort()
     .selectFields()
     .paginate();
