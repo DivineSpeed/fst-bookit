@@ -5,9 +5,11 @@ import 'package:fst_book_it/ui/resources/view/resources_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../history/view/history_view.dart';
 import '../../home/view/home_view.dart';
+import '../../language/view/language_view.dart';
 import '../../types/view/types_view.dart';
 import '../view_model/navbar_view_model.dart';
 import '../../logout/view/log_out_view.dart';
@@ -37,19 +39,20 @@ class _NavBarViewState extends State<NavBarView> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<NavBarViewModel>();
+    final l10n = AppLocalizations.of(context)!;
     final imageUrl = viewModel.profileImageUrl;
     final navLabels = viewModel.isAdmin
-        ? const [
-            'Home',
-            'Types',
-            'Resources',
-            'Reservations',
+        ? [
+            l10n.navLabelHome,
+            l10n.navLabelTypes,
+            l10n.navLabelResources,
+            l10n.navLabelReservations,
           ]
-        : const [
-            'Home',
-            'Resources',
-            'Reservations',
-            'History',
+        : [
+            l10n.navLabelHome,
+            l10n.navLabelResources,
+            l10n.navLabelReservations,
+            l10n.navLabelHistory,
           ];
     final navIcons = viewModel.isAdmin
         // Admin icons
@@ -176,7 +179,10 @@ class _NavBarViewState extends State<NavBarView> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 16,
-              children: const [LogOutView()],
+              children: const [
+                LogOutView(),
+                LanguageSelectorButton(),
+              ],
             ),
           ),
         ),
