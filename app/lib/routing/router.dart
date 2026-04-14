@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../data/models/type/resource_type_model.dart';
 import '../ui/email_verif/view/email_verif_view.dart';
 import '../ui/history/view/history_view.dart';
 import '../ui/home/view/home_view.dart';
@@ -10,6 +11,9 @@ import '../ui/profile/view/profile_view.dart';
 import '../ui/reservations/view/reservation_view.dart';
 import '../ui/resources/view/resources_view.dart';
 import '../ui/signup/view/sign_up_view.dart';
+import '../ui/types/view/add_type_view.dart';
+import '../ui/types/view/edit_type_view.dart';
+import '../ui/types/view/type_detail_view.dart';
 import '../ui/types/view/types_view.dart';
 
 /// GoRouter configuration for the FST BookIT application.
@@ -64,6 +68,30 @@ final router = GoRouter(
     GoRoute(
       path: TypesView.routeName,
       builder: (context, state) => const TypesView(),
+    ),
+
+    /// Route for the add resource type screen (admin navbar second screen -> add type).
+    GoRoute(
+      path: AddTypeView.routeName,
+      builder: (context, state) => const AddTypeView(),
+    ),
+
+    /// Route for editing an existing resource type.
+    GoRoute(
+      path: EditTypeView.routeName,
+      builder: (context, state) {
+        final type = state.extra! as ResourceTypeModel;
+        return EditTypeView(resourceType: type);
+      },
+    ),
+
+    /// Route for the resource type detail screen.
+    GoRoute(
+      path: TypeDetailView.routeName,
+      builder: (context, state) {
+        final type = state.extra! as ResourceTypeModel;
+        return TypeDetailView(resourceType: type);
+      },
     ),
 
     /// Route for the resources screen (admin navbar third screen | teacher/club second screen).

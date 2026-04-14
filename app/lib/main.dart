@@ -10,10 +10,12 @@ import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cache_repository.dart';
 import 'data/repositories/locale_repository.dart';
 import 'data/repositories/profile_repository.dart';
+import 'data/repositories/resource_type_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cache_service.dart';
 import 'data/services/locale_service.dart';
 import 'data/services/profile_image_service.dart';
+import 'data/services/resource_type_service.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
@@ -30,6 +32,7 @@ import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/profile/view_model/profile_view_model.dart';
 import 'ui/reservations/view_model/reservation_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
+import 'ui/types/view_model/types_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -77,6 +80,7 @@ class MyApp extends StatelessWidget {
     final profileImageService = ProfileImageService();
     final cacheService = CacheService();
     final localeService = LocaleService();
+    final resourceTypeService = ResourceTypeService(authService: authService);
 
     final authRepository = AuthRepository(
       authService: authService,
@@ -85,6 +89,9 @@ class MyApp extends StatelessWidget {
     final cacheRepository = CacheRepository(cacheService: cacheService);
     final localeRepository = LocaleRepository(localeService: localeService);
     final profileRepository = ProfileRepository(authRepository: authRepository);
+    final resourceTypeRepository = ResourceTypeRepository(
+      service: resourceTypeService,
+    );
 
     return MultiProvider(
       providers: [
@@ -130,6 +137,10 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<LogOutViewModel>(
           create: (context) => LogOutViewModel(authRepository: authRepository),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              TypesViewModel(resourceTypeRepository: resourceTypeRepository),
         ),
       ],
       child: Consumer<LanguageViewModel>(

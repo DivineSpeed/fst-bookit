@@ -208,5 +208,359 @@
     "emailVerifBackToLogin": "Back to Login",
     "@emailVerifBackToLogin": {
         "description": "Back to login action in verification screen"
+    },
+    "typesDeleteMissingId": "This type cannot be deleted: missing id.",
+    "@typesDeleteMissingId": {
+        "description": "Snackbar message when trying to delete a type without backend id"
+    },
+    "typesDeleteConfirmTitle": "Delete Resource Type?",
+    "@typesDeleteConfirmTitle": {
+        "description": "Title of confirmation dialog before deleting a resource type"
+    },
+    "typesDeleteConfirmMessage": "Are you sure you want to delete \"{typeName}\"?\nThis may fail if related resources still exist.",
+    "@typesDeleteConfirmMessage": {
+        "description": "Confirmation dialog body before deleting a resource type",
+        "placeholders": {
+            "typeName": {
+                "type": "String"
+            }
+        }
+    },
+    "typesDeleteCancel": "Cancel",
+    "@typesDeleteCancel": {
+        "description": "Cancel action in delete confirmation dialog"
+    },
+    "typesDeleteConfirm": "Delete",
+    "@typesDeleteConfirm": {
+        "description": "Confirm action in delete confirmation dialog"
+    },
+    "typesDeleteInProgress": "Deleting resource type...",
+    "@typesDeleteInProgress": {
+        "description": "Blocking loader message while deleting a resource type"
+    },
+    "typesDeleteCascadeSummary": " (resources: {resources}, reservations: {reservations}, issues: {issues}, notifications: {notifications})",
+    "@typesDeleteCascadeSummary": {
+        "description": "Suffix appended to delete success messages showing cascaded deleted entities",
+        "placeholders": {
+            "resources": {
+                "type": "int"
+            },
+            "reservations": {
+                "type": "int"
+            },
+            "issues": {
+                "type": "int"
+            },
+            "notifications": {
+                "type": "int"
+            }
+        }
+    },
+    "typesDeleteRelatedDataTitle": "Related Data Found",
+    "@typesDeleteRelatedDataTitle": {
+        "description": "Title shown when deleting a type requires force due to related data"
+    },
+    "typesDeleteRelatedDataMessage": "{shortMessage}\n\nYou can force delete this type, but this will permanently delete related resources, reservations, issue reports, and notifications.",
+    "@typesDeleteRelatedDataMessage": {
+        "description": "Dialog message shown when delete can be forced with cascade",
+        "placeholders": {
+            "shortMessage": {
+                "type": "String"
+            }
+        }
+    },
+    "typesDeleteKeepType": "Keep Type",
+    "@typesDeleteKeepType": {
+        "description": "Action to cancel force delete and keep the resource type"
+    },
+    "typesDeleteForce": "Force Delete",
+    "@typesDeleteForce": {
+        "description": "Action to proceed with force deleting resource type and related data"
+    },
+    "typesDeleteForceInProgress": "Force deleting type and related data...",
+    "@typesDeleteForceInProgress": {
+        "description": "Blocking loader message while force deleting resource type"
+    },
+    "typesSearchHint": "Search resource types",
+    "@typesSearchHint": {
+        "description": "Search bar hint text in resource types screen"
+    },
+    "typesSectionClassification": "Inventory Classification",
+    "@typesSectionClassification": {
+        "description": "Small section heading on resource types list screen"
+    },
+    "typesSectionCataloged": "Cataloged Types",
+    "@typesSectionCataloged": {
+        "description": "Main title heading on resource types list screen"
+    },
+    "typesRetry": "Retry",
+    "@typesRetry": {
+        "description": "Retry action label in resource types list error state"
+    },
+    "typesEmpty": "No resource types found.",
+    "@typesEmpty": {
+        "description": "Empty-state message in resource types list"
+    },
+    "navLabelHome": "Home",
+    "@navLabelHome": {
+        "description": "Bottom navigation label for home tab"
+    },
+    "navLabelTypes": "Types",
+    "@navLabelTypes": {
+        "description": "Bottom navigation label for resource types tab"
+    },
+    "navLabelResources": "Resources",
+    "@navLabelResources": {
+        "description": "Bottom navigation label for resources tab"
+    },
+    "navLabelReservations": "Reservations",
+    "@navLabelReservations": {
+        "description": "Bottom navigation label for reservations tab"
+    },
+    "navLabelHistory": "History",
+    "@navLabelHistory": {
+        "description": "Bottom navigation label for history tab"
+    },
+    "commonOk": "OK",
+    "@commonOk": {
+        "description": "Generic confirmation button label"
+    },
+    "typeFormCreateTitle": "Create Resource Type",
+    "@typeFormCreateTitle": {
+        "description": "App bar title for creating a resource type"
+    },
+    "typeFormEditTitle": "Edit Resource Type",
+    "@typeFormEditTitle": {
+        "description": "App bar title for editing a resource type"
+    },
+    "typeFormSave": "Save",
+    "@typeFormSave": {
+        "description": "Primary save action label in resource type form"
+    },
+    "typeFormUpdate": "Update",
+    "@typeFormUpdate": {
+        "description": "Primary update action label in resource type form"
+    },
+    "typeFormCancel": "Cancel",
+    "@typeFormCancel": {
+        "description": "Secondary cancel action label in resource type form"
+    },
+    "typeEditMissingId": "Cannot edit this type: missing id.",
+    "@typeEditMissingId": {
+        "description": "Snackbar message shown when edit cannot proceed due to missing id"
+    },
+    "typeEditBlockedTitle": "Edit Blocked",
+    "@typeEditBlockedTitle": {
+        "description": "Dialog title shown when editing is blocked by related resources"
+    },
+    "typeFormStep1": "STEP 1 OF 2",
+    "@typeFormStep1": {
+        "description": "Step label for first section in resource type form"
+    },
+    "typeFormRequiredBuilder": "Required Fields Builder",
+    "@typeFormRequiredBuilder": {
+        "description": "Section title for required fields in resource type form"
+    },
+    "typeFormNameLabel": "Resource Type Name",
+    "@typeFormNameLabel": {
+        "description": "Label for resource type name field"
+    },
+    "typeFormNameHint": "e.g. Conference Room",
+    "@typeFormNameHint": {
+        "description": "Hint text for resource type name field"
+    },
+    "typeFormNameRequired": "Please enter a name",
+    "@typeFormNameRequired": {
+        "description": "Validation message when resource type name is empty"
+    },
+    "typeFormDescriptionLabel": "Description",
+    "@typeFormDescriptionLabel": {
+        "description": "Label for resource type description field"
+    },
+    "typeFormDescriptionHint": "e.g. A room for hosting conferences",
+    "@typeFormDescriptionHint": {
+        "description": "Hint text for resource type description field"
+    },
+    "typeFormStep2": "STEP 2 OF 2",
+    "@typeFormStep2": {
+        "description": "Step label for second section in resource type form"
+    },
+    "typeFormCustomBuilder": "Custom Fields Builder",
+    "@typeFormCustomBuilder": {
+        "description": "Section title for custom fields in resource type form"
+    },
+    "typeFormAddField": "Add",
+    "@typeFormAddField": {
+        "description": "Button label for adding a custom field card"
+    },
+    "typeFieldRequired": "Required",
+    "@typeFieldRequired": {
+        "description": "Label for required switch in custom field card"
+    },
+    "typeFieldNameLabel": "Field Name",
+    "@typeFieldNameLabel": {
+        "description": "Label for custom field name input"
+    },
+    "typeFieldNameHint": "e.g. has_projector",
+    "@typeFieldNameHint": {
+        "description": "Hint text for custom field name input"
+    },
+    "typeFieldNameRequired": "Please enter a field name",
+    "@typeFieldNameRequired": {
+        "description": "Validation message when custom field name is empty"
+    },
+    "typeFieldTypeLabel": "Field Type",
+    "@typeFieldTypeLabel": {
+        "description": "Label for custom field type dropdown"
+    },
+    "typeFieldTypeHint": "Select field type",
+    "@typeFieldTypeHint": {
+        "description": "Hint text for custom field type dropdown"
+    },
+    "typeFieldTypeRequired": "Please select a field type",
+    "@typeFieldTypeRequired": {
+        "description": "Validation message when custom field type is not selected"
+    },
+    "typeFieldEnumValuesLabel": "Enum Values",
+    "@typeFieldEnumValuesLabel": {
+        "description": "Label for enum values input in custom field card"
+    },
+    "typeFieldEnumValuesHint": "e.g. Available, Busy",
+    "@typeFieldEnumValuesHint": {
+        "description": "Hint text for enum values input"
+    },
+    "typeFieldEnumValuesRequired": "Please enter enum values",
+    "@typeFieldEnumValuesRequired": {
+        "description": "Validation message when enum field has no values"
+    },
+    "typeFieldDefaultValueLabel": "Default Value",
+    "@typeFieldDefaultValueLabel": {
+        "description": "Label for custom field default value input"
+    },
+    "typeFieldDefaultValueOptionalHint": "Optional default value",
+    "@typeFieldDefaultValueOptionalHint": {
+        "description": "Fallback hint for optional default value input"
+    },
+    "typeFieldSelectTypeFirst": "Select a field type first",
+    "@typeFieldSelectTypeFirst": {
+        "description": "Validation message shown when default value validation runs before selecting type"
+    },
+    "typeFieldDefaultEnumHint": "Select default enum value",
+    "@typeFieldDefaultEnumHint": {
+        "description": "Hint text for enum default value dropdown"
+    },
+    "typeFieldNoDefaultValue": "No default value",
+    "@typeFieldNoDefaultValue": {
+        "description": "Option label for empty enum default value"
+    },
+    "typeFieldTypeString": "string",
+    "@typeFieldTypeString": {
+        "description": "Localized label for custom field type string"
+    },
+    "typeFieldTypeNumber": "number",
+    "@typeFieldTypeNumber": {
+        "description": "Localized label for custom field type number"
+    },
+    "typeFieldTypeBoolean": "boolean",
+    "@typeFieldTypeBoolean": {
+        "description": "Localized label for custom field type boolean"
+    },
+    "typeFieldTypeEnum": "enum",
+    "@typeFieldTypeEnum": {
+        "description": "Localized label for custom field type enum"
+    },
+    "typeFieldDefaultHintString": "e.g. Meeting Room A",
+    "@typeFieldDefaultHintString": {
+        "description": "Default value hint for string custom fields"
+    },
+    "typeFieldDefaultHintNumber": "e.g. 12 or 12.5",
+    "@typeFieldDefaultHintNumber": {
+        "description": "Default value hint for number custom fields"
+    },
+    "typeFieldDefaultHintBoolean": "true or false",
+    "@typeFieldDefaultHintBoolean": {
+        "description": "Default value hint for boolean custom fields"
+    },
+    "typeFieldDefaultHintEnum": "Must match one enum value",
+    "@typeFieldDefaultHintEnum": {
+        "description": "Default value hint for enum custom fields"
+    },
+    "typeFieldErrorInvalidNumber": "Enter a valid number",
+    "@typeFieldErrorInvalidNumber": {
+        "description": "Validation message for invalid numeric default value"
+    },
+    "typeFieldErrorUseTrueFalse": "Use true or false",
+    "@typeFieldErrorUseTrueFalse": {
+        "description": "Validation message for invalid boolean default value"
+    },
+    "typeFieldErrorEnumDefault": "Default must be one of enum values",
+    "@typeFieldErrorEnumDefault": {
+        "description": "Validation message for invalid enum default value"
+    },
+    "typeIconSelectionLabel": "Icon Selection",
+    "@typeIconSelectionLabel": {
+        "description": "Label above icon picker in resource type form"
+    },
+    "typeIconSelectionHint": "Swipe horizontally to see more icons",
+    "@typeIconSelectionHint": {
+        "description": "Helper text for icon picker horizontal list"
+    },
+    "typeCardFieldsCount": "{count} Fields",
+    "@typeCardFieldsCount": {
+        "description": "Fields count label shown in resource type card",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "typeCardActionsTooltip": "Type actions",
+    "@typeCardActionsTooltip": {
+        "description": "Tooltip for the resource type card actions menu"
+    },
+    "typeCardEditAction": "Edit type",
+    "@typeCardEditAction": {
+        "description": "Popup menu action to edit a resource type"
+    },
+    "typeCardDeleteAction": "Delete type",
+    "@typeCardDeleteAction": {
+        "description": "Popup menu action to delete a resource type"
+    },
+    "typeDetailInfoTitle": "RESOURCE TYPE INFO",
+    "@typeDetailInfoTitle": {
+        "description": "Section title in resource type detail screen"
+    },
+    "typeDetailNoDescription": "No description provided.",
+    "@typeDetailNoDescription": {
+        "description": "Fallback text when resource type description is empty"
+    },
+    "typeDetailCustomFieldsCount": "CUSTOM FIELDS ({count})",
+    "@typeDetailCustomFieldsCount": {
+        "description": "Custom fields section title with total count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "typeDetailRequired": "Required",
+    "@typeDetailRequired": {
+        "description": "Badge text for required custom field in detail screen"
+    },
+    "typeDetailOptional": "Optional",
+    "@typeDetailOptional": {
+        "description": "Badge text for optional custom field in detail screen"
+    },
+    "typeDetailTypeLabel": "Type",
+    "@typeDetailTypeLabel": {
+        "description": "Label for custom field type row in detail screen"
+    },
+    "typeDetailEnumValuesLabel": "Enum Values",
+    "@typeDetailEnumValuesLabel": {
+        "description": "Label for enum values block in detail screen"
+    },
+    "typeDetailDefaultLabel": "Default",
+    "@typeDetailDefaultLabel": {
+        "description": "Label for default value row in detail screen"
     }
 }
