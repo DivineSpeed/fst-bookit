@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../resource_type/resource_type_model.dart';
+import '../type/resource_type_model.dart';
 
 part 'resource_model.freezed.dart';
 part 'resource_model.g.dart';

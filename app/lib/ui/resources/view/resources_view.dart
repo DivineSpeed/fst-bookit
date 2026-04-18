@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/models/resource/resource_model.dart';
-import '../../../data/models/resource_type/resource_type_model.dart';
+import '../../../data/models/type/resource_type_model.dart';
 import '../view_model/resources_view_model.dart';
 import 'resource_detail_view.dart';
 
@@ -265,7 +265,12 @@ class _TypeChips extends StatelessWidget {
           final type = allTypes[index];
           final isSelected = viewModel.selectedTypeId == type?.id;
           return ChoiceChip(
-            avatar: type?.icon != null ? Icon(type!.icon, size: 16) : null,
+            avatar: type?.icon != null
+    ? Icon(
+        IconData(type!.icon!.codePoint, fontFamily: type.icon!.fontFamily),
+        size: 16,
+      )
+    : null,
             label: Text(type?.name ?? 'All'),
             selected: isSelected,
             onSelected: (_) async {

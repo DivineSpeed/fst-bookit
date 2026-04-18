@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../view_model/resources_view_model.dart';
+import '../../../data/models/type/resource_type_model.dart';
+
 
 /// Displays full details of a single resource.
 ///
@@ -114,12 +116,15 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
                 // Type + Status
                 Row(
                   children: [
-                    if (resource.resourceType.icon != null)
-                      Icon(
-                        resource.resourceType.icon,
-                        size: 16,
-                        color: colorScheme.primary,
-                      ),
+                   if (resource.resourceType.icon != null)
+  Icon(
+    IconData(
+      resource.resourceType.icon!.codePoint,
+      fontFamily: resource.resourceType.icon!.fontFamily,
+    ),
+    size: 16,
+    color: colorScheme.primary,
+  ),
                     const SizedBox(width: 6),
                     Text(
                       resource.resourceType.name.toUpperCase(),
@@ -239,12 +244,18 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
     );
   }
 
-  String _formatValue(String fieldType, dynamic value) {
-    if (fieldType == 'boolean') {
-      return (value == true || value == 'true') ? 'Yes' : 'No';
-    }
+ String _formatValue(CustomFieldType fieldType, dynamic value) {
+  if (fieldType == CustomFieldType.boolean) {
+    return (value == true || value == 'true') ? 'Yes' : 'No';
+  }
+  if (fieldType == CustomFieldType.number) {
     return '$value';
   }
+  if (fieldType == CustomFieldType.enumType) {
+    return '$value';
+  }
+  return '$value';
+}
 }
 
 // ── Info row ──────────────────────────────────────────────────────────────────

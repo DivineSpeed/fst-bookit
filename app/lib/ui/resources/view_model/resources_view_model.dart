@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../data/models/resource/resource_model.dart';
-import '../../../data/models/resource_type/resource_type_model.dart';
+import '../../../data/models/type/resource_type_model.dart';
 import '../../../data/repositories/resources_repository.dart';
 
 class ResourcesViewModel extends ChangeNotifier {

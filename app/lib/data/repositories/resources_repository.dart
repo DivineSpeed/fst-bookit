@@ -1,5 +1,5 @@
 import '../models/resource/resource_model.dart';
-import '../models/resource_type/resource_type_model.dart';
+import '../models/type/resource_type_model.dart';
 import '../services/resources_service.dart';
 
 class ResourcesRepository {

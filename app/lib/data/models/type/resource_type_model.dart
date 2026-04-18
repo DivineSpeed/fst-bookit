@@ -17,9 +17,10 @@ enum CustomFieldType {
 @freezed
 abstract class ResourceTypeModel with _$ResourceTypeModel {
   const factory ResourceTypeModel({
+    @JsonKey(name: '_id') String? id,
     required String name,
-    required String description,
-    required ResourceTypeIconDataModel icon,
+    String? description,
+    ResourceTypeIconDataModel? icon,
     @Default([]) List<CustomFieldModel> customFields,
   }) = _ResourceTypeModel;
 

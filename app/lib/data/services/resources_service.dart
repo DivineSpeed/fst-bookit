@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/resource/resource_model.dart';
-import '../models/resource_type/resource_type_model.dart';
+import '../models/type/resource_type_model.dart';
 import '../../../config/app_config.dart';
 
 class ResourcesService {
