@@ -68,6 +68,7 @@ class AppConfig {
   static const String authSyncEndpoint = '/auth/sync';
   static const String authMeEndpoint = '/auth/me';
   static const String resourceTypesEndpoint = '/resource-types';
+  static const String resourcesEndpoint = '/resources';
 
   /// Builds a full API URI from [apiBaseUrl] and a relative endpoint path.
   static Uri apiUri(String endpoint) => Uri.parse('$apiBaseUrl$endpoint');
