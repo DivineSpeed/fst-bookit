@@ -10,11 +10,13 @@ import 'data/repositories/auth_repository.dart';
 import 'data/repositories/cache_repository.dart';
 import 'data/repositories/locale_repository.dart';
 import 'data/repositories/profile_repository.dart';
+import 'data/repositories/resource_repository.dart';
 import 'data/repositories/resource_type_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cache_service.dart';
 import 'data/services/locale_service.dart';
 import 'data/services/profile_image_service.dart';
+import 'data/services/resource_service.dart';
 import 'data/services/resource_type_service.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
@@ -31,6 +33,7 @@ import 'ui/navbar/view_model/navbar_view_model.dart';
 import 'ui/onboarding/view_model/onboarding_view_model.dart';
 import 'ui/profile/view_model/profile_view_model.dart';
 import 'ui/reservations/view_model/reservation_view_model.dart';
+import 'ui/resources/view_model/resources_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
 import 'ui/types/view_model/types_view_model.dart';
 
@@ -80,6 +83,7 @@ class MyApp extends StatelessWidget {
     final profileImageService = ProfileImageService();
     final cacheService = CacheService();
     final localeService = LocaleService();
+    final resourceService = ResourceService(authService: authService);
     final resourceTypeService = ResourceTypeService(authService: authService);
 
     final authRepository = AuthRepository(
@@ -89,6 +93,7 @@ class MyApp extends StatelessWidget {
     final cacheRepository = CacheRepository(cacheService: cacheService);
     final localeRepository = LocaleRepository(localeService: localeService);
     final profileRepository = ProfileRepository(authRepository: authRepository);
+    final resourceRepository = ResourceRepository(service: resourceService);
     final resourceTypeRepository = ResourceTypeRepository(
       service: resourceTypeService,
     );
@@ -107,6 +112,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider<ReservationViewModel>(
           create: (_) =>
               ReservationViewModel(profileRepository: profileRepository),
+        ),
+        ChangeNotifierProvider<ResourcesViewModel>(
+          create: (_) => ResourcesViewModel(
+            resourceRepository: resourceRepository,
+            profileRepository: profileRepository,
+          ),
         ),
         ChangeNotifierProvider<NavBarViewModel>(
           create: (_) => NavBarViewModel(

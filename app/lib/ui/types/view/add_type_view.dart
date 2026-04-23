@@ -19,31 +19,32 @@ class AddTypeView extends StatefulWidget {
 
 class _AddTypeViewState extends State<AddTypeView> {
   /// Shared types view model used to submit create operation.
-  late final TypesViewModel _viewModel;
+  TypesViewModel? _viewModel;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       _viewModel = context.read<TypesViewModel>();
-      _viewModel.addListener(_onViewModelChanged);
+      _viewModel!.addListener(_onViewModelChanged);
     });
   }
 
   @override
   void dispose() {
-    _viewModel.removeListener(_onViewModelChanged);
+    _viewModel?.removeListener(_onViewModelChanged);
     super.dispose();
   }
 
   /// Shows operation errors as snack bars and clears consumed error state.
   void _onViewModelChanged() {
-    final error = _viewModel.errorMessage;
+    final error = _viewModel?.errorMessage;
     if (error != null && mounted) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(error)));
-      _viewModel.clearError();
+      _viewModel?.clearError();
     }
   }
 

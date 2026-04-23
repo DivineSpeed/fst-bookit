@@ -562,5 +562,425 @@
     "typeDetailDefaultLabel": "Valeur par defaut",
     "@typeDetailDefaultLabel": {
         "description": "Label for default value row in detail screen"
+    },
+
+    "resSearchHint": "Rechercher des ressources",
+    "@resSearchHint": {
+        "description": "Search bar hint in resources list"
+    },
+    "resFilterAll": "Tout",
+    "@resFilterAll": {
+        "description": "Label for the All status filter chip"
+    },
+    "resUnableToDelete": "Impossible de supprimer cette ressource.",
+    "@resUnableToDelete": {
+        "description": "Snackbar message when resource id is missing for delete"
+    },
+    "resDeleteTitle": "Supprimer la ressource",
+    "@resDeleteTitle": {
+        "description": "Title of delete resource confirmation dialog"
+    },
+    "resDeleteConfirmMessage": "Voulez-vous vraiment supprimer {name} ?",
+    "@resDeleteConfirmMessage": {
+        "description": "Confirmation message before deleting a resource",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "resDeleteCancel": "Annuler",
+    "@resDeleteCancel": {
+        "description": "Cancel action in delete resource dialog"
+    },
+    "resDeleteConfirm": "Supprimer",
+    "@resDeleteConfirm": {
+        "description": "Confirm action in delete resource dialog"
+    },
+    "resCannotBeDeleted": "La ressource ne peut pas etre supprimee",
+    "@resCannotBeDeleted": {
+        "description": "Title when resource deletion is blocked by reservations"
+    },
+    "resReservationTitle": "Reservation",
+    "@resReservationTitle": {
+        "description": "Title of reservation popup dialog"
+    },
+    "resReservationPopupMessage": "Fenetre de reservation pour {name}.\nConnectez ceci a votre flux de reservation ensuite.",
+    "@resReservationPopupMessage": {
+        "description": "Placeholder reservation popup message",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "resAddTitle": "Ajouter une ressource",
+    "@resAddTitle": {
+        "description": "App bar title for adding a resource"
+    },
+    "resSaveButton": "Enregistrer la ressource",
+    "@resSaveButton": {
+        "description": "Submit button label when creating a resource"
+    },
+    "resEditTitle": "Modifier la ressource",
+    "@resEditTitle": {
+        "description": "App bar title for editing a resource"
+    },
+    "resUpdateButton": "Mettre a jour la ressource",
+    "@resUpdateButton": {
+        "description": "Submit button label when updating a resource"
+    },
+    "resMissingId": "L'identifiant de la ressource est manquant.",
+    "@resMissingId": {
+        "description": "Snackbar message when resource id is missing during update"
+    },
+    "resCardEdit": "Modifier",
+    "@resCardEdit": {
+        "description": "Edit action in resource card popup menu"
+    },
+    "resCardDelete": "Supprimer",
+    "@resCardDelete": {
+        "description": "Delete action in resource card popup menu"
+    },
+    "resNoLocation": "Aucun emplacement specifie",
+    "@resNoLocation": {
+        "description": "Fallback text when resource has no location"
+    },
+    "resReserve": "Reserver",
+    "@resReserve": {
+        "description": "Tooltip for reserve button on resource card"
+    },
+    "resFormStep1of6": "ETAPE 1 SUR 6",
+    "@resFormStep1of6": {
+        "description": "Step label for resource information section"
+    },
+    "resFormResourceInfo": "Informations sur la ressource",
+    "@resFormResourceInfo": {
+        "description": "Section title for resource information"
+    },
+    "resFormStep2of6": "ETAPE 2 SUR 6",
+    "@resFormStep2of6": {
+        "description": "Step label for resource image section"
+    },
+    "resFormResourceImage": "Image de la ressource",
+    "@resFormResourceImage": {
+        "description": "Section title for resource image"
+    },
+    "resFormStep3of6": "ETAPE 3 SUR 6",
+    "@resFormStep3of6": {
+        "description": "Step label for resource type selection section"
+    },
+    "resFormResourceTypeSelection": "Selection du type de ressource",
+    "@resFormResourceTypeSelection": {
+        "description": "Section title for resource type selection"
+    },
+    "resFormStep4of6": "ETAPE 4 SUR 6",
+    "@resFormStep4of6": {
+        "description": "Step label for custom fields section"
+    },
+    "resFormCustomFields": "Champs personnalises",
+    "@resFormCustomFields": {
+        "description": "Section title for custom fields"
+    },
+    "resFormStep5of6": "ETAPE 5 SUR 6",
+    "@resFormStep5of6": {
+        "description": "Step label for blocked periods section"
+    },
+    "resFormBlockedPeriods": "Periodes bloquees",
+    "@resFormBlockedPeriods": {
+        "description": "Section title for blocked periods"
+    },
+    "resFormStep6of6": "ETAPE 6 SUR 6",
+    "@resFormStep6of6": {
+        "description": "Step label for weekly timetable section"
+    },
+    "resFormWeeklyTimetable": "Blocs d'emploi du temps hebdomadaire",
+    "@resFormWeeklyTimetable": {
+        "description": "Section title for weekly timetable blocks"
+    },
+    "resFormInvalidType": "Le type de ressource selectionne est invalide ou sans identifiant.",
+    "@resFormInvalidType": {
+        "description": "Snackbar message when selected resource type is invalid"
+    },
+    "resFormImagePickFailed": "Echec de la selection d'image depuis la galerie.",
+    "@resFormImagePickFailed": {
+        "description": "Snackbar message when image picker fails"
+    },
+    "resFormSelectStartDate": "Selectionner la date de debut",
+    "@resFormSelectStartDate": {
+        "description": "Help text for start date picker"
+    },
+    "resFormSelectEndDate": "Selectionner la date de fin",
+    "@resFormSelectEndDate": {
+        "description": "Help text for end date picker"
+    },
+    "resFormSelectDate": "Selectionner",
+    "@resFormSelectDate": {
+        "description": "Confirm text for date picker"
+    },
+    "resFormStartDate": "Date de debut",
+    "@resFormStartDate": {
+        "description": "Label for start date field"
+    },
+    "resFormEndDate": "Date de fin",
+    "@resFormEndDate": {
+        "description": "Label for end date field"
+    },
+    "resFormSelectStartDay": "Selectionner le jour de debut",
+    "@resFormSelectStartDay": {
+        "description": "Hint text for start day input"
+    },
+    "resFormSelectEndDay": "Selectionner le jour de fin",
+    "@resFormSelectEndDay": {
+        "description": "Hint text for end day input"
+    },
+    "resFormAddBlockedPeriod": "Ajouter une periode bloquee",
+    "@resFormAddBlockedPeriod": {
+        "description": "Button label to add a blocked period"
+    },
+    "resFormResetBlockedPeriods": "Reinitialiser les periodes bloquees",
+    "@resFormResetBlockedPeriods": {
+        "description": "Button label to reset blocked periods"
+    },
+    "resFormNoBlockedPeriods": "Aucune periode bloquee selectionnee.",
+    "@resFormNoBlockedPeriods": {
+        "description": "Empty state text for blocked periods"
+    },
+    "resFormStartDay": "Jour de debut",
+    "@resFormStartDay": {
+        "description": "Table header for start day column"
+    },
+    "resFormEndDay": "Jour de fin",
+    "@resFormEndDay": {
+        "description": "Table header for end day column"
+    },
+    "resFormAction": "Action",
+    "@resFormAction": {
+        "description": "Table header for action column"
+    },
+    "resFormRemovePeriod": "Supprimer la periode",
+    "@resFormRemovePeriod": {
+        "description": "Tooltip for remove blocked period button"
+    },
+    "resFormBlockedPeriodsHelp": "Bloquez des jours ou des plages de dates specifiques ou cette ressource est indisponible.",
+    "@resFormBlockedPeriodsHelp": {
+        "description": "Help text for blocked periods section"
+    },
+    "resFormWeeklyScheduleHelp": "Bloquez des sessions recurrentes pour chaque jour de la semaine.",
+    "@resFormWeeklyScheduleHelp": {
+        "description": "Help text for weekly schedule section"
+    },
+    "resFormDayColumn": "Jour",
+    "@resFormDayColumn": {
+        "description": "Table header for day column in weekly schedule"
+    },
+    "resInfoName": "Nom de la ressource",
+    "@resInfoName": {
+        "description": "Label for resource name field"
+    },
+    "resInfoNameHint": "ex. Salle B201",
+    "@resInfoNameHint": {
+        "description": "Hint text for resource name field"
+    },
+    "resInfoNameRequired": "Veuillez saisir un nom de ressource",
+    "@resInfoNameRequired": {
+        "description": "Validation message when resource name is empty"
+    },
+    "resInfoLocation": "Emplacement (optionnel)",
+    "@resInfoLocation": {
+        "description": "Label for location field"
+    },
+    "resInfoLocationHint": "ex. Batiment A, Etage 2",
+    "@resInfoLocationHint": {
+        "description": "Hint text for location field"
+    },
+    "resInfoStatus": "Statut",
+    "@resInfoStatus": {
+        "description": "Label for status dropdown"
+    },
+    "resInfoSelectStatus": "Selectionner le statut",
+    "@resInfoSelectStatus": {
+        "description": "Hint text for status dropdown"
+    },
+    "resInfoStatusAvailable": "Disponible",
+    "@resInfoStatusAvailable": {
+        "description": "Available status option"
+    },
+    "resInfoStatusInUse": "En cours d'utilisation",
+    "@resInfoStatusInUse": {
+        "description": "In use status option"
+    },
+    "resInfoStatusMaintenance": "Maintenance",
+    "@resInfoStatusMaintenance": {
+        "description": "Maintenance status option"
+    },
+    "resInfoStatusRetired": "Hors service",
+    "@resInfoStatusRetired": {
+        "description": "Retired status option"
+    },
+    "resImageTitle": "Image de la ressource (optionnel)",
+    "@resImageTitle": {
+        "description": "Title for resource image section"
+    },
+    "resImageChoose": "Choisir depuis la galerie",
+    "@resImageChoose": {
+        "description": "Button label to choose image from gallery"
+    },
+    "resImageChange": "Changer l'image",
+    "@resImageChange": {
+        "description": "Button label to change selected image"
+    },
+    "resTypeLabel": "Type de ressource",
+    "@resTypeLabel": {
+        "description": "Label for resource type dropdown"
+    },
+    "resTypeHint": "Selectionner le type de ressource",
+    "@resTypeHint": {
+        "description": "Hint text for resource type dropdown"
+    },
+    "resTypeRequired": "Veuillez selectionner un type de ressource",
+    "@resTypeRequired": {
+        "description": "Validation message when resource type is not selected"
+    },
+    "resCustomFieldsSelectType": "Selectionnez d'abord un type de ressource pour configurer les champs personnalises.",
+    "@resCustomFieldsSelectType": {
+        "description": "Message shown when no resource type is selected for custom fields"
+    },
+    "resCustomFieldsChooseOne": "Choisir une valeur",
+    "@resCustomFieldsChooseOne": {
+        "description": "Hint text for enum custom field dropdown"
+    },
+    "resCustomFieldRequired": "{label} est requis",
+    "@resCustomFieldRequired": {
+        "description": "Validation message when a required custom field is empty",
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "resCustomFieldInvalidNumber": "Entrez un nombre valide",
+    "@resCustomFieldInvalidNumber": {
+        "description": "Validation message for invalid number in custom field"
+    },
+    "resDetailTitle": "Details de la ressource",
+    "@resDetailTitle": {
+        "description": "App bar title for resource detail view"
+    },
+    "resDetailOverview": "Apercu",
+    "@resDetailOverview": {
+        "description": "Section title for resource overview"
+    },
+    "resDetailFields": "Champs",
+    "@resDetailFields": {
+        "description": "Section title for resource custom fields"
+    },
+    "resDetailNoFields": "Aucun champ.",
+    "@resDetailNoFields": {
+        "description": "Empty state text for custom fields"
+    },
+    "resDetailBlockedPeriods": "Periodes bloquees",
+    "@resDetailBlockedPeriods": {
+        "description": "Section title for blocked periods"
+    },
+    "resDetailNoBlockedPeriods": "Aucune periode bloquee.",
+    "@resDetailNoBlockedPeriods": {
+        "description": "Empty state text for blocked periods"
+    },
+    "resDetailNumberHeader": "#",
+    "@resDetailNumberHeader": {
+        "description": "Table header for row number column"
+    },
+    "resDetailStartDate": "Date de debut",
+    "@resDetailStartDate": {
+        "description": "Table header for start date column"
+    },
+    "resDetailEndDate": "Date de fin",
+    "@resDetailEndDate": {
+        "description": "Table header for end date column"
+    },
+    "resDetailWeeklySchedule": "Emploi du temps hebdomadaire",
+    "@resDetailWeeklySchedule": {
+        "description": "Section title for weekly schedule"
+    },
+    "resDetailDayColumn": "Jour",
+    "@resDetailDayColumn": {
+        "description": "Table header for day column"
+    },
+    "resDetailS1": "S1",
+    "@resDetailS1": {
+        "description": "Session 1 column header"
+    },
+    "resDetailS2": "S2",
+    "@resDetailS2": {
+        "description": "Session 2 column header"
+    },
+    "resDetailS3": "S3",
+    "@resDetailS3": {
+        "description": "Session 3 column header"
+    },
+    "resDetailS4": "S4",
+    "@resDetailS4": {
+        "description": "Session 4 column header"
+    },
+    "resDetailS5": "S5",
+    "@resDetailS5": {
+        "description": "Session 5 column header"
+    },
+    "resDetailS6": "S6",
+    "@resDetailS6": {
+        "description": "Session 6 column header"
+    },
+    "resDetailBlocked": "Bloque",
+    "@resDetailBlocked": {
+        "description": "Cell text when a session is blocked"
+    },
+    "resDetailNotBlocked": "-",
+    "@resDetailNotBlocked": {
+        "description": "Cell text when a session is not blocked"
+    },
+    "dayMonday": "Lundi",
+    "@dayMonday": {
+        "description": "Localized name for Monday"
+    },
+    "dayTuesday": "Mardi",
+    "@dayTuesday": {
+        "description": "Localized name for Tuesday"
+    },
+    "dayWednesday": "Mercredi",
+    "@dayWednesday": {
+        "description": "Localized name for Wednesday"
+    },
+    "dayThursday": "Jeudi",
+    "@dayThursday": {
+        "description": "Localized name for Thursday"
+    },
+    "dayFriday": "Vendredi",
+    "@dayFriday": {
+        "description": "Localized name for Friday"
+    },
+    "daySaturday": "Samedi",
+    "@daySaturday": {
+        "description": "Localized name for Saturday"
+    },
+    "daySunday": "Dimanche",
+    "@daySunday": {
+        "description": "Localized name for Sunday"
+    },
+    "statusAvailable": "Disponible",
+    "@statusAvailable": {
+        "description": "Localized label for available resource status"
+    },
+    "statusInUse": "En cours d'utilisation",
+    "@statusInUse": {
+        "description": "Localized label for in-use resource status"
+    },
+    "statusMaintenance": "Maintenance",
+    "@statusMaintenance": {
+        "description": "Localized label for maintenance resource status"
+    },
+    "statusRetired": "Hors service",
+    "@statusRetired": {
+        "description": "Localized label for retired resource status"
     }
 }
