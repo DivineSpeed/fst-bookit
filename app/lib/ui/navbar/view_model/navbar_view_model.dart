@@ -16,6 +16,7 @@ class NavBarViewModel extends ChangeNotifier {
   bool _isProfileLoading = false;
   bool _hasAttemptedInitialProfileLoad = false;
   String? _errorMessage;
+  int _currentIndex = 0;
 
   NavBarViewModel({
     required AuthRepository authRepository,
@@ -37,9 +38,15 @@ class NavBarViewModel extends ChangeNotifier {
   bool get isAdmin => _profileRepository.isAdmin;
   bool get isTeacherOrClub =>
       _profileRepository.isTeacher || _profileRepository.isClub;
+  int get currentIndex => _currentIndex;
 
   void clearError() {
     _errorMessage = null;
+    notifyListeners();
+  }
+
+  void setIndex(int index) {
+    _currentIndex = index;
     notifyListeners();
   }
 

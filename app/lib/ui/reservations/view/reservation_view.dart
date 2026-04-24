@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../view_model/reservation_view_model.dart';
-import 'admin_reservation.dart';
-import 'teacher_club_reservation.dart';
+import 'admin_reservation_view.dart';
+import 'teacher_club_reservation_view.dart';
 
 class ReservationView extends StatelessWidget {
   /// /reservation
@@ -37,9 +37,9 @@ class ReservationView extends StatelessWidget {
     }
 
     if (viewModel.isAdmin) {
-      return const AdminReservation();
+      return const AdminReservationView();
     }
 
-    return const TeacherClubReservation();
+    return const TeacherClubReservationView();
   }
 }

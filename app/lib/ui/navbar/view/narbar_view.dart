@@ -6,8 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/shared/custom_app_bar.dart';
-import '../../history/view/history_view.dart';
 import '../../home/view/home_view.dart';
+import '../../notification/view/notification_view.dart';
+import '../../notification/view_model/notification_view_model.dart';
 import '../../types/view/types_view.dart';
 import '../view_model/navbar_view_model.dart';
 import '../../logout/view/log_out_view.dart';
@@ -18,12 +19,13 @@ import '../../profile/view/profile_view.dart';
 ///
 /// Responsibilities:
 /// - Renders the shared app chrome (app bar + drawer).
-/// - Hosts a 4-item bottom navigation bar with role-based page sets.
+/// - Hosts a bottom navigation bar with role-based page sets.
 /// - Redirects unauthenticated sessions back to onboarding.
 /// - Displays the current user's avatar from [NavBarViewModel].
 /// - Triggers a one-time cache-first profile hydration.
+/// - Loads the notification unread count once at mount (initState),
+///   so the badge appears immediately without requiring any user interaction.
 class NavBarView extends StatefulWidget {
-  /// Route path used by [GoRouter] for this navigation shell.
   static String routeName = '/navbar';
   const NavBarView({super.key});
 
@@ -32,43 +34,35 @@ class NavBarView extends StatefulWidget {
 }
 
 class _NavBarViewState extends State<NavBarView> {
-  int _currentIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    // Load the unread notification count as soon as the shell mounts.
+    // Using addPostFrameCallback ensures the Provider tree is ready.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final token = await NotificationViewModel.getToken();
+      if (token != null && mounted) {
+        context.read<NotificationViewModel>().loadUnreadCount(token: token);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<NavBarViewModel>();
     final imageUrl = viewModel.profileImageUrl;
-    final navLabels = viewModel.isAdmin
-        ? const [
-            'Home',
-            'Types',
-            'Resources',
-            'Reservations',
-          ]
-        : const [
-            'Home',
-            'Resources',
-            'Reservations',
-            'History',
-          ];
-    final navIcons = viewModel.isAdmin
-        // Admin icons
-        ? const [
-            Icons.home,
-            Icons.category,
-            Icons.source,
-            Icons.event,
-          ]
-        // Regular user icons
-        : const [
-            Icons.home,
-            Icons.source,
-            Icons.event,
-            Icons.history,
-          ];
+    final currentIndex = viewModel.currentIndex;
 
-    // Perform initial profile hydration once per view-model lifecycle.
-    // This keeps the first render lightweight and avoids duplicate network calls.
+    final navLabels = viewModel.isAdmin
+        ? const ['Home', 'Types', 'Resources', 'Reservations']
+        : const ['Home', 'Resources', 'Reservations'];
+
+    final navIcons = viewModel.isAdmin
+        ? const [Icons.home, Icons.category, Icons.source, Icons.event]
+        : const [Icons.home, Icons.source, Icons.event];
+
+    // One-time cache-first profile hydration.
     if (!viewModel.hasAttemptedInitialProfileLoad) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
@@ -76,14 +70,13 @@ class _NavBarViewState extends State<NavBarView> {
       });
     }
 
-    // Surface non-blocking view-model errors to users as snackbars.
+    // Surface non-blocking errors as snackbars.
     final error = viewModel.errorMessage;
     if (error != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(error)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error)));
         context.read<NavBarViewModel>().clearError();
       });
     }
@@ -93,42 +86,94 @@ class _NavBarViewState extends State<NavBarView> {
         leading: Builder(
           builder: (appBarContext) => IconButton(
             icon: const Icon(Icons.menu),
-            // Use an AppBar-local context to resolve the correct Scaffold.
             onPressed: () => Scaffold.of(appBarContext).openDrawer(),
           ),
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.notifications), onPressed: () {}),
-          InkWell(
-            onTap: () {
-              // Delegate full profile details to the dedicated profile screen.
-              context.push(ProfileView.routeName);
+          // ── Notification bell with unread badge ─────────────────────────
+          Consumer<NotificationViewModel>(
+            builder: (context, notifVM, _) {
+              // NOTE: No loading call here — it is handled once in initState.
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.notifications_outlined),
+                    onPressed: () async {
+                      final token = await NotificationViewModel.getToken();
+                      if (token == null || !context.mounted) return;
+                      // Load full list then open the screen.
+                      context
+                          .read<NotificationViewModel>()
+                          .loadNotifications(token: token);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ChangeNotifierProvider.value(
+                            value: context.read<NotificationViewModel>(),
+                            child: const NotificationView(),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  if (notifVM.unreadCount > 0)
+                    Positioned(
+                      right: 6,
+                      top: 6,
+                      child: Container(
+                        width: 16,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.error,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Text(
+                            notifVM.unreadCount > 9
+                                ? '9+'
+                                : '${notifVM.unreadCount}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
             },
+          ),
+
+          // ── Profile avatar ──────────────────────────────────────────────
+          InkWell(
+            onTap: () => context.push(ProfileView.routeName),
             borderRadius: BorderRadius.circular(12.0),
             child: CircleAvatar(
               radius: 16.0,
-              backgroundImage: imageUrl != null ? NetworkImage(imageUrl) : null,
+              backgroundImage:
+                  imageUrl != null ? NetworkImage(imageUrl) : null,
               child: imageUrl == null ? const Text('A') : null,
             ),
           ),
-          SizedBox(width: 8.0),
+          const SizedBox(width: 8.0),
         ],
       ),
+
       body: StreamBuilder<User?>(
         stream: viewModel.authState,
         builder: (context, snapshot) {
-          // Wait for the initial auth snapshot to avoid redirect flicker.
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
           final user = snapshot.data;
-          // Unauthenticated sessions are returned to onboarding.
           if (user == null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!context.mounted) return;
               context.go(OnboardingView.routeName);
             });
-
             return const SizedBox.shrink();
           }
 
@@ -143,32 +188,28 @@ class _NavBarViewState extends State<NavBarView> {
             const HomeView(),
             const ResourcesView(),
             const ReservationView(),
-            const HistoryView(),
           ];
 
-          final displayedPages = viewModel.isAdmin
-              ? adminPages
-              : teacherClubPages;
+          final displayedPages =
+              viewModel.isAdmin ? adminPages : teacherClubPages;
 
-          return displayedPages[_currentIndex];
+          return displayedPages[currentIndex];
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        currentIndex: currentIndex,
+        onTap: viewModel.setIndex,
         type: BottomNavigationBarType.fixed,
         items: List.generate(
-          4,
-          (index) => BottomNavigationBarItem(
-            icon: Icon(navIcons[index]),
-            label: navLabels[index],
+          navIcons.length,
+          (i) => BottomNavigationBarItem(
+            icon: Icon(navIcons[i]),
+            label: navLabels[i],
           ),
         ),
       ),
+
       drawer: Drawer(
         child: SafeArea(
           child: Padding(

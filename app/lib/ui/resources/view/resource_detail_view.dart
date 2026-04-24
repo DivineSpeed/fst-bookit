@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../view_model/resources_view_model.dart';
 import '../../../data/models/type/resource_type_model.dart';
-
+import '../../reservations/view_model/teacher_club_reservation_view_model.dart';
+import '../../reservations/view/reservation_form_sheet.dart';
+import '../../navbar/view_model/navbar_view_model.dart';
 
 /// Displays full details of a single resource.
 ///
@@ -30,9 +31,9 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
     final token = await ResourcesViewModel.getToken();
     if (token == null || !mounted) return;
     await context.read<ResourcesViewModel>().loadResourceDetail(
-          token: token,
-          resourceId: widget.resourceId,
-        );
+      token: token,
+      resourceId: widget.resourceId,
+    );
   }
 
   @override
@@ -116,15 +117,15 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
                 // Type + Status
                 Row(
                   children: [
-                   if (resource.resourceType.icon != null)
-  Icon(
-    IconData(
-      resource.resourceType.icon!.codePoint,
-      fontFamily: resource.resourceType.icon!.fontFamily,
-    ),
-    size: 16,
-    color: colorScheme.primary,
-  ),
+                    if (resource.resourceType.icon != null)
+                      Icon(
+                        IconData(
+                          resource.resourceType.icon!.codePoint,
+                          fontFamily: resource.resourceType.icon!.fontFamily,
+                        ),
+                        size: 16,
+                        color: colorScheme.primary,
+                      ),
                     const SizedBox(width: 6),
                     Text(
                       resource.resourceType.name.toUpperCase(),
@@ -167,8 +168,7 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
                   ),
                   const SizedBox(height: 12),
                   ...resource.resourceType.customFields.map((field) {
-                    final value =
-                        resource.customFieldValues[field.fieldName];
+                    final value = resource.customFieldValues[field.fieldName];
                     if (value == null) return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -226,14 +226,25 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                   onPressed: () {
-                    // TODO: naviguer vers le formulaire de réservation
-                    // context.push(ReservationFormView.routeName, extra: resource)
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          'Reservation form for ${resource.name} — coming soon!',
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(24),
                         ),
-                        behavior: SnackBarBehavior.floating,
+                      ),
+                      builder: (_) => ChangeNotifierProvider.value(
+                        value: context.read<TeacherClubReservationViewModel>(),
+                        child: ReservationFormSheet(
+                          resource: resource,
+                          onSuccess: () {
+                            // naviguer vers l'onglet Reservations dans NavBar
+                            context.read<NavBarViewModel>().setIndex(2);
+                            Navigator.pop(context); // ferme le detail view
+                          },
+                        ),
                       ),
                     );
                   },
@@ -244,18 +255,18 @@ class _ResourceDetailViewState extends State<ResourceDetailView> {
     );
   }
 
- String _formatValue(CustomFieldType fieldType, dynamic value) {
-  if (fieldType == CustomFieldType.boolean) {
-    return (value == true || value == 'true') ? 'Yes' : 'No';
-  }
-  if (fieldType == CustomFieldType.number) {
+  String _formatValue(CustomFieldType fieldType, dynamic value) {
+    if (fieldType == CustomFieldType.boolean) {
+      return (value == true || value == 'true') ? 'Yes' : 'No';
+    }
+    if (fieldType == CustomFieldType.number) {
+      return '$value';
+    }
+    if (fieldType == CustomFieldType.enumType) {
+      return '$value';
+    }
     return '$value';
   }
-  if (fieldType == CustomFieldType.enumType) {
-    return '$value';
-  }
-  return '$value';
-}
 }
 
 // ── Info row ──────────────────────────────────────────────────────────────────
@@ -271,14 +282,18 @@ class _InfoRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 16, color: colorScheme.onSurface.withValues(alpha: 0.55)),
+        Icon(
+          icon,
+          size: 16,
+          color: colorScheme.onSurface.withValues(alpha: 0.55),
+        ),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             text,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurface.withValues(alpha: 0.7),
-                ),
+              color: colorScheme.onSurface.withValues(alpha: 0.7),
+            ),
           ),
         ),
       ],
