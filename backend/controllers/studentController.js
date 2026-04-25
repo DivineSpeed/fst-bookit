@@ -94,6 +94,28 @@ export const getAllStudents = asyncHandler(async (req, res) => {
 });
 
 /**
+ * GET /api/students/sections
+ * Returns a sorted list of unique section values.
+ */
+export const getUniqueSections = asyncHandler(async (_req, res) => {
+  const sections = await Student.distinct('section');
+  sections.sort();
+
+  res.json({ success: true, count: sections.length, data: sections });
+});
+
+/**
+ * GET /api/students/clubs
+ * Returns a sorted list of unique club values (excludes null).
+ */
+export const getUniqueClubs = asyncHandler(async (_req, res) => {
+  const clubs = await Student.distinct('club', { club: { $ne: null } });
+  clubs.sort();
+
+  res.json({ success: true, count: clubs.length, data: clubs });
+});
+
+/**
  * GET /api/students/:id
  * Admin gets a single student by ID.
  */

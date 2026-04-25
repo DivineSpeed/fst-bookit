@@ -9,11 +9,11 @@
 
 const SESSIONS = [
   { index: 0, label: 'Session 1', start: { hour: 8, minute: 30 }, end: { hour: 10, minute: 0 } },
-  { index: 1, label: 'Session 2', start: { hour: 10, minute: 10 }, end: { hour: 11, minute: 40 } },
-  { index: 2, label: 'Session 3', start: { hour: 11, minute: 50 }, end: { hour: 13, minute: 20 } },
-  { index: 3, label: 'Session 4', start: { hour: 14, minute: 30 }, end: { hour: 16, minute: 0 } },
-  { index: 4, label: 'Session 5', start: { hour: 16, minute: 10 }, end: { hour: 17, minute: 40 } },
-  { index: 5, label: 'Session 6', start: { hour: 17, minute: 50 }, end: { hour: 19, minute: 20 } },
+  { index: 1, label: 'Session 2', start: { hour: 10, minute: 15 }, end: { hour: 11, minute: 45 } },
+  { index: 2, label: 'Session 3', start: { hour: 12, minute: 0 }, end: { hour: 13, minute: 30 } },
+  { index: 3, label: 'Session 4', start: { hour: 14, minute: 0 }, end: { hour: 15, minute: 30 } },
+  { index: 4, label: 'Session 5', start: { hour: 15, minute: 45 }, end: { hour: 17, minute: 15 } },
+  { index: 5, label: 'Session 6', start: { hour: 17, minute: 30 }, end: { hour: 19, minute: 0 } },
 ];
 
 // Days of the week (JS Date.getDay(): 0=Sunday … 6=Saturday)

@@ -4,6 +4,8 @@ import { upload } from '../middlewares/upload.js';
 import {
   uploadStudents,
   getAllStudents,
+  getUniqueSections,
+  getUniqueClubs,
   getStudentById,
   deleteStudent,
   deleteBySection,
@@ -20,6 +22,8 @@ router.post('/upload', upload.single('file'), uploadStudents);
 
 // List & get
 router.get('/', getAllStudents);
+router.get('/sections', getUniqueSections);
+router.get('/clubs', getUniqueClubs);
 router.get('/:id', getStudentById);
 
 // Delete operations
