@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/models/reservation/reservation_model.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../data/repositories/reservation_repository.dart';
-import '../../../data/repositories/resources_repository.dart';
+import '../../../data/repositories/resource_repository.dart';
 
 /// ViewModel for [TeacherClubHome].
 ///
@@ -15,7 +15,7 @@ import '../../../data/repositories/resources_repository.dart';
 class TeacherClubHomeViewModel extends ChangeNotifier {
   final ProfileRepository _profileRepository;
   final ReservationRepository _reservationRepository;
-  final ResourcesRepository _resourcesRepository;
+  final ResourceRepository _resourceRepository;
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -27,10 +27,10 @@ class TeacherClubHomeViewModel extends ChangeNotifier {
   TeacherClubHomeViewModel({
     required ProfileRepository profileRepository,
     required ReservationRepository reservationRepository,
-    required ResourcesRepository resourcesRepository,
+    required ResourceRepository resourceRepository,
   })  : _profileRepository = profileRepository,
         _reservationRepository = reservationRepository,
-        _resourcesRepository = resourcesRepository;
+        _resourceRepository = resourceRepository;
 
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;

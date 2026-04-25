@@ -1,14 +1,18 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:fst_book_it/ui/issues/view/issue_view.dart';
 import 'package:fst_book_it/ui/reservations/view/reservation_view.dart';
 import 'package:fst_book_it/ui/resources/view/resources_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../home/view/home_view.dart';
+import '../../issues/view_model/admin_issue_view_model.dart';
 import '../../notification/view/notification_view.dart';
 import '../../notification/view_model/notification_view_model.dart';
+import '../../language/view/language_view.dart';
 import '../../types/view/types_view.dart';
 import '../view_model/navbar_view_model.dart';
 import '../../logout/view/log_out_view.dart';
@@ -17,14 +21,12 @@ import '../../profile/view/profile_view.dart';
 
 /// Authenticated navigation shell for the app.
 ///
-/// Responsibilities:
-/// - Renders the shared app chrome (app bar + drawer).
-/// - Hosts a bottom navigation bar with role-based page sets.
-/// - Redirects unauthenticated sessions back to onboarding.
-/// - Displays the current user's avatar from [NavBarViewModel].
-/// - Triggers a one-time cache-first profile hydration.
-/// - Loads the notification unread count once at mount (initState),
-///   so the badge appears immediately without requiring any user interaction.
+/// Role-based page sets:
+/// - Admin    : Home | Types | Resources | Reservations | Issues (5 tabs)
+/// - Teacher/Club: Home | Resources | Reservations | Issues (4 tabs)
+///
+/// The Issues tab for admins shows a badge with the count of open (unreviewed)
+/// issue reports, loaded once at mount and decremented as issues are processed.
 class NavBarView extends StatefulWidget {
   static String routeName = '/navbar';
   const NavBarView({super.key});
@@ -37,13 +39,19 @@ class _NavBarViewState extends State<NavBarView> {
   @override
   void initState() {
     super.initState();
-    // Load the unread notification count as soon as the shell mounts.
-    // Using addPostFrameCallback ensures the Provider tree is ready.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      // Load notification unread count.
       final token = await NotificationViewModel.getToken();
       if (token != null && mounted) {
         context.read<NotificationViewModel>().loadUnreadCount(token: token);
+      }
+      // Load open-issue count for admin badge (no-op for non-admin token).
+      final issueToken = await AdminIssueViewModel.getToken();
+      if (issueToken != null && mounted) {
+        context
+            .read<AdminIssueViewModel>()
+            .loadOpenCount(token: issueToken);
       }
     });
   }
@@ -51,16 +59,42 @@ class _NavBarViewState extends State<NavBarView> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<NavBarViewModel>();
+    final l10n = AppLocalizations.of(context)!;
     final imageUrl = viewModel.profileImageUrl;
     final currentIndex = viewModel.currentIndex;
 
-    final navLabels = viewModel.isAdmin
-        ? const ['Home', 'Types', 'Resources', 'Reservations']
-        : const ['Home', 'Resources', 'Reservations'];
+    // ── Role-based nav config ──────────────────────────────────────────────
+    final isAdmin = viewModel.isAdmin;
 
-    final navIcons = viewModel.isAdmin
-        ? const [Icons.home, Icons.category, Icons.source, Icons.event]
-        : const [Icons.home, Icons.source, Icons.event];
+    final navLabels = isAdmin
+        ? [
+            l10n.navLabelHome,
+            l10n.navLabelTypes,
+            l10n.navLabelResources,
+            l10n.navLabelReservations,
+            'Issues',
+          ]
+        : [
+            l10n.navLabelHome,
+            l10n.navLabelResources,
+            l10n.navLabelReservations,
+            'Issues',
+          ];
+
+    final navIcons = isAdmin
+        ? const [
+            Icons.home,
+            Icons.category,
+            Icons.source,
+            Icons.event,
+            Icons.report_problem_outlined,
+          ]
+        : const [
+            Icons.home,
+            Icons.source,
+            Icons.event,
+            Icons.report_problem_outlined,
+          ];
 
     // One-time cache-first profile hydration.
     if (!viewModel.hasAttemptedInitialProfileLoad) {
@@ -90,10 +124,9 @@ class _NavBarViewState extends State<NavBarView> {
           ),
         ),
         actions: [
-          // ── Notification bell with unread badge ─────────────────────────
+          // ── Notification bell with unread badge ────────────────────────
           Consumer<NotificationViewModel>(
             builder: (context, notifVM, _) {
-              // NOTE: No loading call here — it is handled once in initState.
               return Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -102,7 +135,6 @@ class _NavBarViewState extends State<NavBarView> {
                     onPressed: () async {
                       final token = await NotificationViewModel.getToken();
                       if (token == null || !context.mounted) return;
-                      // Load full list then open the screen.
                       context
                           .read<NotificationViewModel>()
                           .loadNotifications(token: token);
@@ -121,33 +153,14 @@ class _NavBarViewState extends State<NavBarView> {
                     Positioned(
                       right: 6,
                       top: 6,
-                      child: Container(
-                        width: 16,
-                        height: 16,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.error,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Center(
-                          child: Text(
-                            notifVM.unreadCount > 9
-                                ? '9+'
-                                : '${notifVM.unreadCount}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
+                      child: _Badge(count: notifVM.unreadCount),
                     ),
                 ],
               );
             },
           ),
 
-          // ── Profile avatar ──────────────────────────────────────────────
+          // ── Profile avatar ─────────────────────────────────────────────
           InkWell(
             onTap: () => context.push(ProfileView.routeName),
             borderRadius: BorderRadius.circular(12.0),
@@ -177,37 +190,67 @@ class _NavBarViewState extends State<NavBarView> {
             return const SizedBox.shrink();
           }
 
+          // Admin: 5 pages.  Teacher/Club: 4 pages (Issues replaces History).
           final adminPages = <Widget>[
             const HomeView(),
             const TypesView(),
             const ResourcesView(),
             const ReservationView(),
+            const IssueView(),
           ];
 
           final teacherClubPages = <Widget>[
             const HomeView(),
             const ResourcesView(),
             const ReservationView(),
+            const IssueView(),
           ];
 
-          final displayedPages =
-              viewModel.isAdmin ? adminPages : teacherClubPages;
-
+          final displayedPages = isAdmin ? adminPages : teacherClubPages;
           return displayedPages[currentIndex];
         },
       ),
 
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: currentIndex,
-        onTap: viewModel.setIndex,
-        type: BottomNavigationBarType.fixed,
-        items: List.generate(
-          navIcons.length,
-          (i) => BottomNavigationBarItem(
-            icon: Icon(navIcons[i]),
-            label: navLabels[i],
-          ),
-        ),
+      // ── Bottom nav with conditional Issues badge for admin ─────────────
+      bottomNavigationBar: Consumer<AdminIssueViewModel>(
+        builder: (context, issueVM, _) {
+          // Index of the Issues tab (admin = 4, teacher/club = 3).
+          final issuesTabIndex = isAdmin ? 4 : 3;
+          final badgeCount = isAdmin ? issueVM.openCountBadge : 0;
+
+          return BottomNavigationBar(
+            currentIndex: currentIndex,
+            onTap: viewModel.setIndex,
+            type: BottomNavigationBarType.fixed,
+            items: List.generate(navIcons.length, (i) {
+              final icon = navIcons[i];
+              final label = navLabels[i];
+
+              // Attach badge only to the Issues tab for admins.
+              if (i == issuesTabIndex && badgeCount > 0) {
+                return BottomNavigationBarItem(
+                  label: label,
+                  icon: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Icon(icon),
+                      Positioned(
+                        right: -6,
+                        top: -4,
+                        child: _Badge(count: badgeCount),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              return BottomNavigationBarItem(
+                icon: Icon(icon),
+                label: label,
+              );
+            }),
+          );
+        },
       ),
 
       drawer: Drawer(
@@ -217,8 +260,40 @@ class _NavBarViewState extends State<NavBarView> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 16,
-              children: const [LogOutView()],
+              children: const [
+                LogOutView(),
+                LanguageSelectorButton(),
+              ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Badge widget (shared between notification bell and bottom nav) ─────────────
+
+class _Badge extends StatelessWidget {
+  final int count;
+  const _Badge({required this.count});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 16,
+      height: 16,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.error,
+        shape: BoxShape.circle,
+      ),
+      child: Center(
+        child: Text(
+          count > 9 ? '9+' : '$count',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 9,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

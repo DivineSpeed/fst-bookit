@@ -1,376 +1,404 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../view_model/resources_view_model.dart';
-import '../../../data/models/type/resource_type_model.dart';
+import '../../../data/models/resource/resource_model.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../core/shared/left_border_container.dart';
+import '../models/session_slot.dart';
+
+import 'package:provider/provider.dart';
 import '../../reservations/view_model/teacher_club_reservation_view_model.dart';
 import '../../reservations/view/reservation_form_sheet.dart';
 import '../../navbar/view_model/navbar_view_model.dart';
 
-/// Displays full details of a single resource.
-///
-/// Shows the image, name, type, location, status, custom field values,
-/// and a "Reserve" button only when status == 'available'.
-class ResourceDetailView extends StatefulWidget {
-  final String resourceId;
+class ResourceDetailView extends StatelessWidget {
+  /// /resources/details
+  static const String routeName = '/resources/details';
 
-  const ResourceDetailView({super.key, required this.resourceId});
+  final ResourceModel resource;
 
-  @override
-  State<ResourceDetailView> createState() => _ResourceDetailViewState();
-}
-
-class _ResourceDetailViewState extends State<ResourceDetailView> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
-  }
-
-  Future<void> _load() async {
-    final token = await ResourcesViewModel.getToken();
-    if (token == null || !mounted) return;
-    await context.read<ResourcesViewModel>().loadResourceDetail(
-      token: token,
-      resourceId: widget.resourceId,
-    );
-  }
+  const ResourceDetailView({super.key, required this.resource});
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<ResourcesViewModel>();
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-
-    // Error surfacing
-    final error = viewModel.errorMessage;
-    if (error != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(error)));
-        viewModel.clearError();
-      });
-    }
-
-    // Loading state
-    if (viewModel.isLoadingDetail || viewModel.selectedResource == null) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: const Center(child: CircularProgressIndicator()),
-      );
-    }
-
-    final resource = viewModel.selectedResource!;
-    final isAvailable = resource.status == 'available';
+    final l10n = AppLocalizations.of(context)!;
+    final weeklyRows = _weeklyScheduleRows(l10n);
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
-      body: CustomScrollView(
-        slivers: [
-          // ── Image + back button ──────────────────────────────────────────
-          SliverAppBar(
-            expandedHeight: 260,
-            pinned: true,
-            backgroundColor: colorScheme.surface,
-            leading: Padding(
-              padding: const EdgeInsets.all(8),
-              child: CircleAvatar(
-                backgroundColor: colorScheme.surface.withValues(alpha: 0.85),
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ),
-            ),
-            flexibleSpace: FlexibleSpaceBar(
-              background: resource.image != null
+      appBar: AppBar(
+        title: Text(l10n.resDetailTitle),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: resource.image != null && resource.image!.trim().isNotEmpty
                   ? Image.network(
                       resource.image!,
+                      height: 210,
+                      width: double.infinity,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: colorScheme.surfaceContainerLow,
-                        child: Icon(
-                          Icons.image_outlined,
-                          size: 60,
-                          color: colorScheme.onSurface.withValues(alpha: 0.25),
+                      errorBuilder: (context, error, stackTrace) =>
+                          _imagePlaceholder(),
+                    )
+                  : _imagePlaceholder(height: 210),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _pill(
+                  resource.resourceType.name.toUpperCase(),
+                  Colors.blueGrey,
+                ),
+                _pill(
+                  _localizedStatus(resource.status, l10n).toUpperCase(),
+                  resource.status.color,
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            _sectionCard(
+              context: context,
+              title: l10n.resDetailOverview,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    resource.name,
+                    style: textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Icon(Icons.location_on_outlined, size: 18),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          resource.location?.trim().isNotEmpty == true
+                              ? resource.location!
+                              : l10n.resNoLocation,
+                          style: textTheme.bodyMedium,
                         ),
                       ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            _sectionCard(
+              context: context,
+              title: l10n.resDetailFields,
+              child: resource.customFieldValues.isEmpty
+                  ? Text(
+                      l10n.resDetailNoFields,
+                      style: textTheme.bodyMedium,
                     )
-                  : Container(
-                      color: colorScheme.surfaceContainerLow,
-                      child: Icon(
-                        Icons.meeting_room_outlined,
-                        size: 60,
-                        color: colorScheme.onSurface.withValues(alpha: 0.25),
-                      ),
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: resource.customFieldValues.entries
+                          .map(
+                            (entry) => _fieldRow(
+                              label: entry.key,
+                              value: _displayValue(entry.value),
+                            ),
+                          )
+                          .toList(),
                     ),
             ),
-          ),
-
-          // ── Content ──────────────────────────────────────────────────────
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                // Type + Status
-                Row(
-                  children: [
-                    if (resource.resourceType.icon != null)
-                      Icon(
-                        IconData(
-                          resource.resourceType.icon!.codePoint,
-                          fontFamily: resource.resourceType.icon!.fontFamily,
-                        ),
-                        size: 16,
-                        color: colorScheme.primary,
+            const SizedBox(height: 12),
+            _sectionCard(
+              context: context,
+              title: l10n.resDetailBlockedPeriods,
+              child: resource.blockedPeriods.isEmpty
+                  ? Text(
+                      l10n.resDetailNoBlockedPeriods,
+                      style: textTheme.bodyMedium,
+                    )
+                  : Table(
+                      columnWidths: const {
+                        0: FlexColumnWidth(0.8),
+                        1: FlexColumnWidth(1.2),
+                        2: FlexColumnWidth(1.2),
+                      },
+                      border: TableBorder.all(
+                        color: Colors.black12,
                       ),
-                    const SizedBox(width: 6),
-                    Text(
-                      resource.resourceType.name.toUpperCase(),
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.primary,
-                        letterSpacing: 0.8,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const Spacer(),
-                    _StatusBadge(status: resource.status),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Name
-                Text(
-                  resource.name,
-                  style: textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                // Location
-                if (resource.location != null)
-                  _InfoRow(
-                    icon: Icons.location_on_outlined,
-                    text: resource.location!,
-                  ),
-                const SizedBox(height: 20),
-
-                // ── Custom fields ────────────────────────────────────────
-                if (resource.customFieldValues.isNotEmpty) ...[
-                  Text(
-                    'Details',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  ...resource.resourceType.customFields.map((field) {
-                    final value = resource.customFieldValues[field.fieldName];
-                    if (value == null) return const SizedBox.shrink();
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _DetailTile(
-                        label: field.label,
-                        value: _formatValue(field.fieldType, value),
-                      ),
-                    );
-                  }),
-                  const SizedBox(height: 20),
-                ],
-
-                // ── Availability note ────────────────────────────────────
-                if (!isAvailable)
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: colorScheme.errorContainer.withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
                       children: [
-                        Icon(
-                          Icons.info_outline_rounded,
-                          color: colorScheme.error,
-                          size: 20,
+                        _tableHeaderRow(
+                          labels: [
+                            l10n.resDetailNumberHeader,
+                            l10n.resDetailStartDate,
+                            l10n.resDetailEndDate,
+                          ],
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'This resource is currently not available for booking.',
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colorScheme.error,
-                            ),
+                        ...resource.blockedPeriods.asMap().entries.map(
+                          (entry) => _tableDataRow(
+                            values: [
+                              '${entry.key + 1}',
+                              _formatDate(entry.value.startDate),
+                              _formatDate(entry.value.endDate),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                  ),
-              ]),
             ),
-          ),
-        ],
-      ),
-
-      // ── Reserve button (only if available) ──────────────────────────────
-      bottomNavigationBar: isAvailable
-          ? SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                child: FilledButton.icon(
-                  icon: const Icon(Icons.event_available_rounded),
-                  label: const Text('Reserve this resource'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  onPressed: () {
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Theme.of(context).colorScheme.surface,
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(24),
-                        ),
-                      ),
-                      builder: (_) => ChangeNotifierProvider.value(
-                        value: context.read<TeacherClubReservationViewModel>(),
-                        child: ReservationFormSheet(
-                          resource: resource,
-                          onSuccess: () {
-                            // naviguer vers l'onglet Reservations dans NavBar
-                            context.read<NavBarViewModel>().setIndex(2);
-                            Navigator.pop(context); // ferme le detail view
-                          },
-                        ),
-                      ),
-                    );
-                  },
+            const SizedBox(height: 12),
+            _sectionCard(
+              context: context,
+              title: l10n.resDetailWeeklySchedule,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Table(
+                  defaultColumnWidth: const IntrinsicColumnWidth(),
+                  border: TableBorder.all(color: Colors.black12),
+                  children: [
+                    // Header: Session | Mon | Tue | ... | Sun
+                    _tableHeaderRow(
+                      labels: [
+                        l10n.resDetailDayColumn,
+                        ...weeklyRows.map((r) => r.label),
+                      ],
+                    ),
+                    // One row per session slot with times
+                    ...List.generate(SessionSlot.defaults.length, (slotIndex) {
+                      final slot = SessionSlot.defaults[slotIndex];
+                      return _tableDataRow(
+                        values: [
+                          slot.time,
+                          ...weeklyRows.map(
+                            (row) => row.sessions[slotIndex] == 1
+                                ? l10n.resDetailBlocked
+                                : l10n.resDetailNotBlocked,
+                          ),
+                        ],
+                      );
+                    }),
+                  ],
                 ),
               ),
-            )
-          : null,
-    );
-  }
-
-  String _formatValue(CustomFieldType fieldType, dynamic value) {
-    if (fieldType == CustomFieldType.boolean) {
-      return (value == true || value == 'true') ? 'Yes' : 'No';
-    }
-    if (fieldType == CustomFieldType.number) {
-      return '$value';
-    }
-    if (fieldType == CustomFieldType.enumType) {
-      return '$value';
-    }
-    return '$value';
-  }
-}
-
-// ── Info row ──────────────────────────────────────────────────────────────────
-
-class _InfoRow extends StatelessWidget {
-  final IconData icon;
-  final String text;
-  const _InfoRow({required this.icon, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(
-          icon,
-          size: 16,
-          color: colorScheme.onSurface.withValues(alpha: 0.55),
-        ),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurface.withValues(alpha: 0.7),
             ),
-          ),
+          ],
         ),
-      ],
-    );
-  }
-}
-
-// ── Detail tile ───────────────────────────────────────────────────────────────
-
-class _DetailTile extends StatelessWidget {
-  final String label;
-  final String value;
-  const _DetailTile({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(10),
       ),
-      child: Row(
-        children: [
-          Text(
-            label,
-            style: textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurface.withValues(alpha: 0.6),
+      bottomNavigationBar: resource.status == ResourceStatus.available
+    ? SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: FilledButton.icon(
+            icon: const Icon(Icons.event_available_rounded),
+            label: const Text('Reserve this resource'),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                ),
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: context.read<TeacherClubReservationViewModel>(),
+                  child: ReservationFormSheet(
+                    resource: resource,
+                    onSuccess: () {
+                      context.read<NavBarViewModel>().setIndex(2);
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      )
+    : null,
+    );
+    
+  }
+
+  Widget _sectionCard({
+    required BuildContext context,
+    required String title,
+    required Widget child,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: LeftBorderContainer(
+        borderColor: Theme.of(context).colorScheme.primary,
+        child: Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sectionTitle(context, title),
+                const SizedBox(height: 10),
+                child,
+              ],
             ),
           ),
-          const Spacer(),
-          Text(
-            value,
-            style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
+
+  Widget _imagePlaceholder({double height = 100}) {
+    return Container(
+      height: height,
+      width: double.infinity,
+      color: Colors.grey.shade200,
+      alignment: Alignment.center,
+      child: const Icon(Icons.image_outlined, color: Colors.grey, size: 38),
+    );
+  }
+
+  Widget _sectionTitle(BuildContext context, String label) {
+    return Text(
+      label,
+      style: Theme.of(context).textTheme.titleMedium,
+    );
+  }
+
+  Widget _fieldRow({required String label, required String value}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Text(
+              label,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 3,
+            child: Text(value),
           ),
         ],
       ),
     );
   }
-}
 
-// ── Status badge ──────────────────────────────────────────────────────────────
+  TableRow _tableHeaderRow({required List<String> labels}) {
+    return TableRow(
+      decoration: const BoxDecoration(color: Color(0xFFF5F6FA)),
+      children: labels
+          .map(
+            (label) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Text(
+                label,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
 
-class _StatusBadge extends StatelessWidget {
-  final String status;
-  const _StatusBadge({required this.status});
+  TableRow _tableDataRow({required List<String> values}) {
+    return TableRow(
+      children: values
+          .map(
+            (value) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Text(value),
+            ),
+          )
+          .toList(),
+    );
+  }
 
-  static const _config = {
-    'available': (Color(0xFF3B6D11), Color(0xFFEAF3DE), 'Available'),
-    'in_use': (Color(0xFF185FA5), Color(0xFFE6F1FB), 'In Use'),
-    'maintenance': (Color(0xFF854F0B), Color(0xFFFAEEDA), 'Maintenance'),
-    'retired': (Color(0xFF5F5E5A), Color(0xFFF1EFE8), 'Retired'),
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final cfg = _config[status];
-    final textColor = cfg?.$1 ?? Colors.grey.shade700;
-    final bgColor = cfg?.$2 ?? Colors.grey.shade100;
-    final label = cfg?.$3 ?? status;
-
+  Widget _pill(String text, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(20),
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        label,
+        text,
         style: TextStyle(
+          color: color,
           fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: textColor,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
   }
+
+  List<_DayScheduleRow> _weeklyScheduleRows(AppLocalizations l10n) {
+    return [
+      _DayScheduleRow(
+        label: l10n.dayMonday,
+        sessions: resource.weeklySchedule.monday,
+      ),
+      _DayScheduleRow(
+        label: l10n.dayTuesday,
+        sessions: resource.weeklySchedule.tuesday,
+      ),
+      _DayScheduleRow(
+        label: l10n.dayWednesday,
+        sessions: resource.weeklySchedule.wednesday,
+      ),
+      _DayScheduleRow(
+        label: l10n.dayThursday,
+        sessions: resource.weeklySchedule.thursday,
+      ),
+      _DayScheduleRow(
+        label: l10n.dayFriday,
+        sessions: resource.weeklySchedule.friday,
+      ),
+      _DayScheduleRow(
+        label: l10n.daySaturday,
+        sessions: resource.weeklySchedule.saturday,
+      ),
+      _DayScheduleRow(
+        label: l10n.daySunday,
+        sessions: resource.weeklySchedule.sunday,
+      ),
+    ];
+  }
+
+  String _localizedStatus(ResourceStatus status, AppLocalizations l10n) {
+    return switch (status) {
+      ResourceStatus.available => l10n.statusAvailable,
+      ResourceStatus.inUse => l10n.statusInUse,
+      ResourceStatus.maintenance => l10n.statusMaintenance,
+      ResourceStatus.retired => l10n.statusRetired,
+    };
+  }
+
+  String _displayValue(Object? value) {
+    if (value == null) {
+      return '-';
+    }
+    return value.toString();
+  }
+
+  String _formatDate(DateTime date) {
+    final mm = date.month.toString().padLeft(2, '0');
+    final dd = date.day.toString().padLeft(2, '0');
+    return '${date.year}-$mm-$dd';
+  }
+}
+
+class _DayScheduleRow {
+  final String label;
+  final List<int> sessions;
+
+  const _DayScheduleRow({required this.label, required this.sessions});
 }

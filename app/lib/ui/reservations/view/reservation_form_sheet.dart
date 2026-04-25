@@ -104,7 +104,7 @@ class _ReservationFormSheetState extends State<ReservationFormSheet> {
     final vm = context.read<TeacherClubReservationViewModel>();
     final success = await vm.createReservation(
       token: token,
-      resourceId: widget.resource.id,
+      resourceId: widget.resource.id!,
       startTime: start,
       endTime: end,
       purpose: _purposeController.text.trim().isEmpty

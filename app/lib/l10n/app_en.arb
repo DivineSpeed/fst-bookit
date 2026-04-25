@@ -208,5 +208,779 @@
     "emailVerifBackToLogin": "Back to Login",
     "@emailVerifBackToLogin": {
         "description": "Back to login action in verification screen"
+    },
+    "typesDeleteMissingId": "This type cannot be deleted: missing id.",
+    "@typesDeleteMissingId": {
+        "description": "Snackbar message when trying to delete a type without backend id"
+    },
+    "typesDeleteConfirmTitle": "Delete Resource Type?",
+    "@typesDeleteConfirmTitle": {
+        "description": "Title of confirmation dialog before deleting a resource type"
+    },
+    "typesDeleteConfirmMessage": "Are you sure you want to delete \"{typeName}\"?\nThis may fail if related resources still exist.",
+    "@typesDeleteConfirmMessage": {
+        "description": "Confirmation dialog body before deleting a resource type",
+        "placeholders": {
+            "typeName": {
+                "type": "String"
+            }
+        }
+    },
+    "typesDeleteCancel": "Cancel",
+    "@typesDeleteCancel": {
+        "description": "Cancel action in delete confirmation dialog"
+    },
+    "typesDeleteConfirm": "Delete",
+    "@typesDeleteConfirm": {
+        "description": "Confirm action in delete confirmation dialog"
+    },
+    "typesDeleteInProgress": "Deleting resource type...",
+    "@typesDeleteInProgress": {
+        "description": "Blocking loader message while deleting a resource type"
+    },
+    "typesDeleteCascadeSummary": " (resources: {resources}, reservations: {reservations}, issues: {issues}, notifications: {notifications})",
+    "@typesDeleteCascadeSummary": {
+        "description": "Suffix appended to delete success messages showing cascaded deleted entities",
+        "placeholders": {
+            "resources": {
+                "type": "int"
+            },
+            "reservations": {
+                "type": "int"
+            },
+            "issues": {
+                "type": "int"
+            },
+            "notifications": {
+                "type": "int"
+            }
+        }
+    },
+    "typesDeleteRelatedDataTitle": "Related Data Found",
+    "@typesDeleteRelatedDataTitle": {
+        "description": "Title shown when deleting a type requires force due to related data"
+    },
+    "typesDeleteRelatedDataMessage": "{shortMessage}\n\nYou can force delete this type, but this will permanently delete related resources, reservations, issue reports, and notifications.",
+    "@typesDeleteRelatedDataMessage": {
+        "description": "Dialog message shown when delete can be forced with cascade",
+        "placeholders": {
+            "shortMessage": {
+                "type": "String"
+            }
+        }
+    },
+    "typesDeleteKeepType": "Keep Type",
+    "@typesDeleteKeepType": {
+        "description": "Action to cancel force delete and keep the resource type"
+    },
+    "typesDeleteForce": "Force Delete",
+    "@typesDeleteForce": {
+        "description": "Action to proceed with force deleting resource type and related data"
+    },
+    "typesDeleteForceInProgress": "Force deleting type and related data...",
+    "@typesDeleteForceInProgress": {
+        "description": "Blocking loader message while force deleting resource type"
+    },
+    "typesSearchHint": "Search resource types",
+    "@typesSearchHint": {
+        "description": "Search bar hint text in resource types screen"
+    },
+    "typesSectionClassification": "Inventory Classification",
+    "@typesSectionClassification": {
+        "description": "Small section heading on resource types list screen"
+    },
+    "typesSectionCataloged": "Cataloged Types",
+    "@typesSectionCataloged": {
+        "description": "Main title heading on resource types list screen"
+    },
+    "typesRetry": "Retry",
+    "@typesRetry": {
+        "description": "Retry action label in resource types list error state"
+    },
+    "typesEmpty": "No resource types found.",
+    "@typesEmpty": {
+        "description": "Empty-state message in resource types list"
+    },
+    "navLabelHome": "Home",
+    "@navLabelHome": {
+        "description": "Bottom navigation label for home tab"
+    },
+    "navLabelTypes": "Types",
+    "@navLabelTypes": {
+        "description": "Bottom navigation label for resource types tab"
+    },
+    "navLabelResources": "Resources",
+    "@navLabelResources": {
+        "description": "Bottom navigation label for resources tab"
+    },
+    "navLabelReservations": "Reservations",
+    "@navLabelReservations": {
+        "description": "Bottom navigation label for reservations tab"
+    },
+    "navLabelHistory": "History",
+    "@navLabelHistory": {
+        "description": "Bottom navigation label for history tab"
+    },
+    "commonOk": "OK",
+    "@commonOk": {
+        "description": "Generic confirmation button label"
+    },
+    "typeFormCreateTitle": "Create Resource Type",
+    "@typeFormCreateTitle": {
+        "description": "App bar title for creating a resource type"
+    },
+    "typeFormEditTitle": "Edit Resource Type",
+    "@typeFormEditTitle": {
+        "description": "App bar title for editing a resource type"
+    },
+    "typeFormSave": "Save",
+    "@typeFormSave": {
+        "description": "Primary save action label in resource type form"
+    },
+    "typeFormUpdate": "Update",
+    "@typeFormUpdate": {
+        "description": "Primary update action label in resource type form"
+    },
+    "typeFormCancel": "Cancel",
+    "@typeFormCancel": {
+        "description": "Secondary cancel action label in resource type form"
+    },
+    "typeEditMissingId": "Cannot edit this type: missing id.",
+    "@typeEditMissingId": {
+        "description": "Snackbar message shown when edit cannot proceed due to missing id"
+    },
+    "typeEditBlockedTitle": "Edit Blocked",
+    "@typeEditBlockedTitle": {
+        "description": "Dialog title shown when editing is blocked by related resources"
+    },
+    "typeFormStep1": "STEP 1 OF 2",
+    "@typeFormStep1": {
+        "description": "Step label for first section in resource type form"
+    },
+    "typeFormRequiredBuilder": "Required Fields Builder",
+    "@typeFormRequiredBuilder": {
+        "description": "Section title for required fields in resource type form"
+    },
+    "typeFormNameLabel": "Resource Type Name",
+    "@typeFormNameLabel": {
+        "description": "Label for resource type name field"
+    },
+    "typeFormNameHint": "e.g. Conference Room",
+    "@typeFormNameHint": {
+        "description": "Hint text for resource type name field"
+    },
+    "typeFormNameRequired": "Please enter a name",
+    "@typeFormNameRequired": {
+        "description": "Validation message when resource type name is empty"
+    },
+    "typeFormDescriptionLabel": "Description",
+    "@typeFormDescriptionLabel": {
+        "description": "Label for resource type description field"
+    },
+    "typeFormDescriptionHint": "e.g. A room for hosting conferences",
+    "@typeFormDescriptionHint": {
+        "description": "Hint text for resource type description field"
+    },
+    "typeFormStep2": "STEP 2 OF 2",
+    "@typeFormStep2": {
+        "description": "Step label for second section in resource type form"
+    },
+    "typeFormCustomBuilder": "Custom Fields Builder",
+    "@typeFormCustomBuilder": {
+        "description": "Section title for custom fields in resource type form"
+    },
+    "typeFormAddField": "Add",
+    "@typeFormAddField": {
+        "description": "Button label for adding a custom field card"
+    },
+    "typeFieldRequired": "Required",
+    "@typeFieldRequired": {
+        "description": "Label for required switch in custom field card"
+    },
+    "typeFieldNameLabel": "Field Name",
+    "@typeFieldNameLabel": {
+        "description": "Label for custom field name input"
+    },
+    "typeFieldNameHint": "e.g. has_projector",
+    "@typeFieldNameHint": {
+        "description": "Hint text for custom field name input"
+    },
+    "typeFieldNameRequired": "Please enter a field name",
+    "@typeFieldNameRequired": {
+        "description": "Validation message when custom field name is empty"
+    },
+    "typeFieldTypeLabel": "Field Type",
+    "@typeFieldTypeLabel": {
+        "description": "Label for custom field type dropdown"
+    },
+    "typeFieldTypeHint": "Select field type",
+    "@typeFieldTypeHint": {
+        "description": "Hint text for custom field type dropdown"
+    },
+    "typeFieldTypeRequired": "Please select a field type",
+    "@typeFieldTypeRequired": {
+        "description": "Validation message when custom field type is not selected"
+    },
+    "typeFieldEnumValuesLabel": "Enum Values",
+    "@typeFieldEnumValuesLabel": {
+        "description": "Label for enum values input in custom field card"
+    },
+    "typeFieldEnumValuesHint": "e.g. Available, Busy",
+    "@typeFieldEnumValuesHint": {
+        "description": "Hint text for enum values input"
+    },
+    "typeFieldEnumValuesRequired": "Please enter enum values",
+    "@typeFieldEnumValuesRequired": {
+        "description": "Validation message when enum field has no values"
+    },
+    "typeFieldDefaultValueLabel": "Default Value",
+    "@typeFieldDefaultValueLabel": {
+        "description": "Label for custom field default value input"
+    },
+    "typeFieldDefaultValueOptionalHint": "Optional default value",
+    "@typeFieldDefaultValueOptionalHint": {
+        "description": "Fallback hint for optional default value input"
+    },
+    "typeFieldSelectTypeFirst": "Select a field type first",
+    "@typeFieldSelectTypeFirst": {
+        "description": "Validation message shown when default value validation runs before selecting type"
+    },
+    "typeFieldDefaultEnumHint": "Select default enum value",
+    "@typeFieldDefaultEnumHint": {
+        "description": "Hint text for enum default value dropdown"
+    },
+    "typeFieldNoDefaultValue": "No default value",
+    "@typeFieldNoDefaultValue": {
+        "description": "Option label for empty enum default value"
+    },
+    "typeFieldTypeString": "string",
+    "@typeFieldTypeString": {
+        "description": "Localized label for custom field type string"
+    },
+    "typeFieldTypeNumber": "number",
+    "@typeFieldTypeNumber": {
+        "description": "Localized label for custom field type number"
+    },
+    "typeFieldTypeBoolean": "boolean",
+    "@typeFieldTypeBoolean": {
+        "description": "Localized label for custom field type boolean"
+    },
+    "typeFieldTypeEnum": "enum",
+    "@typeFieldTypeEnum": {
+        "description": "Localized label for custom field type enum"
+    },
+    "typeFieldDefaultHintString": "e.g. Meeting Room A",
+    "@typeFieldDefaultHintString": {
+        "description": "Default value hint for string custom fields"
+    },
+    "typeFieldDefaultHintNumber": "e.g. 12 or 12.5",
+    "@typeFieldDefaultHintNumber": {
+        "description": "Default value hint for number custom fields"
+    },
+    "typeFieldDefaultHintBoolean": "true or false",
+    "@typeFieldDefaultHintBoolean": {
+        "description": "Default value hint for boolean custom fields"
+    },
+    "typeFieldDefaultHintEnum": "Must match one enum value",
+    "@typeFieldDefaultHintEnum": {
+        "description": "Default value hint for enum custom fields"
+    },
+    "typeFieldErrorInvalidNumber": "Enter a valid number",
+    "@typeFieldErrorInvalidNumber": {
+        "description": "Validation message for invalid numeric default value"
+    },
+    "typeFieldErrorUseTrueFalse": "Use true or false",
+    "@typeFieldErrorUseTrueFalse": {
+        "description": "Validation message for invalid boolean default value"
+    },
+    "typeFieldErrorEnumDefault": "Default must be one of enum values",
+    "@typeFieldErrorEnumDefault": {
+        "description": "Validation message for invalid enum default value"
+    },
+    "typeIconSelectionLabel": "Icon Selection",
+    "@typeIconSelectionLabel": {
+        "description": "Label above icon picker in resource type form"
+    },
+    "typeIconSelectionHint": "Swipe horizontally to see more icons",
+    "@typeIconSelectionHint": {
+        "description": "Helper text for icon picker horizontal list"
+    },
+    "typeCardFieldsCount": "{count} Fields",
+    "@typeCardFieldsCount": {
+        "description": "Fields count label shown in resource type card",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "typeCardActionsTooltip": "Type actions",
+    "@typeCardActionsTooltip": {
+        "description": "Tooltip for the resource type card actions menu"
+    },
+    "typeCardEditAction": "Edit type",
+    "@typeCardEditAction": {
+        "description": "Popup menu action to edit a resource type"
+    },
+    "typeCardDeleteAction": "Delete type",
+    "@typeCardDeleteAction": {
+        "description": "Popup menu action to delete a resource type"
+    },
+    "typeDetailInfoTitle": "RESOURCE TYPE INFO",
+    "@typeDetailInfoTitle": {
+        "description": "Section title in resource type detail screen"
+    },
+    "typeDetailNoDescription": "No description provided.",
+    "@typeDetailNoDescription": {
+        "description": "Fallback text when resource type description is empty"
+    },
+    "typeDetailCustomFieldsCount": "CUSTOM FIELDS ({count})",
+    "@typeDetailCustomFieldsCount": {
+        "description": "Custom fields section title with total count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "typeDetailRequired": "Required",
+    "@typeDetailRequired": {
+        "description": "Badge text for required custom field in detail screen"
+    },
+    "typeDetailOptional": "Optional",
+    "@typeDetailOptional": {
+        "description": "Badge text for optional custom field in detail screen"
+    },
+    "typeDetailTypeLabel": "Type",
+    "@typeDetailTypeLabel": {
+        "description": "Label for custom field type row in detail screen"
+    },
+    "typeDetailEnumValuesLabel": "Enum Values",
+    "@typeDetailEnumValuesLabel": {
+        "description": "Label for enum values block in detail screen"
+    },
+    "typeDetailDefaultLabel": "Default",
+    "@typeDetailDefaultLabel": {
+        "description": "Label for default value row in detail screen"
+    },
+
+    "resSearchHint": "Search resources",
+    "@resSearchHint": {
+        "description": "Search bar hint in resources list"
+    },
+    "resFilterAll": "All",
+    "@resFilterAll": {
+        "description": "Label for the All status filter chip"
+    },
+    "resUnableToDelete": "Unable to delete this resource.",
+    "@resUnableToDelete": {
+        "description": "Snackbar message when resource id is missing for delete"
+    },
+    "resDeleteTitle": "Delete resource",
+    "@resDeleteTitle": {
+        "description": "Title of delete resource confirmation dialog"
+    },
+    "resDeleteConfirmMessage": "Are you sure you want to delete {name}?",
+    "@resDeleteConfirmMessage": {
+        "description": "Confirmation message before deleting a resource",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "resDeleteCancel": "Cancel",
+    "@resDeleteCancel": {
+        "description": "Cancel action in delete resource dialog"
+    },
+    "resDeleteConfirm": "Delete",
+    "@resDeleteConfirm": {
+        "description": "Confirm action in delete resource dialog"
+    },
+    "resCannotBeDeleted": "Resource cannot be deleted",
+    "@resCannotBeDeleted": {
+        "description": "Title when resource deletion is blocked by reservations"
+    },
+    "resReservationTitle": "Reservation",
+    "@resReservationTitle": {
+        "description": "Title of reservation popup dialog"
+    },
+    "resReservationPopupMessage": "Reservation popup for {name}.\nConnect this to your reservation flow next.",
+    "@resReservationPopupMessage": {
+        "description": "Placeholder reservation popup message",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "resAddTitle": "Add Resource",
+    "@resAddTitle": {
+        "description": "App bar title for adding a resource"
+    },
+    "resSaveButton": "Save Resource",
+    "@resSaveButton": {
+        "description": "Submit button label when creating a resource"
+    },
+    "resEditTitle": "Edit Resource",
+    "@resEditTitle": {
+        "description": "App bar title for editing a resource"
+    },
+    "resUpdateButton": "Update Resource",
+    "@resUpdateButton": {
+        "description": "Submit button label when updating a resource"
+    },
+    "resMissingId": "Resource is missing an id.",
+    "@resMissingId": {
+        "description": "Snackbar message when resource id is missing during update"
+    },
+    "resCardEdit": "Edit",
+    "@resCardEdit": {
+        "description": "Edit action in resource card popup menu"
+    },
+    "resCardDelete": "Delete",
+    "@resCardDelete": {
+        "description": "Delete action in resource card popup menu"
+    },
+    "resNoLocation": "No location specified",
+    "@resNoLocation": {
+        "description": "Fallback text when resource has no location"
+    },
+    "resReserve": "Reserve",
+    "@resReserve": {
+        "description": "Tooltip for reserve button on resource card"
+    },
+    "resFormStep1of6": "STEP 1 OF 6",
+    "@resFormStep1of6": {
+        "description": "Step label for resource information section"
+    },
+    "resFormResourceInfo": "Resource Information",
+    "@resFormResourceInfo": {
+        "description": "Section title for resource information"
+    },
+    "resFormStep2of6": "STEP 2 OF 6",
+    "@resFormStep2of6": {
+        "description": "Step label for resource image section"
+    },
+    "resFormResourceImage": "Resource Image",
+    "@resFormResourceImage": {
+        "description": "Section title for resource image"
+    },
+    "resFormStep3of6": "STEP 3 OF 6",
+    "@resFormStep3of6": {
+        "description": "Step label for resource type selection section"
+    },
+    "resFormResourceTypeSelection": "Resource Type Selection",
+    "@resFormResourceTypeSelection": {
+        "description": "Section title for resource type selection"
+    },
+    "resFormStep4of6": "STEP 4 OF 6",
+    "@resFormStep4of6": {
+        "description": "Step label for custom fields section"
+    },
+    "resFormCustomFields": "Custom Fields",
+    "@resFormCustomFields": {
+        "description": "Section title for custom fields"
+    },
+    "resFormStep5of6": "STEP 5 OF 6",
+    "@resFormStep5of6": {
+        "description": "Step label for blocked periods section"
+    },
+    "resFormBlockedPeriods": "Blocked Periods",
+    "@resFormBlockedPeriods": {
+        "description": "Section title for blocked periods"
+    },
+    "resFormStep6of6": "STEP 6 OF 6",
+    "@resFormStep6of6": {
+        "description": "Step label for weekly timetable section"
+    },
+    "resFormWeeklyTimetable": "Weekly Timetable Blocks",
+    "@resFormWeeklyTimetable": {
+        "description": "Section title for weekly timetable blocks"
+    },
+    "resFormInvalidType": "Selected resource type is invalid or missing id.",
+    "@resFormInvalidType": {
+        "description": "Snackbar message when selected resource type is invalid"
+    },
+    "resFormImagePickFailed": "Failed to pick image from gallery.",
+    "@resFormImagePickFailed": {
+        "description": "Snackbar message when image picker fails"
+    },
+    "resFormSelectStartDate": "Select start date",
+    "@resFormSelectStartDate": {
+        "description": "Help text for start date picker"
+    },
+    "resFormSelectEndDate": "Select end date",
+    "@resFormSelectEndDate": {
+        "description": "Help text for end date picker"
+    },
+    "resFormSelectDate": "Select",
+    "@resFormSelectDate": {
+        "description": "Confirm text for date picker"
+    },
+    "resFormStartDate": "Start Date",
+    "@resFormStartDate": {
+        "description": "Label for start date field"
+    },
+    "resFormEndDate": "End Date",
+    "@resFormEndDate": {
+        "description": "Label for end date field"
+    },
+    "resFormSelectStartDay": "Select start day",
+    "@resFormSelectStartDay": {
+        "description": "Hint text for start day input"
+    },
+    "resFormSelectEndDay": "Select end day",
+    "@resFormSelectEndDay": {
+        "description": "Hint text for end day input"
+    },
+    "resFormAddBlockedPeriod": "Add blocked period",
+    "@resFormAddBlockedPeriod": {
+        "description": "Button label to add a blocked period"
+    },
+    "resFormResetBlockedPeriods": "Reset blocked periods",
+    "@resFormResetBlockedPeriods": {
+        "description": "Button label to reset blocked periods"
+    },
+    "resFormNoBlockedPeriods": "No blocked periods selected.",
+    "@resFormNoBlockedPeriods": {
+        "description": "Empty state text for blocked periods"
+    },
+    "resFormStartDay": "Start Day",
+    "@resFormStartDay": {
+        "description": "Table header for start day column"
+    },
+    "resFormEndDay": "End Day",
+    "@resFormEndDay": {
+        "description": "Table header for end day column"
+    },
+    "resFormAction": "Action",
+    "@resFormAction": {
+        "description": "Table header for action column"
+    },
+    "resFormRemovePeriod": "Remove period",
+    "@resFormRemovePeriod": {
+        "description": "Tooltip for remove blocked period button"
+    },
+    "resFormBlockedPeriodsHelp": "Block specific days or date ranges where this resource is unavailable.",
+    "@resFormBlockedPeriodsHelp": {
+        "description": "Help text for blocked periods section"
+    },
+    "resFormWeeklyScheduleHelp": "Block recurring sessions for each weekday.",
+    "@resFormWeeklyScheduleHelp": {
+        "description": "Help text for weekly schedule section"
+    },
+    "resFormDayColumn": "Day",
+    "@resFormDayColumn": {
+        "description": "Table header for day column in weekly schedule"
+    },
+    "resInfoName": "Resource Name",
+    "@resInfoName": {
+        "description": "Label for resource name field"
+    },
+    "resInfoNameHint": "e.g. Room B201",
+    "@resInfoNameHint": {
+        "description": "Hint text for resource name field"
+    },
+    "resInfoNameRequired": "Please enter a resource name",
+    "@resInfoNameRequired": {
+        "description": "Validation message when resource name is empty"
+    },
+    "resInfoLocation": "Location (optional)",
+    "@resInfoLocation": {
+        "description": "Label for location field"
+    },
+    "resInfoLocationHint": "e.g. Building A, Floor 2",
+    "@resInfoLocationHint": {
+        "description": "Hint text for location field"
+    },
+    "resInfoStatus": "Status",
+    "@resInfoStatus": {
+        "description": "Label for status dropdown"
+    },
+    "resInfoSelectStatus": "Select status",
+    "@resInfoSelectStatus": {
+        "description": "Hint text for status dropdown"
+    },
+    "resInfoStatusAvailable": "Available",
+    "@resInfoStatusAvailable": {
+        "description": "Available status option"
+    },
+    "resInfoStatusInUse": "In use",
+    "@resInfoStatusInUse": {
+        "description": "In use status option"
+    },
+    "resInfoStatusMaintenance": "Maintenance",
+    "@resInfoStatusMaintenance": {
+        "description": "Maintenance status option"
+    },
+    "resInfoStatusRetired": "Retired",
+    "@resInfoStatusRetired": {
+        "description": "Retired status option"
+    },
+    "resImageTitle": "Resource Image (optional)",
+    "@resImageTitle": {
+        "description": "Title for resource image section"
+    },
+    "resImageChoose": "Choose from Gallery",
+    "@resImageChoose": {
+        "description": "Button label to choose image from gallery"
+    },
+    "resImageChange": "Change Image",
+    "@resImageChange": {
+        "description": "Button label to change selected image"
+    },
+    "resTypeLabel": "Resource Type",
+    "@resTypeLabel": {
+        "description": "Label for resource type dropdown"
+    },
+    "resTypeHint": "Select resource type",
+    "@resTypeHint": {
+        "description": "Hint text for resource type dropdown"
+    },
+    "resTypeRequired": "Please select a resource type",
+    "@resTypeRequired": {
+        "description": "Validation message when resource type is not selected"
+    },
+    "resCustomFieldsSelectType": "Select a resource type first to configure custom fields.",
+    "@resCustomFieldsSelectType": {
+        "description": "Message shown when no resource type is selected for custom fields"
+    },
+    "resCustomFieldsChooseOne": "Choose one value",
+    "@resCustomFieldsChooseOne": {
+        "description": "Hint text for enum custom field dropdown"
+    },
+    "resCustomFieldRequired": "{label} is required",
+    "@resCustomFieldRequired": {
+        "description": "Validation message when a required custom field is empty",
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "resCustomFieldInvalidNumber": "Enter a valid number",
+    "@resCustomFieldInvalidNumber": {
+        "description": "Validation message for invalid number in custom field"
+    },
+    "resDetailTitle": "Resource details",
+    "@resDetailTitle": {
+        "description": "App bar title for resource detail view"
+    },
+    "resDetailOverview": "Overview",
+    "@resDetailOverview": {
+        "description": "Section title for resource overview"
+    },
+    "resDetailFields": "Fields",
+    "@resDetailFields": {
+        "description": "Section title for resource custom fields"
+    },
+    "resDetailNoFields": "No fields.",
+    "@resDetailNoFields": {
+        "description": "Empty state text for custom fields"
+    },
+    "resDetailBlockedPeriods": "Blocked periods",
+    "@resDetailBlockedPeriods": {
+        "description": "Section title for blocked periods"
+    },
+    "resDetailNoBlockedPeriods": "No blocked periods.",
+    "@resDetailNoBlockedPeriods": {
+        "description": "Empty state text for blocked periods"
+    },
+    "resDetailNumberHeader": "#",
+    "@resDetailNumberHeader": {
+        "description": "Table header for row number column"
+    },
+    "resDetailStartDate": "Start date",
+    "@resDetailStartDate": {
+        "description": "Table header for start date column"
+    },
+    "resDetailEndDate": "End date",
+    "@resDetailEndDate": {
+        "description": "Table header for end date column"
+    },
+    "resDetailWeeklySchedule": "Weekly schedule",
+    "@resDetailWeeklySchedule": {
+        "description": "Section title for weekly schedule"
+    },
+    "resDetailDayColumn": "Day",
+    "@resDetailDayColumn": {
+        "description": "Table header for day column"
+    },
+    "resDetailS1": "S1",
+    "@resDetailS1": {
+        "description": "Session 1 column header"
+    },
+    "resDetailS2": "S2",
+    "@resDetailS2": {
+        "description": "Session 2 column header"
+    },
+    "resDetailS3": "S3",
+    "@resDetailS3": {
+        "description": "Session 3 column header"
+    },
+    "resDetailS4": "S4",
+    "@resDetailS4": {
+        "description": "Session 4 column header"
+    },
+    "resDetailS5": "S5",
+    "@resDetailS5": {
+        "description": "Session 5 column header"
+    },
+    "resDetailS6": "S6",
+    "@resDetailS6": {
+        "description": "Session 6 column header"
+    },
+    "resDetailBlocked": "Blocked",
+    "@resDetailBlocked": {
+        "description": "Cell text when a session is blocked"
+    },
+    "resDetailNotBlocked": "-",
+    "@resDetailNotBlocked": {
+        "description": "Cell text when a session is not blocked"
+    },
+    "dayMonday": "Monday",
+    "@dayMonday": {
+        "description": "Localized name for Monday"
+    },
+    "dayTuesday": "Tuesday",
+    "@dayTuesday": {
+        "description": "Localized name for Tuesday"
+    },
+    "dayWednesday": "Wednesday",
+    "@dayWednesday": {
+        "description": "Localized name for Wednesday"
+    },
+    "dayThursday": "Thursday",
+    "@dayThursday": {
+        "description": "Localized name for Thursday"
+    },
+    "dayFriday": "Friday",
+    "@dayFriday": {
+        "description": "Localized name for Friday"
+    },
+    "daySaturday": "Saturday",
+    "@daySaturday": {
+        "description": "Localized name for Saturday"
+    },
+    "daySunday": "Sunday",
+    "@daySunday": {
+        "description": "Localized name for Sunday"
+    },
+    "statusAvailable": "Available",
+    "@statusAvailable": {
+        "description": "Localized label for available resource status"
+    },
+    "statusInUse": "In use",
+    "@statusInUse": {
+        "description": "Localized label for in-use resource status"
+    },
+    "statusMaintenance": "Maintenance",
+    "@statusMaintenance": {
+        "description": "Localized label for maintenance resource status"
+    },
+    "statusRetired": "Retired",
+    "@statusRetired": {
+        "description": "Localized label for retired resource status"
     }
 }
