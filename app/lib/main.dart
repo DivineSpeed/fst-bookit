@@ -219,6 +219,10 @@ Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
             resourceTypeRepository: resourceTypeRepository,
           ),
         ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              TypesViewModel(resourceTypeRepository: resourceTypeRepository),
+        ),
       ],
       child: Consumer<LanguageViewModel>(
         builder: (context, languageVM, _) {
