@@ -830,7 +830,7 @@
     "@resImageChange": {
         "description": "Button label to change selected image"
     },
-    "resTypeLabel": "Type de ressource",
+    "resTypeLabel": "Type ressource",
     "@resTypeLabel": {
         "description": "Label for resource type dropdown"
     },
@@ -982,5 +982,282 @@
     "statusRetired": "Hors service",
     "@statusRetired": {
         "description": "Localized label for retired resource status"
+    },
+
+
+    "notificationsTitle": "Notifications",
+    "@notificationsTitle": {
+        "description": "Titre de l'écran des notifications"
+    },
+    "markAllAsRead": "Tout marquer \n comme lu",
+    "@markAllAsRead": {
+        "description": "Bouton pour marquer toutes les notifications comme lues"
+    },
+    "noNotifications": "Aucune notification",
+    "@noNotifications": {
+        "description": "Message d'état vide quand il n'y a aucune notification"
+    },
+
+        "filterAll": "Tout",
+    "filterUnread": "Non lues",
+    "filterRead": "Lues",
+
+        "hello": "Bonjour,",
+    "@hello": { "description": "Salutation dans l'en-tête" },
+    "awaitingApproval": "En attente d'approbation",
+    "@awaitingApproval": { "description": "Titre de la section des réservations en attente" },
+    "viewAll": "Voir tout",
+    "@viewAll": { "description": "Bouton pour voir tout" },
+    "allCaughtUp": "Tout est à jour !",
+    "@allCaughtUp": { "description": "Message quand il n'y a rien en attente" },
+    "noPendingReservations": "Aucune réservation en attente d'approbation.",
+    "@noPendingReservations": { "description": "État vide pour les réservations en attente" },
+    "viewAllReservations": "Voir toutes les réservations",
+    "quickActions": "Actions rapides",
+    "@quickActions": { "description": "Titre de la section des actions rapides" },
+
+        "totalBookings": "Réservations",
+    "@totalBookings": { "description": "Label pour le nombre total de réservations" },
+    "pending": "En attente",
+    "@pending": { "description": "Label pour le nombre en attente" },
+    "quickActions": "Actions rapides",
+    "@quickActions": { "description": "Titre de la section actions rapides" },
+    "bookAResource": "Réserver une ressource",
+    "@bookAResource": { "description": "Bouton pour créer une nouvelle réservation" },
+    "myBookings": "Mes réservations",
+    "@myBookings": { "description": "Label pour les réservations de l'utilisateur" },
+        "youHavePendingReservations": "{count, plural, =0{Vous n'avez aucune réservation en attente d'approbation} =1{Vous avez 1 réservation en attente d'approbation} other{Vous avez {count} réservations en attente d'approbation}}",
+    "@youHavePendingReservations": {
+        "description": "Notification des réservations en attente",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+    "noUpcomingReservations": "Aucune réservation à venir",
+    "@noUpcomingReservations": { "description": "État vide quand il n'y a aucune réservation à venir" },
+
+        "reportAnIssue": "Signaler un problème",
+    "@reportAnIssue": { "description": "Titre du formulaire de signalement" },
+    "resourceType": "Type de ressource",
+    "resource": "Ressource",
+    "issueType": "Type de problème",
+    "description": "Description",
+    "photosOptional": "Photos (optionnel)",
+    "submitReport": "Envoyer le signalement",
+    "submitting": "Envoi en cours…",
+    "pleaseSelectResourceType": "Veuillez sélectionner un type de ressource.",
+    "pleaseSelectResource": "Veuillez sélectionner une ressource.",
+    "descriptionRequired": "La description est requise.",
+    "pleaseProvideMoreDetail": "Veuillez fournir plus de détails (min 10 caractères).",
+        "describeTheIssueInDetail": "Décrivez le problème en détail…",
+    "@describeTheIssueInDetail": { "description": "Texte d'aide pour le champ description" },
+    "selectAResource": "Sélectionner une ressource",
+    "@selectAResource": { "description": "Indication pour le dropdown de ressource" },
+    "noResourcesAvailableForThisType": "Aucune ressource disponible pour ce type.",
+    "@noResourcesAvailableForThisType": { "description": "Message quand aucune ressource pour le type sélectionné" },
+    "loadingResources": "Chargement des ressources…",
+    "@loadingResources": { "description": "Message de chargement des ressources" },
+    "selectATypeFirst": "Sélectionnez d'abord un type",
+    "@selectATypeFirst": { "description": "Message quand aucun type n'est sélectionné" },
+    "selectAResourceType": "Sélectionner un type ",
+    "@selectAResourceType": { "description": "Indication pour le dropdown de type de ressource" },
+    "loadingTypes": "Chargement des types…",
+    "@loadingTypes": { "description": "Message de chargement des types de ressource" },
+    "max5Photos": "Vous pouvez joindre au maximum 5 photos.",
+        "searchByResourceOrDescription": "Rechercher par ressource ou description…",
+    "@searchByResourceOrDescription": { "description": "Texte d'aide dans la barre de recherche des signalements" },
+    "open": "Ouvert",
+    "inProgress": "En cours",
+    "resolved": "Résolu",
+    "dismissed": "Rejeté",
+    "noIssueReportsFound": "Aucun signalement trouvé",
+    "@noIssueReportsFound": { "description": "État vide quand il n'y a aucun signalement" },
+    "reportAnIssue": "Signaler un problème",
+        "searchByUserResourceOrDescription": "Rechercher par utilisateur, ressource ou description…",
+        "openIssuesCount": "{count, plural, =0{Aucun signalement ouvert} =1{1 signalement en attente de revue} other{{count} signalements en attente de revue}}",
+    "@openIssuesCount": {
+        "description": "Badge pour le nombre de signalements ouverts",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+    "dismiss": "Rejeter",
+        "issueDetails": "Détails du signalement",
+    "resource": "Ressource",
+    "issueType": "Type de problème",
+    "description": "Description",
+    "attachedPhotos": "Photos jointes",
+    "submittedOn": "Envoyé le {date}",
+    "@submittedOn": {
+        "description": "Label de la date d'envoi",
+        "placeholders": { "date": { "type": "String" } }
+    },
+    "location": "Emplacement",
+    "name":"Nom",
+        "yourReportIsAwaitingReview": "Votre signalement est en attente de revue.",
+    "ourTeamIsWorkingOnThis": "Notre équipe travaille dessus.",
+    "thisIssueHasBeenResolved": "Ce problème a été résolu.",
+    "thisReportWasDismissed": "Ce signalement a été rejeté.",
+    "issues":"problèmes",
+    
+  "issueReport": "Signalement",
+  "issueDetails": "Détails du problème",
+  "deleteReport": "Supprimer le signalement",
+  "confirmDeleteReport": "Voulez-vous vraiment supprimer définitivement ce signalement ? Cette action est irréversible.",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+
+  "reportedBy": "Signalé par",
+  "email": "Email",
+  "role": "Rôle",
+  "unknown": "Inconnu",
+
+  "resource": "Ressource",
+
+  "issueDetailsSection": "Détails du problème",
+  "type": "Type",
+  "description": "Description",
+
+  "photos": "Photos",
+
+  "updateStatus": "Mettre à jour le statut",
+  "noStatusTransitions": "Aucune transition de statut disponible.",
+
+  "markInProgress": "Marquer en cours",
+  "markResolved": "Marquer comme résolu",
+  "dismiss": "Rejeter",
+
+  "statusOpen": "Ouvert — En attente de validation",
+  "statusInProgress": "En cours 🔧",
+  "statusResolved": "Résolu ✅",
+  "statusDismissed": "Rejeté",
+
+  "submittedOn": "Soumis le {date}",
+  "@submittedOn": {
+    "description": "Date de soumission",
+    "placeholders": {
+      "date": { "type": "String" }
     }
+  },
+
+  
+  "reservation": "Réservation",
+  "reservationDetails": "Détails de la réservation",
+
+  "approveReservation": "Approuver la réservation",
+  "rejectReservation": "Refuser la réservation",
+
+  "addOptionalNote": "Ajouter une note optionnelle pour l'utilisateur :",
+  "approvalExample": "ex : Approuvé pour le semestre",
+
+  "rejectionRequired": "Le motif du refus est obligatoire et sera affiché à l'utilisateur :",
+  "rejectionExample": "ex : Salle en maintenance ce jour-là",
+
+  "adminNoteRequired": "Une note administrateur est requise pour le refus.",
+
+  "requester": "Demandeur",
+
+  "schedule": "Planning",
+  "date": "Date",
+  "time": "Heure",
+
+  "details": "Détails",
+  "purpose": "Objectif",
+  "section": "Section",
+  "club": "Club",
+
+  "reject": "Refuser",
+  "approve": "Approuver",
+
+  "statusPending": "En attente de validation",
+  "statusApproved": "Approuvée ✅",
+  "statusRejected": "Refusée",
+  "statusCancelled": "Annulée ",
+  "statusCompleted": "Terminée",
+
+  "adminNoteLabel": "Note admin : {note}",
+  "@adminNoteLabel": {
+    "placeholders": {
+      "note": {}
+    }
+  },
+  "all": "Tous",
+  "pending": "En attente",
+  "approved": "Approuvée",
+  "rejected": "Refusée",
+  "cancelled": "Annulée",
+  "completed": "Terminée",
+
+  "searchReservation": "Rechercher par utilisateur ou ressource...",
+  "noReservations": "Aucune réservation trouvée",
+  "unknownUser": "Utilisateur inconnu",
+
+  "awaitingApprovalCount": "{count} réservation(s) en attente de validation",
+  "@awaitingApprovalCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+
+  "rejectReservation": "Refuser la réservation",
+  "rejectReasonRequired": "Veuillez fournir un motif de refus (obligatoire) :",
+  "rejectExampleShort": "ex : Salle en maintenance",
+
+  "adminNoteRequired": "Une note administrateur est requise pour le refus.",
+   "newReservation": "Nouvelle réservation",
+  "date": "Date",
+  "selectDate": "Sélectionner une date",
+  "time": "Heure",
+  "start": "Début",
+  "end": "Fin",
+  "purposeOptional": "Objet (optionnel)",
+  "sectionOptional": "Section / Club (optionnel)",
+  "confirmReservation": "Confirmer la réservation",
+  "submitting": "Envoi...",
+  "selectDateError": "Veuillez sélectionner une date.",
+  "selectTimeError": "Veuillez sélectionner l'heure de début et de fin.",
+  "invalidTimeRange": "L'heure de fin doit être après l'heure de début.",
+  "searchByResourceName": "Chercher par nom de ressource",
+  "upcomingReservations" : "Réservations à venir ",
+  "goodMorning": "Bonjour",
+  "goodAfternoon": "Bon après-midi",
+  "goodEvening": "Bonsoir",
+  "issueOpen": "Ouvert",
+  "issueInProgress": "En cours",
+  "issueResolved": "Résolu",
+  "issueDismissed": "Rejeté",
+  "keepIt":"Garder",
+  "resFormSession": "Séance",
+  "@resFormSession": { "description": "Label pour la section de sélection de créneau" },
+
+  "resFormSelectDateFirst": "Sélectionnez une date pour voir les séances disponibles.",
+  "@resFormSelectDateFirst": { "description": "Message affiché avant le choix de la date" },
+
+  "resFormSlotAvailable": "Disponible",
+  "@resFormSlotAvailable": { "description": "Badge pour un créneau disponible" },
+
+  "resFormSlotUnavailable": "Indisponible",
+  "@resFormSlotUnavailable": { "description": "Badge pour un créneau indisponible" },
+
+  "resFormSlotSelected": "Sélectionné",
+  "@resFormSlotSelected": { "description": "Badge pour le créneau actuellement sélectionné" },
+
+  "resFormLegendAvailable": "Disponible",
+  "@resFormLegendAvailable": { "description": "Légende pour les créneaux disponibles" },
+
+  "resFormLegendUnavailable": "Indisponible",
+  "@resFormLegendUnavailable": { "description": "Légende pour les créneaux indisponibles" },
+
+  "resFormTimeSlot": "Créneau horaire",
+  "@resFormTimeSlot": { "description": "En-tête de colonne pour le créneau horaire" },
+
+  "resFormStatus": "Statut",
+  "@resFormStatus": { "description": "En-tête de colonne pour le statut" },
+
+  "resFormSelectSession": "Veuillez sélectionner un créneau.",
+  "@resFormSelectSession": { "description": "Erreur de validation quand aucun créneau n'est sélectionné" },
+
+  "resFormMarkAsRead": "Marquer comme lu",
+  "@resFormMarkAsRead": { "description": "Infobulle sur le bouton de marquage individuel" }
+
 }

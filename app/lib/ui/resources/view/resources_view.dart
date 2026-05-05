@@ -9,6 +9,11 @@ import '../view_model/resources_view_model.dart';
 import '../widgets/resource_card.dart';
 import 'add_resource_view.dart';
 
+
+import '../../reservations/view/reservation_form_sheet.dart';
+import '../../reservations/view_model/teacher_club_reservation_view_model.dart';
+import '../../navbar/view_model/navbar_view_model.dart';
+
 /// Displays a paginated, filterable list of resources.
 class ResourcesView extends StatefulWidget {
   static const String routeName = '/resources';
@@ -209,7 +214,31 @@ class _ResourcesViewState extends State<ResourcesView> {
                             page: 1,
                             forceRefresh: true,
                           ),
-                          onReserve: () => _showReservationPopup(resource),
+                          onReserve: () {
+  final resourceId = resource.id;
+  if (resourceId == null) return;
+
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Theme.of(context).colorScheme.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (_) => ChangeNotifierProvider.value(
+      value: context.read<TeacherClubReservationViewModel>(),
+      child: ReservationFormSheet(
+        resource: resource,
+        onSuccess: () {
+          // redirige vers l’onglet reservations
+          context.read<NavBarViewModel>().setIndex(2);
+
+          Navigator.pop(context); 
+        },
+      ),
+    ),
+  );
+},
                           onDelete: () =>
                               _confirmAndDelete(viewModel, resource),
                         );
@@ -308,25 +337,6 @@ class _ResourcesViewState extends State<ResourcesView> {
     };
   }
 
-  /// Placeholder reservation popup.
-  Future<void> _showReservationPopup(
-    ResourceModel resource,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.resReservationTitle),
-        content: Text(
-          l10n.resReservationPopupMessage(resource.name),
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.commonOk),
-          ),
-        ],
-      ),
-    );
-  }
+  
+   
 }

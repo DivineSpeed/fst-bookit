@@ -61,7 +61,7 @@ class AppConfig {
   /// Base URL for API calls
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:3000/api',
+    defaultValue: 'https://fst-book-it-backend.vercel.app/api',
   );
 
   /// Central registry for backend API endpoint paths.

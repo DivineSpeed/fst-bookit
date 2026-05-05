@@ -982,5 +982,348 @@
     "statusRetired": "Retired",
     "@statusRetired": {
         "description": "Localized label for retired resource status"
+    },
+
+
+
+    "notificationsTitle": "Notifications",
+    "@notificationsTitle": {
+        "description": "Title of the notifications screen"
+    },
+    "markAllAsRead": "Mark all as read",
+    "@markAllAsRead": {
+        "description": "Button to mark all notifications as read"
+    },
+    "noNotifications": "No notifications",
+    "@noNotifications": {
+        "description": "Empty state message when there are no notifications"
+    },
+    
+    "filterAll": "All",
+    "filterUnread": "Unread",
+    "filterRead": "Read",
+        "hello": "Hello,",
+    "@hello": { "description": "Greeting in header" },
+    "awaitingApproval": "Awaiting Approval",
+    "@awaitingApproval": { "description": "Section title for pending reservations" },
+    "viewAll": "View all",
+    "@viewAll": { "description": "Button to view all items" },
+    "allCaughtUp": "All caught up!",
+    "@allCaughtUp": { "description": "Message when no pending items" },
+    "noPendingReservations": "No reservations awaiting approval.",
+    "@noPendingReservations": { "description": "Empty state for pending reservations" },
+    "viewAllReservations": "View all reservations",
+    "quickActions": "Quick Actions",
+    "@quickActions": { "description": "Section title for quick actions" },
+
+        "totalBookings": "Bookings",
+    "@totalBookings": { "description": "Label for total reservations count" },
+    "pending": "Pending",
+    "@pending": { "description": "Label for pending count" },
+    "quickActions": "Quick Actions",
+    "@quickActions": { "description": "Section title for quick actions" },
+    "bookAResource": "Book a Resource",
+    "@bookAResource": { "description": "Button to create a new reservation" },
+    "myBookings": "My Bookings",
+    "@myBookings": { "description": "Label for user's reservations" },
+        "youHavePendingReservations": "{count, plural, =0{You have no pending reservations awaiting approval} =1{You have 1 pending reservation awaiting approval} other{You have {count} pending reservations awaiting approval}}",
+    "@youHavePendingReservations": {
+        "description": "Pending reservations notice",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+    "noUpcomingReservations": "No upcoming reservations",
+    "@noUpcomingReservations": { "description": "Empty state when no upcoming reservations" },
+
+        "reportAnIssue": "Report an Issue",
+    "@reportAnIssue": { "description": "Title of issue reporting form" },
+    "resourceType": "Resource Type",
+    "resource": "Resource",
+    "issueType": "Issue Type",
+    "description": "Description",
+    "photosOptional": "Photos (optional)",
+    "submitReport": "Submit Report",
+    "submitting": "Submitting…",
+    "pleaseSelectResourceType": "Please select a resource type.",
+    "pleaseSelectResource": "Please select a resource.",
+    "descriptionRequired": "Description is required.",
+    "pleaseProvideMoreDetail": "Please provide more detail (min 10 chars)." ,
+        "describeTheIssueInDetail": "Describe the issue in detail…",
+    "@describeTheIssueInDetail": { "description": "Hint text for issue description field" },
+    "selectAResource": "Select a resource",
+    "@selectAResource": { "description": "Hint for resource dropdown" },
+    "noResourcesAvailableForThisType": "No resources available for this type.",
+    "@noResourcesAvailableForThisType": { "description": "Message when no resources for selected type" },
+    "loadingResources": "Loading resources…",
+    "@loadingResources": { "description": "Loading message for resources" },
+    "selectATypeFirst": "Select a type first",
+    "@selectATypeFirst": { "description": "Message when type not selected yet" },
+    "selectAResourceType": "Select a resource type",
+    "@selectAResourceType": { "description": "Hint for resource type dropdown" },
+    "loadingTypes": "Loading types…",
+    "@loadingTypes": { "description": "Loading message for resource types" },
+    "max5Photos": "You can attach at most 5 photos.",
+
+        "searchByResourceOrDescription": "Search by resource or description…",
+    "@searchByResourceOrDescription": { "description": "Hint text in issue search bar" },
+    "open": "Open",
+    "inProgress": "In Progress",
+    "resolved": "Resolved",
+    "dismissed": "Dismissed",
+    "noIssueReportsFound": "No issue reports found",
+    "@noIssueReportsFound": { "description": "Empty state when no issues" },
+    "reportAnIssue": "Report an Issue",
+        "searchByUserResourceOrDescription": "Search by user, resource or description…",
+        "openIssuesCount": "{count, plural, =0{No open issues} =1{1 open issue awaiting review} other{{count} open issues awaiting review}}",
+    "@openIssuesCount": {
+        "description": "Badge for open issues count",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+    "dismiss": "Dismiss",
+        "issueDetails": "Issue Details",
+    "resource": "Resource",
+    "issueType": "Issue Type",
+    "description": "Description",
+    "attachedPhotos": "Attached Photos",
+    "submittedOn": "Submitted on {date}",
+    "@submittedOn": {
+        "description": "Submitted date label",
+        "placeholders": { "date": { "type": "String" } }
+    },
+    "location": "Location",
+    "name":"Name",
+        "yourReportIsAwaitingReview": "Your report is awaiting review.",
+    "ourTeamIsWorkingOnThis": "Our team is working on this.",
+    "thisIssueHasBeenResolved": "This issue has been resolved.",
+    "thisReportWasDismissed": "This report was dismissed.",
+    "issues":"Issues","issueReport": "Issue Report",
+  "issueDetails": "Issue Details",
+  "deleteReport": "Delete report",
+  "confirmDeleteReport": "Are you sure you want to permanently delete this issue report? This action cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+
+  "reportedBy": "Reported By",
+  "email": "Email",
+  "role": "Role",
+  "unknown": "Unknown",
+
+  "resource": "Resource",
+
+  "issueDetailsSection": "Issue Details",
+  "type": "Type",
+  "description": "Description",
+
+  "photos": "Photos",
+
+  "updateStatus": "Update Status",
+  "noStatusTransitions": "No further status transitions available.",
+
+  "markInProgress": "Mark In Progress",
+  "markResolved": "Mark Resolved",
+  "dismiss": "Dismiss",
+
+  "statusOpen": "Open — Awaiting Review",
+  "statusInProgress": "In Progress 🔧",
+  "statusResolved": "Resolved ✅",
+  "statusDismissed": "Dismissed",
+
+  "submittedOn": "Submitted on {date}",
+  "@submittedOn": {
+    "description": "Submitted date label",
+    "placeholders": {
+      "date": { "type": "String" }
     }
+  },
+
+  "reservation": "Reservation",
+  "reservationDetails": "Reservation Details",
+
+  "approveReservation": "Approve reservation",
+  "rejectReservation": "Reject reservation",
+
+  "addOptionalNote": "Add an optional note for the user:",
+  "approvalExample": "e.g. Approved for the semester",
+
+  "rejectionRequired": "Rejection reason is required and will be shown to the user:",
+  "rejectionExample": "e.g. Room is under maintenance that day",
+
+  "adminNoteRequired": "Admin note is required for rejection.",
+
+  "requester": "Requester",
+
+  "schedule": "Schedule",
+  "date": "Date",
+  "time": "Time",
+
+  "details": "Details",
+  "purpose": "Purpose",
+  "section": "Section",
+  "club": "Club",
+
+  "reject": "Reject",
+  "approve": "Approve",
+
+  "statusPending": "Awaiting approval",
+  "statusApproved": "Approved ✅",
+  "statusRejected": "Rejected",
+  "statusCancelled": "Cancelled by user",
+  "statusCompleted": "Completed",
+
+  "adminNoteLabel": "Admin note: {note}",
+  "@adminNoteLabel": {
+    "placeholders": {
+      "note": {}
+    }
+  },
+
+  "all": "All",
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "completed": "Completed",
+
+  "searchReservation": "Search by user or resource...",
+  "noReservations": "No reservations found",
+  "unknownUser": "Unknown user",
+
+  "awaitingApprovalCount": "{count} reservation(s) awaiting approval",
+  "@awaitingApprovalCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+
+  "rejectReservation": "Reject reservation",
+  "rejectReasonRequired": "Please provide a reason for rejection (required):",
+  "rejectExampleShort": "e.g. Room is under maintenance",
+
+  "adminNoteRequired": "Admin note is required for rejection.",
+   "cancelReservation": "Cancel reservation",
+  "confirmCancelReservation": "Are you sure you want to cancel this reservation? This action cannot be undone.",
+  "keepReservation": "Keep it",
+  "cancelThisReservation": "Cancel this reservation",
+  "cancelling": "Cancelling...",
+
+  "pendingApproval": "Pending approval",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "completed": "Completed",
+
+  "pendingSubtitle": "Your reservation is waiting for admin approval.",
+  "approvedSubtitle": "Your reservation has been approved.",
+  "rejectedSubtitle": "Your reservation was rejected.",
+  "cancelledSubtitle": "This reservation was cancelled.",
+  "completedSubtitle": "This reservation has been completed.",
+
+  "submittedUnknown": "Submitted on unknown date",
+    "cancelReservation": "Annuler la réservation",
+  "confirmCancelReservation": "Voulez-vous vraiment annuler cette réservation ? Cette action est irréversible.",
+  "keepReservation": "Conserver",
+  "cancelThisReservation": "Annuler cette réservation",
+  "cancelling": "Annulation...",
+
+  "pendingApproval": "En attente de validation",
+  "approved": "Approuvée",
+  "rejected": "Refusée",
+  "cancelled": "Annulée",
+  "completed": "Terminée",
+
+  "pendingSubtitle": "Votre réservation est en attente de validation.",
+  "approvedSubtitle": "Votre réservation a été approuvée.",
+  "rejectedSubtitle": "Votre réservation a été refusée.",
+  "cancelledSubtitle": "Cette réservation a été annulée.",
+  "completedSubtitle": "Cette réservation est terminée.",
+
+  "submittedUnknown": "Date de soumission inconnue",
+  "newReservation": "New Reservation",
+  "date": "Date",
+  "selectDate": "Select date",
+  "time": "Time",
+  "start": "Start",
+  "end": "End",
+  "purposeOptional": "Purpose (optional)",
+  "sectionOptional": "Section / Club (optional)",
+  "confirmReservation": "Confirm Reservation",
+  "submitting": "Submitting...",
+  "selectDateError": "Please select a date.",
+  "selectTimeError": "Please select start and end times.",
+  "invalidTimeRange": "End time must be after start time.",
+  "searchResourceHint": "Rechercher par nom de ressource...",
+  "all": "Tous",
+  "pending": "En attente",
+  "approved": "Approuvé",
+  "rejected": "Rejeté",
+  "cancelled": "Annulé",
+  "completed": "Terminé",
+  "noReservations": "Aucune réservation trouvée",
+  "newLabel": "Nouveau",
+  "statusPending": "En attente",
+  "statusApproved": "Approuvé",
+  "statusRejected": "Rejeté",
+  "statusCancelled": "Annulé",
+  "statusCompleted": "Terminé",
+  "searchResourceHint": "Search by resource name...",
+  "all": "All",
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "completed": "Completed",
+  "noReservations": "No reservations found",
+  "newLabel": "New",
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "statusCancelled": "Cancelled",
+  "statusCompleted": "Completed",
+  "searchByResourceName": "Search by resource name ",
+  "upcomingReservations" : "Upcoming reservations",
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "issueOpen": "Open",
+  "issueInProgress": "In Progress",
+  "issueResolved": "Resolved",
+  "issueDismissed": "Dismissed",
+  "keepIt":"Keep it",
+  "resFormSession": "Session",
+  "@resFormSession": { "description": "Label for the session slot selector section" },
+
+  "resFormSelectDateFirst": "Select a date to see available sessions.",
+  "@resFormSelectDateFirst": { "description": "Info box shown before date is picked" },
+
+  "resFormSlotAvailable": "Available",
+  "@resFormSlotAvailable": { "description": "Badge text for an available session slot" },
+
+  "resFormSlotUnavailable": "Unavailable",
+  "@resFormSlotUnavailable": { "description": "Badge text for an unavailable session slot" },
+
+  "resFormSlotSelected": "Selected",
+  "@resFormSlotSelected": { "description": "Badge text for the currently selected session slot" },
+
+  "resFormLegendAvailable": "Available",
+  "@resFormLegendAvailable": { "description": "Legend label for available slots" },
+
+  "resFormLegendUnavailable": "Unavailable",
+  "@resFormLegendUnavailable": { "description": "Legend label for unavailable slots" },
+
+  "resFormTimeSlot": "Time slot",
+  "@resFormTimeSlot": { "description": "Table header for the time slot column" },
+
+  "resFormStatus": "Status",
+  "@resFormStatus": { "description": "Table header for the status column" },
+
+  "resFormSelectSession": "Please select a session slot.",
+  "@resFormSelectSession": { "description": "Validation error when no session slot is selected" },
+
+  "resFormMarkAsRead": "Mark as read",
+  "@resFormMarkAsRead": { "description": "Tooltip on the per-notification mark-as-read button" }
+
+
 }

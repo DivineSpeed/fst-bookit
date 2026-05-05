@@ -5,6 +5,11 @@ import '../../../l10n/app_localizations.dart';
 import '../../core/shared/left_border_container.dart';
 import '../models/session_slot.dart';
 
+import 'package:provider/provider.dart';
+import '../../reservations/view_model/teacher_club_reservation_view_model.dart';
+import '../../reservations/view/reservation_form_sheet.dart';
+import '../../navbar/view_model/navbar_view_model.dart';
+
 class ResourceDetailView extends StatelessWidget {
   /// /resources/details
   static const String routeName = '/resources/details';
@@ -182,7 +187,42 @@ class ResourceDetailView extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: resource.status == ResourceStatus.available
+    ? SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: FilledButton.icon(
+            icon: const Icon(Icons.event_available_rounded),
+            label: const Text('Reserve this resource'),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                ),
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: context.read<TeacherClubReservationViewModel>(),
+                  child: ReservationFormSheet(
+                    resource: resource,
+                    onSuccess: () {
+                      context.read<NavBarViewModel>().setIndex(2);
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      )
+    : null,
     );
+    
   }
 
   Widget _sectionCard({
