@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/reservation/reservation_model.dart';
 import '../../navbar/view_model/navbar_view_model.dart';
@@ -34,6 +35,7 @@ class _AdminHomeState extends State<AdminHome> {
   Widget build(BuildContext context) {
     final vm = context.watch<AdminHomeViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     final error = vm.errorMessage;
     if (error != null) {
@@ -96,7 +98,7 @@ class _AdminHomeState extends State<AdminHome> {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      'Awaiting Approval',
+                      l10n.awaitingApproval,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -127,7 +129,7 @@ class _AdminHomeState extends State<AdminHome> {
                       TextButton(
                         onPressed: () =>
                             context.read<NavBarViewModel>().setIndex(3),
-                        child: const Text('View all'),
+                        child: Text(l10n.viewAll),
                       ),
                   ],
                 ),
@@ -174,6 +176,7 @@ class _AdminHeader extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final now = DateTime.now();
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
@@ -226,7 +229,7 @@ class _AdminHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Hello,',
+                  l10n.hello,
                   style: textTheme.bodyMedium?.copyWith(
                     color: Colors.white.withValues(alpha: 0.75),
                   ),
@@ -296,6 +299,7 @@ class _StatsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: Column(
@@ -304,7 +308,7 @@ class _StatsGrid extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatCard(
-                  label: 'Total',
+                  label: l10n.totalBookings,
                   value: total,
                   icon: Icons.event_note_rounded,
                   iconColor: colorScheme.onPrimaryContainer,
@@ -316,7 +320,7 @@ class _StatsGrid extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: _StatCard(
-                  label: 'Pending',
+                  label: l10n.pending,
                   value: pending,
                   icon: Icons.hourglass_top_rounded,
                   iconColor: const Color(0xFF854F0B),
@@ -332,7 +336,7 @@ class _StatsGrid extends StatelessWidget {
             children: [
               Expanded(
                 child: _StatCard(
-                  label: 'Approved',
+                  label: l10n.approved,
                   value: approved,
                   icon: Icons.check_circle_outline_rounded,
                   iconColor: const Color(0xFF3B6D11),
@@ -344,7 +348,7 @@ class _StatsGrid extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: _StatCard(
-                  label: 'Rejected',
+                  label: l10n.rejected,
                   value: rejected,
                   icon: Icons.cancel_outlined,
                   iconColor: const Color(0xFFA32D2D),
@@ -437,13 +441,14 @@ class _QuickActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Quick Actions',
+            l10n.quickActions,
             style: Theme.of(context)
                 .textTheme
                 .titleSmall
@@ -455,7 +460,7 @@ class _QuickActions extends StatelessWidget {
               Expanded(
                 child: _ActionButton(
                   icon: Icons.event_outlined,
-                  label: 'Reservations',
+                  label: l10n.navLabelReservations,
                   color: colorScheme.primary,
                   onTap: onReservations,
                 ),
@@ -464,7 +469,7 @@ class _QuickActions extends StatelessWidget {
               Expanded(
                 child: _ActionButton(
                   icon: Icons.source_outlined,
-                  label: 'Resources',
+                  label: l10n.navLabelResources,
                   color: const Color(0xFF185FA5),
                   onTap: onResources,
                 ),
@@ -473,7 +478,7 @@ class _QuickActions extends StatelessWidget {
               Expanded(
                 child: _ActionButton(
                   icon: Icons.category_outlined,
-                  label: 'Types',
+                  label: l10n.navLabelTypes,
                   color: const Color(0xFF3B6D11),
                   onTap: onTypes,
                 ),
@@ -742,7 +747,8 @@ class _EmptyPending extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Container(
@@ -762,8 +768,8 @@ class _EmptyPending extends StatelessWidget {
               color: Color(0xFF3B6D11),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'All caught up!',
+            Text(
+              l10n.allCaughtUp,
               style: TextStyle(
                 color: Color(0xFF3B6D11),
                 fontWeight: FontWeight.bold,
@@ -772,7 +778,7 @@ class _EmptyPending extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'No reservations awaiting approval.',
+              l10n.noPendingReservations,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: const Color(0xFF3B6D11).withValues(alpha: 0.7),
                   ),
@@ -780,7 +786,7 @@ class _EmptyPending extends StatelessWidget {
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: onGo,
-              child: const Text('View all reservations'),
+              child: Text(l10n.viewAllReservations),
             ),
           ],
         ),

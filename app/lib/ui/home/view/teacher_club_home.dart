@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/reservation/reservation_model.dart';
 import '../../navbar/view_model/navbar_view_model.dart';
@@ -38,6 +39,7 @@ class _TeacherClubHomeState extends State<TeacherClubHome> {
     final vm = context.watch<TeacherClubHomeViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // Surface errors
     final error = vm.errorMessage;
@@ -86,7 +88,6 @@ class _TeacherClubHomeState extends State<TeacherClubHome> {
                     context.read<NavBarViewModel>().setIndex(1),
                 onMyReservations: () =>
                     context.read<NavBarViewModel>().setIndex(2),
-                
               ),
             ),
 
@@ -106,15 +107,16 @@ class _TeacherClubHomeState extends State<TeacherClubHome> {
                 child: Row(
                   children: [
                     Text(
-                      'Upcoming Reservations',
-                      style: textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
+                      l10n.upcomingReservations,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: () =>
                           context.read<NavBarViewModel>().setIndex(2),
-                      child: const Text('View all'),
+                      child: Text(l10n.viewAll),
                     ),
                   ],
                 ),
@@ -164,11 +166,13 @@ class _Header extends StatelessWidget {
     required this.textTheme,
   });
 
-  String get _greeting {
+  String _greeting(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    return 'Good evening';
+
+    if (hour < 12) return l10n.goodMorning;
+    if (hour < 17) return l10n.goodAfternoon;
+    return l10n.goodEvening;
   }
 
   @override
@@ -190,7 +194,7 @@ class _Header extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '$_greeting,',
+            '${_greeting(context)},',
             style: textTheme.bodyMedium?.copyWith(
               color: Colors.white.withValues(alpha: 0.8),
             ),
@@ -206,8 +210,7 @@ class _Header extends StatelessWidget {
           if (userRole.isNotEmpty) ...[
             const SizedBox(height: 6),
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(20),
@@ -238,6 +241,7 @@ class _SummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: Row(
@@ -245,7 +249,7 @@ class _SummaryRow extends StatelessWidget {
           Expanded(
             child: _SummaryChip(
               icon: Icons.event_note_rounded,
-              label: 'Total Bookings',
+              label: l10n.totalBookings,
               value: '$total',
               color: colorScheme.primary,
               bg: colorScheme.primaryContainer.withValues(alpha: 0.25),
@@ -255,7 +259,7 @@ class _SummaryRow extends StatelessWidget {
           Expanded(
             child: _SummaryChip(
               icon: Icons.hourglass_top_rounded,
-              label: 'Pending',
+              label: l10n.pending,
               value: '$pending',
               color: const Color(0xFF854F0B),
               bg: const Color(0xFFFAEEDA),
@@ -299,15 +303,15 @@ class _SummaryChip extends StatelessWidget {
               Text(
                 value,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: color,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
               ),
               Text(
                 label,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: color.withValues(alpha: 0.8),
-                    ),
+                  color: color.withValues(alpha: 0.8),
+                ),
               ),
             ],
           ),
@@ -322,27 +326,25 @@ class _SummaryChip extends StatelessWidget {
 class _QuickActions extends StatelessWidget {
   final VoidCallback onNewReservation;
   final VoidCallback onMyReservations;
-  
+
   const _QuickActions({
     required this.onNewReservation,
     required this.onMyReservations,
-   
   });
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Quick Actions',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold),
+            l10n.quickActions,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           // Primary CTA
@@ -350,7 +352,7 @@ class _QuickActions extends StatelessWidget {
             width: double.infinity,
             child: FilledButton.icon(
               icon: const Icon(Icons.add_circle_outline_rounded),
-              label: const Text('Book a Resource'),
+              label: Text(l10n.bookAResource),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
@@ -363,14 +365,13 @@ class _QuickActions extends StatelessWidget {
               Expanded(
                 child: _ActionTile(
                   icon: Icons.event_outlined,
-                  label: 'My Bookings',
+                  label: l10n.myBookings,
                   color: const Color(0xFF185FA5),
                   bg: const Color(0xFFE6F1FB),
                   onTap: onMyReservations,
                 ),
               ),
               const SizedBox(width: 10),
-              
             ],
           ),
         ],
@@ -431,6 +432,7 @@ class _PendingNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -453,7 +455,7 @@ class _PendingNotice extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'You have $count pending reservation${count > 1 ? 's' : ''} awaiting approval',
+                l10n.youHavePendingReservations(count),
                 style: const TextStyle(
                   color: Color(0xFF854F0B),
                   fontSize: 13,
@@ -530,8 +532,9 @@ class _UpcomingCard extends StatelessWidget {
               children: [
                 Text(
                   reservation.resource.name,
-                  style: textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -563,7 +566,9 @@ class _UpcomingCard extends StatelessWidget {
                         child: Text(
                           reservation.resource.location!,
                           style: textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurface.withValues(alpha: 0.45),
+                            color: colorScheme.onSurface.withValues(
+                              alpha: 0.45,
+                            ),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -606,6 +611,7 @@ class _EmptyUpcoming extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Container(
@@ -626,15 +632,15 @@ class _EmptyUpcoming extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'No upcoming reservations',
+              l10n.noUpcomingReservations,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface.withValues(alpha: 0.5),
-                  ),
+                color: colorScheme.onSurface.withValues(alpha: 0.5),
+              ),
             ),
             const SizedBox(height: 14),
             OutlinedButton.icon(
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Book a resource'),
+              label: Text(l10n.bookAResource),
               onPressed: onBook,
             ),
           ],

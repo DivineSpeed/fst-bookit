@@ -3,18 +3,20 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/models/notification/notification_model.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../reservations/view/reservation_detail_view.dart';
+import '../../reservations/view_model/teacher_club_reservation_view_model.dart';
 import '../view_model/notification_view_model.dart';
 
 /// Full-screen notifications list.
 ///
-/// Features:
-/// - Unread/All/Read filter chips
-/// - "Mark all as read" button
-/// - Each notification auto-marked as read on tap
-/// - Relative timestamps ("2 min ago", "Yesterday"…)
-/// - Type-aware icons and colors
-/// - Infinite scroll pagination
-/// - Pull-to-refresh
+/// Navigation on tap:
+/// - reservation_confirmed / reservation_rejected / reminder
+///   → [ReservationDetailView] using [relatedReservation.id]
+/// - issue_update → no navigation (no relatedIssue in model), tile is
+///   still tappable to mark as read but shows no "View details" hint.
+///
+/// Per-item mark-as-read button on the right of every unread tile.
 class NotificationView extends StatefulWidget {
   const NotificationView({super.key});
 
@@ -67,21 +69,19 @@ class _NotificationViewState extends State<NotificationView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final viewModel = context.watch<NotificationViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
 
-    // surface errors
     final error = viewModel.errorMessage;
     if (error != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(error),
-            backgroundColor: colorScheme.error,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(error),
+          backgroundColor: colorScheme.error,
+          behavior: SnackBarBehavior.floating,
+        ));
         viewModel.clearError();
       });
     }
@@ -92,11 +92,13 @@ class _NotificationViewState extends State<NotificationView> {
         backgroundColor: colorScheme.surface,
         title: Row(
           children: [
-            const Text('Notifications',style: TextStyle(fontSize: 21),),
+            Text(l10n.notificationsTitle,
+                style: const TextStyle(fontSize: 21)),
             if (viewModel.unreadCount > 0) ...[
-              const SizedBox(width: 3),
+              const SizedBox(width: 6),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical:2 ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: colorScheme.error,
                   borderRadius: BorderRadius.circular(20),
@@ -125,19 +127,17 @@ class _NotificationViewState extends State<NotificationView> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   )
-                : TextButton(
+                : IconButton(
                     onPressed: _markAllAsRead,
-                    child: const Text('Mark all read'),
+                    icon: const Icon(Icons.done_all),
+                    tooltip: l10n.markAllAsRead,
                   ),
         ],
       ),
       body: Column(
         children: [
-          // ── Filter chips ───────────────────────────────────────────────────
           _FilterChips(viewModel: viewModel),
           const SizedBox(height: 4),
-
-          // ── List ────────────────────────────────────────────────────────────
           Expanded(
             child: _NotificationList(
               viewModel: viewModel,
@@ -166,6 +166,8 @@ class _FilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+
     return SizedBox(
       height: 44,
       child: ListView.separated(
@@ -174,25 +176,31 @@ class _FilterChips extends StatelessWidget {
         itemCount: _filters.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
-          final (value, label) = _filters[index];
-          final isSelected = viewModel.filterRead == value;
+          final (filterValue, key) = _filters[index];
+          final isSelected = viewModel.filterRead == filterValue;
+          final label = switch (key) {
+            'All' => l10n.filterAll,
+            'Unread' => l10n.filterUnread,
+            'Read' => l10n.filterRead,
+            _ => key,
+          };
           return FilterChip(
             label: Text(label),
             selected: isSelected,
             onSelected: (_) async {
               final token = await NotificationViewModel.getToken();
               if (token == null) return;
-              context.read<NotificationViewModel>().setFilter(
-                value,
-                token: token,
-              );
+              context
+                  .read<NotificationViewModel>()
+                  .setFilter(filterValue, token: token);
             },
             selectedColor: colorScheme.primaryContainer,
             labelStyle: TextStyle(
               color: isSelected
                   ? colorScheme.onPrimaryContainer
                   : colorScheme.onSurface,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+              fontWeight:
+                  isSelected ? FontWeight.w600 : FontWeight.normal,
             ),
           );
         },
@@ -216,6 +224,8 @@ class _NotificationList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (viewModel.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -228,18 +238,20 @@ class _NotificationList extends StatelessWidget {
             Icon(
               Icons.notifications_none_rounded,
               size: 56,
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.25),
+              color: Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withValues(alpha: 0.25),
             ),
             const SizedBox(height: 12),
             Text(
-              'No notifications',
+              l10n.noNotifications,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.45),
-              ),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.45),
+                  ),
             ),
           ],
         ),
@@ -251,8 +263,8 @@ class _NotificationList extends StatelessWidget {
       child: ListView.builder(
         controller: scrollController,
         padding: const EdgeInsets.fromLTRB(0, 4, 0, 24),
-        itemCount:
-            viewModel.notifications.length + (viewModel.isLoadingMore ? 1 : 0),
+        itemCount: viewModel.notifications.length +
+            (viewModel.isLoadingMore ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == viewModel.notifications.length) {
             return const Padding(
@@ -260,8 +272,8 @@ class _NotificationList extends StatelessWidget {
               child: Center(child: CircularProgressIndicator()),
             );
           }
-          final notification = viewModel.notifications[index];
-          return _NotificationTile(notification: notification);
+          return _NotificationTile(
+              notification: viewModel.notifications[index]);
         },
       ),
     );
@@ -274,7 +286,7 @@ class _NotificationTile extends StatelessWidget {
   final NotificationModel notification;
   const _NotificationTile({required this.notification});
 
-  // ── Type config : (icon, color) ───────────────────────────────────────────
+  // ── Type config ───────────────────────────────────────────────────────────
   static const _typeConfig = {
     'reservation_confirmed': (
       Icons.check_circle_outline_rounded,
@@ -294,17 +306,56 @@ class _NotificationTile extends StatelessWidget {
     ),
   };
 
+  // ── Navigation helpers ────────────────────────────────────────────────────
+
+  /// Returns the reservation id to navigate to, or null if not applicable.
+  String? get _reservationId => notification.relatedReservation?.id;
+
+  /// Only reservation-related types can navigate (issue_update has no linked
+  /// entity in the current model).
+  bool get _canNavigate =>
+      notification.type != 'issue_update' &&
+      _reservationId != null &&
+      _reservationId!.isNotEmpty;
+
   String _relativeTime(DateTime? dt) {
     if (dt == null) return '';
-    final now = DateTime.now();
-    final diff = now.difference(dt.toLocal());
-
+    final diff = DateTime.now().difference(dt.toLocal());
     if (diff.inSeconds < 60) return 'Just now';
     if (diff.inMinutes < 60) return '${diff.inMinutes} min ago';
     if (diff.inHours < 24) return '${diff.inHours}h ago';
     if (diff.inDays == 1) return 'Yesterday';
     if (diff.inDays < 7) return '${diff.inDays} days ago';
     return DateFormat('dd MMM').format(dt.toLocal());
+  }
+
+  // ── Actions ───────────────────────────────────────────────────────────────
+
+  Future<void> _markRead(BuildContext context) async {
+    if (notification.isRead) return;
+    final token = await NotificationViewModel.getToken();
+    if (token == null || !context.mounted) return;
+    context.read<NotificationViewModel>().markAsRead(
+          token: token,
+          id: notification.id,
+        );
+  }
+
+  Future<void> _onTap(BuildContext context) async {
+    // Always mark as read when tapping.
+    await _markRead(context);
+
+    if (!_canNavigate || !context.mounted) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChangeNotifierProvider.value(
+          value: context.read<TeacherClubReservationViewModel>(),
+          child: ReservationDetailView(reservationId: _reservationId!),
+        ),
+      ),
+    );
   }
 
   @override
@@ -316,94 +367,149 @@ class _NotificationTile extends StatelessWidget {
     final icon = cfg?.$1 ?? Icons.notifications_outlined;
     final iconColor = cfg?.$2 ?? colorScheme.primary;
 
-    return InkWell(
-      onTap: () async {
-        if (!notification.isRead) {
-          final token = await NotificationViewModel.getToken();
-          if (token == null) return;
-          if (context.mounted) {
-            context.read<NotificationViewModel>().markAsRead(
-              token: token,
-              id: notification.id,
-            );
-          }
-        }
-        // TODO: navigate to related reservation detail if relatedReservation != null
-      },
-      child: Container(
-        color: notification.isRead
-            ? Colors.transparent
-            : colorScheme.primaryContainer.withValues(alpha: 0.08),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Icon container ─────────────────────────────────────────
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: iconColor.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: iconColor, size: 22),
-            ),
-            const SizedBox(width: 12),
+    return Column(
+      children: [
+        InkWell(
+          onTap: () => _onTap(context),
+          child: Container(
+            color: notification.isRead
+                ? Colors.transparent
+                : colorScheme.primaryContainer.withValues(alpha: 0.08),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ── Type icon ────────────────────────────────────────────
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: iconColor, size: 22),
+                ),
+                const SizedBox(width: 12),
 
-            // ── Content ────────────────────────────────────────────────
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                // ── Text ─────────────────────────────────────────────────
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          notification.title,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontWeight: notification.isRead
-                                ? FontWeight.normal
-                                : FontWeight.bold,
+                      // Title + unread dot
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              notification.title,
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontWeight: notification.isRead
+                                    ? FontWeight.normal
+                                    : FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                          if (!notification.isRead) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: colorScheme.primary,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                      const SizedBox(width: 8),
-                      // unread dot
-                      if (!notification.isRead)
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: colorScheme.primary,
-                            shape: BoxShape.circle,
-                          ),
+                      const SizedBox(height: 2),
+
+                      // Message
+                      Text(
+                        notification.message,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurface
+                              .withValues(alpha: 0.65),
                         ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 4),
+
+                      // Timestamp + "View detail" hint
+                      Row(
+                        children: [
+                          Text(
+                            _relativeTime(notification.createdAt),
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colorScheme.onSurface
+                                  .withValues(alpha: 0.4),
+                            ),
+                          ),
+                          if (_canNavigate) ...[
+                            const SizedBox(width: 6),
+                            Text(
+                              '· View reservation',
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    notification.message,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurface.withValues(alpha: 0.65),
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _relativeTime(notification.createdAt),
-                    style: textTheme.labelSmall?.copyWith(
-                      color: colorScheme.onSurface.withValues(alpha: 0.4),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+
+                // ── Mark-as-read button ───────────────────────────────────
+                // Fixed 36×36 space so all tiles stay aligned.
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: notification.isRead
+                      // Read → faint static checkmark
+                      ? Center(
+                          child: Icon(
+                            Icons.check_rounded,
+                            size: 18,
+                            color: colorScheme.onSurface
+                                .withValues(alpha: 0.25),
+                          ),
+                        )
+                      // Unread → tappable button
+                      : Tooltip(
+                          message: 'Mark as read',
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(18),
+                            onTap: () => _markRead(context),
+                            child: Center(
+                              child: Icon(
+                                Icons.check_circle_outline_rounded,
+                                size: 22,
+                                color: colorScheme.primary,
+                              ),
+                            ),
+                          ),
+                        ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+        // Thin divider between tiles
+        Divider(
+          height: 1,
+          indent: 72, // aligns with text, after the icon
+          endIndent: 16,
+          color: colorScheme.outlineVariant.withValues(alpha: 0.35),
+        ),
+      ],
     );
   }
 }

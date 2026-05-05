@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../view_model/admin_reservation_view_model.dart';
 
@@ -36,23 +37,24 @@ class _AdminReservationDetailViewState
   }
 
   Future<void> _approve() async {
+    final l10n = AppLocalizations.of(context)!;
     // optionally ask for admin note
     final noteController = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Approve reservation'),
+        title: Text(l10n.approveReservation),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Add an optional note for the user:'),
+            Text(l10n.addOptionalNote),
             const SizedBox(height: 12),
             TextField(
               controller: noteController,
               maxLines: 2,
               decoration: InputDecoration(
-                hintText: 'e.g. Approved for the semester',
+                hintText: l10n.approvalExample,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -63,14 +65,14 @@ class _AdminReservationDetailViewState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child:  Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Colors.green.shade700,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Approve'),
+            child:  Text(l10n.approve),
           ),
         ],
       ),
@@ -94,24 +96,25 @@ class _AdminReservationDetailViewState
   }
 
   Future<void> _reject() async {
+    final l10n = AppLocalizations.of(context)!;
     final noteController = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Reject reservation'),
+        title:  Text(l10n.rejectReservation),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Rejection reason is required and will be shown to the user:',
+            Text(
+              l10n.rejectionRequired,
             ),
             const SizedBox(height: 12),
             TextField(
               controller: noteController,
               maxLines: 3,
               decoration: InputDecoration(
-                hintText: 'e.g. Room is under maintenance that day',
+                hintText: l10n.rejectionExample,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -123,14 +126,14 @@ class _AdminReservationDetailViewState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child:  Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Reject'),
+            child:  Text(l10n.reject),
           ),
         ],
       ),
@@ -138,9 +141,10 @@ class _AdminReservationDetailViewState
 
     if (confirmed != true || !mounted) return;
     if (noteController.text.trim().isEmpty) {
+      
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Admin note is required for rejection.'),
+         SnackBar(
+          content: Text(l10n.adminNoteRequired),
         ),
       );
       return;
@@ -165,6 +169,7 @@ class _AdminReservationDetailViewState
     final viewModel = context.watch<AdminReservationViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // surface errors
     final error = viewModel.errorMessage;
@@ -183,7 +188,7 @@ class _AdminReservationDetailViewState
 
     if (viewModel.isLoadingDetail || viewModel.selectedReservation == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Reservation')),
+        appBar: AppBar(title: Text(l10n.reservation)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -195,7 +200,7 @@ class _AdminReservationDetailViewState
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        title: const Text('Reservation Details'),
+        title: Text(l10n.reservationDetails),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -208,51 +213,46 @@ class _AdminReservationDetailViewState
             const SizedBox(height: 20),
 
             // ── Requester info ───────────────────────────────────────────
-            _SectionTitle('Requester'),
+            _SectionTitle(l10n.requester),
             _InfoTile(
               icon: Icons.person_outline_rounded,
-              label: 'Name',
-              value: r.user?.name ?? 'Unknown',
-            ),
-            _InfoTile(
-              icon: Icons.email_outlined,
-              label: 'Email',
-              value: r.user?.email ?? 'Unknown',
+              label: l10n.name,
+              value: r.user?.name ?? l10n.unknown,
             ),
             _InfoTile(
               icon: Icons.badge_outlined,
-              label: 'Role',
-              value: r.user?.role ?? 'Unknown',
+              label: l10n.role,
+              value: r.user?.role ?? l10n.unknown,
             ),
             const SizedBox(height: 16),
 
             // ── Resource ─────────────────────────────────────────────────
-            _SectionTitle('Resource'),
+            _SectionTitle(l10n.resource),
             _InfoTile(
               icon: Icons.meeting_room_outlined,
-              label: 'Name',
+              label: l10n.name,
               value: r.resource.name,
             ),
             if (r.resource.location != null)
               _InfoTile(
                 icon: Icons.location_on_outlined,
-                label: 'Location',
+                label: l10n.location,
                 value: r.resource.location!,
               ),
             const SizedBox(height: 16),
 
             // ── Schedule ─────────────────────────────────────────────────
-            _SectionTitle('Schedule'),
+            _SectionTitle(l10n.schedule),
             _InfoTile(
               icon: Icons.calendar_today_outlined,
-              label: 'Date',
+              label: l10n.date,
               value: DateFormat(
                 'EEEE, dd MMMM yyyy',
               ).format(r.startTime.toLocal()),
             ),
             _InfoTile(
               icon: Icons.access_time_rounded,
-              label: 'Time',
+              label: l10n.time,
               value:
                   '${DateFormat('HH:mm').format(r.startTime.toLocal())} → '
                   '${DateFormat('HH:mm').format(r.endTime.toLocal())}',
@@ -261,23 +261,23 @@ class _AdminReservationDetailViewState
 
             // ── Request details ──────────────────────────────────────────
             if (r.purpose != null || r.section != null || r.club != null) ...[
-              _SectionTitle('Details'),
+              _SectionTitle(l10n.details),
               if (r.purpose != null)
                 _InfoTile(
                   icon: Icons.description_outlined,
-                  label: 'Purpose',
+                  label: l10n.purpose,
                   value: r.purpose!,
                 ),
               if (r.section != null)
                 _InfoTile(
                   icon: Icons.group_outlined,
-                  label: 'Section',
+                  label: l10n.section,
                   value: r.section!,
                 ),
               if (r.club != null)
                 _InfoTile(
                   icon: Icons.people_outline,
-                  label: 'Club',
+                  label: l10n.club,
                   value: r.club!,
                 ),
               const SizedBox(height: 16),
@@ -286,7 +286,12 @@ class _AdminReservationDetailViewState
             // ── Submitted ────────────────────────────────────────────────
             if (r.createdAt != null)
               Text(
-                'Submitted on ${DateFormat('dd MMM yyyy, HH:mm').format(r.createdAt!.toLocal())}',
+                r.createdAt != null
+                  ? l10n.submittedOn(
+      DateFormat('dd MMM yyyy, HH:mm')
+          .format(r.createdAt!.toLocal()),
+    )
+  : l10n.submittedUnknown,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.45),
                 ),
@@ -318,7 +323,7 @@ class _AdminReservationDetailViewState
                                 color: colorScheme.error,
                               ),
                         label: Text(
-                          'Reject',
+                          l10n.reject,
                           style: TextStyle(color: colorScheme.error),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -341,7 +346,7 @@ class _AdminReservationDetailViewState
                                 ),
                               )
                             : const Icon(Icons.check_rounded),
-                        label: const Text('Approve'),
+                        label: Text(l10n.approve),
                         style: FilledButton.styleFrom(
                           backgroundColor: Colors.green.shade700,
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -404,7 +409,19 @@ class _StatusBanner extends StatelessWidget {
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final icon = cfg?.$3 ?? Icons.info_outline;
-    final title = cfg?.$4 ?? status;
+    
+    final l10n = AppLocalizations.of(context)!;
+
+final key = cfg?.$4 ?? 'pending';
+
+final title = switch (key) {
+  'pending' => l10n.statusPending,
+  'approved' => l10n.statusApproved,
+  'rejected' => l10n.statusRejected,
+  'cancelled' => l10n.statusCancelled,
+  'completed' => l10n.statusCompleted,
+  _ => key,
+};
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -431,7 +448,7 @@ class _StatusBanner extends StatelessWidget {
           if (adminNote != null && adminNote!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Admin note: $adminNote',
+              l10n.adminNoteLabel(adminNote!),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: textColor.withValues(alpha: 0.85),
                 fontStyle: FontStyle.italic,

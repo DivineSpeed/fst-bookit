@@ -15,7 +15,6 @@ import '../../../data/repositories/resource_repository.dart';
 class TeacherClubHomeViewModel extends ChangeNotifier {
   final ProfileRepository _profileRepository;
   final ReservationRepository _reservationRepository;
-  final ResourceRepository _resourceRepository;
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -29,8 +28,7 @@ class TeacherClubHomeViewModel extends ChangeNotifier {
     required ReservationRepository reservationRepository,
     required ResourceRepository resourceRepository,
   })  : _profileRepository = profileRepository,
-        _reservationRepository = reservationRepository,
-        _resourceRepository = resourceRepository;
+        _reservationRepository = reservationRepository;
 
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
@@ -38,7 +36,8 @@ class TeacherClubHomeViewModel extends ChangeNotifier {
   String get userName =>
       _profileRepository.currentProfile?.name?.split(' ').first ?? 'there';
 
-  String get userRole => _profileRepository.currentProfile?.role ?? '';
+  String get userRole =>
+      _profileRepository.currentProfile?.role ?? '';
 
   List<ReservationModel> get upcomingReservations => _upcomingReservations;
   int get pendingCount => _pendingCount;

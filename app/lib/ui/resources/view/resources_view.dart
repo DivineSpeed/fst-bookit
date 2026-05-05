@@ -337,25 +337,6 @@ class _ResourcesViewState extends State<ResourcesView> {
     };
   }
 
-  /// Placeholder reservation popup.
-  Future<void> _showReservationPopup(
-    ResourceModel resource,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.resReservationTitle),
-        content: Text(
-          l10n.resReservationPopupMessage(resource.name),
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(l10n.commonOk),
-          ),
-        ],
-      ),
-    );
-  }
+  
+   
 }

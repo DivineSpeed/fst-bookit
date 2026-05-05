@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/issue/issue_model.dart';
 import '../view_model/admin_issue_view_model.dart';
@@ -43,23 +44,24 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
   }
 
   Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete report'),
-        content: const Text(
-            'Are you sure you want to permanently delete this issue report? This action cannot be undone.'),
+        title: Text(l10n.deleteReport),
+        content: Text(
+            l10n.confirmDeleteReport),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -83,6 +85,7 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
     final viewModel = context.watch<AdminIssueViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     final error = viewModel.errorMessage;
     if (error != null) {
@@ -119,7 +122,7 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
 
     if (viewModel.isLoadingDetail || viewModel.selectedIssue == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Issue Report')),
+        appBar: AppBar(title:  Text(l10n.issueReport)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -130,7 +133,7 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        title: const Text('Issue Details'),
+        title:  Text(l10n.issueDetails),
         centerTitle: true,
         actions: [
           // Delete button.
@@ -146,7 +149,7 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
                   )
                 : Icon(Icons.delete_outline_rounded, color: colorScheme.error),
             onPressed: viewModel.isActioning ? null : _delete,
-            tooltip: 'Delete report',
+            tooltip: l10n.deleteReport,
           ),
         ],
       ),
@@ -161,26 +164,26 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
 
             // ── Requester info ─────────────────────────────────────────
             if (issue.reportedBy != null) ...[
-              _SectionTitle('Reported By'),
+              _SectionTitle(l10n.reportedBy),
               _InfoTile(
                 icon: Icons.person_outline_rounded,
-                label: 'Name',
+                label: l10n.name,
                 value: issue.reportedBy!.name.isEmpty
-                    ? 'Unknown'
+                    ? l10n.unknown
                     : issue.reportedBy!.name,
               ),
               _InfoTile(
                 icon: Icons.email_outlined,
-                label: 'Email',
+                label: l10n.email,
                 value: issue.reportedBy!.email.isEmpty
-                    ? 'Unknown'
+                    ? l10n.unknown
                     : issue.reportedBy!.email,
               ),
               _InfoTile(
                 icon: Icons.badge_outlined,
-                label: 'Role',
+                label: l10n.role,
                 value: issue.reportedBy!.role.isEmpty
-                    ? 'Unknown'
+                    ? l10n.unknown
                     : issue.reportedBy!.role,
               ),
               const SizedBox(height: 16),
@@ -188,45 +191,45 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
 
             // ── Resource ───────────────────────────────────────────────
             if (issue.resource != null) ...[
-              _SectionTitle('Resource'),
+              _SectionTitle(l10n.resource),
               _InfoTile(
                 icon: Icons.meeting_room_outlined,
-                label: 'Name',
+                label: l10n.name,
                 value: issue.resource!.name,
               ),
               if (issue.resource!.location != null)
                 _InfoTile(
                   icon: Icons.location_on_outlined,
-                  label: 'Location',
+                  label: l10n.location,
                   value: issue.resource!.location!,
                 ),
               const SizedBox(height: 16),
             ],
 
             // ── Issue details ──────────────────────────────────────────
-            _SectionTitle('Issue Details'),
+            _SectionTitle(l10n.issueDetailsSection),
             _InfoTile(
               icon: _issueTypeIcon(issue.type),
-              label: 'Type',
+              label: l10n.type,
               value: issue.type.label,
             ),
             _InfoTile(
               icon: Icons.description_outlined,
-              label: 'Description',
+              label: l10n.description,
               value: issue.description,
             ),
             const SizedBox(height: 16),
 
             // ── Photos ─────────────────────────────────────────────────
             if (issue.images.isNotEmpty) ...[
-              _SectionTitle('Photos'),
+              _SectionTitle(l10n.photos),
               const SizedBox(height: 4),
               _PhotoGallery(urls: issue.images),
               const SizedBox(height: 16),
             ],
 
             // ── Change status ──────────────────────────────────────────
-            _SectionTitle('Update Status'),
+            _SectionTitle(l10n.updateStatus),
             const SizedBox(height: 4),
             _StatusSelector(
               current: issue.status,
@@ -238,7 +241,11 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
             // ── Submitted ──────────────────────────────────────────────
             if (issue.createdAt != null)
               Text(
-                'Submitted on ${DateFormat('dd MMM yyyy, HH:mm').format(issue.createdAt!.toLocal())}',
+               l10n.submittedOn(
+  DateFormat.yMMMd(Localizations.localeOf(context).languageCode)
+      .add_Hm()
+      .format(issue.createdAt!.toLocal()),
+),
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.45),
                 ),
@@ -249,9 +256,6 @@ class _AdminIssueDetailViewState extends State<AdminIssueDetailView> {
     );
   }
 }
-
-// ── Status selector ───────────────────────────────────────────────────────────
-
 class _StatusSelector extends StatelessWidget {
   final IssueStatus current;
   final bool isActioning;
@@ -263,7 +267,6 @@ class _StatusSelector extends StatelessWidget {
     required this.onSelect,
   });
 
-  // Allowed transitions.
   static const _transitions = {
     IssueStatus.open: [IssueStatus.inProgress, IssueStatus.dismissed],
     IssueStatus.inProgress: [IssueStatus.resolved, IssueStatus.dismissed],
@@ -271,34 +274,36 @@ class _StatusSelector extends StatelessWidget {
     IssueStatus.dismissed: <IssueStatus>[],
   };
 
+  
   static const _config = {
     IssueStatus.inProgress: (
       Color(0xFF185FA5),
       Color(0xFFE6F1FB),
       Icons.build_outlined,
-      'Mark In Progress'
+      'markInProgress'
     ),
     IssueStatus.resolved: (
       Color(0xFF3B6D11),
       Color(0xFFEAF3DE),
       Icons.check_circle_outline_rounded,
-      'Mark Resolved'
+      'markResolved'
     ),
     IssueStatus.dismissed: (
       Color(0xFF5F5E5A),
       Color(0xFFF1EFE8),
       Icons.block_rounded,
-      'Dismiss'
+      'dismiss'
     ),
   };
 
   @override
   Widget build(BuildContext context) {
     final next = _transitions[current] ?? [];
+    final l10n = AppLocalizations.of(context)!;
 
     if (next.isEmpty) {
       return Text(
-        'No further status transitions available.',
+        l10n.noStatusTransitions,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: Theme.of(context)
                   .colorScheme
@@ -314,10 +319,19 @@ class _StatusSelector extends StatelessWidget {
       children: next.map((s) {
         final cfg = _config[s];
         if (cfg == null) return const SizedBox.shrink();
+
         final textColor = cfg.$1;
         final bgColor = cfg.$2;
         final icon = cfg.$3;
-        final label = cfg.$4;
+        final key = cfg.$4;
+
+       
+        final label = switch (key) {
+          'markInProgress' => l10n.markInProgress,
+          'markResolved' => l10n.markResolved,
+          'dismiss' => l10n.dismiss,
+          _ => key,
+        };
 
         return FilledButton.icon(
           icon: isActioning
@@ -344,46 +358,56 @@ class _StatusSelector extends StatelessWidget {
   }
 }
 
-// ── Status banner ─────────────────────────────────────────────────────────────
-
 class _StatusBanner extends StatelessWidget {
   final IssueStatus status;
   const _StatusBanner({required this.status});
 
+ 
   static const _config = {
     IssueStatus.open: (
       Color(0xFF854F0B),
       Color(0xFFFAEEDA),
       Icons.flag_outlined,
-      'Open — Awaiting Review'
+      'open'
     ),
     IssueStatus.inProgress: (
       Color(0xFF185FA5),
       Color(0xFFE6F1FB),
       Icons.build_outlined,
-      'In Progress 🔧'
+      'inProgress'
     ),
     IssueStatus.resolved: (
       Color(0xFF3B6D11),
       Color(0xFFEAF3DE),
       Icons.check_circle_outline_rounded,
-      'Resolved ✅'
+      'resolved'
     ),
     IssueStatus.dismissed: (
       Color(0xFF5F5E5A),
       Color(0xFFF1EFE8),
       Icons.block_rounded,
-      'Dismissed'
+      'dismissed'
     ),
   };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final cfg = _config[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final icon = cfg?.$3 ?? Icons.info_outline;
-    final title = cfg?.$4 ?? status.label;
+    final key = cfg?.$4 ?? 'open';
+
+    
+    final title = switch (key) {
+      'open' => l10n.statusOpen,
+      'inProgress' => l10n.statusInProgress,
+      'resolved' => l10n.statusResolved,
+      'dismissed' => l10n.statusDismissed,
+      _ => key,
+    };
 
     return Container(
       padding: const EdgeInsets.all(16),

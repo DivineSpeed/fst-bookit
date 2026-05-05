@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/issue/issue_model.dart';
 import '../view_model/admin_issue_view_model.dart';
@@ -56,19 +57,21 @@ class _AdminIssueViewState extends State<AdminIssueView> {
     }
   }
 
-  static const _statuses = [
-    (null, 'All'),
-    (IssueStatus.open, 'Open'),
-    (IssueStatus.inProgress, 'In Progress'),
-    (IssueStatus.resolved, 'Resolved'),
-    (IssueStatus.dismissed, 'Dismissed'),
-  ];
+ 
+
+  List<(IssueStatus?, String)> get _statuses => [
+  (null, AppLocalizations.of(context)!.all),
+  (IssueStatus.open, AppLocalizations.of(context)!.open),
+  (IssueStatus.inProgress, AppLocalizations.of(context)!.inProgress),
+  (IssueStatus.resolved, AppLocalizations.of(context)!.resolved),
+  (IssueStatus.dismissed, AppLocalizations.of(context)!.dismissed),
+];
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<AdminIssueViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
-
+    final l10n = AppLocalizations.of(context)!;
     // Surface errors.
     final error = viewModel.errorMessage;
     if (error != null) {
@@ -86,6 +89,7 @@ class _AdminIssueViewState extends State<AdminIssueView> {
     }
 
     final success = viewModel.successMessage;
+   
     if (success != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -110,6 +114,7 @@ class _AdminIssueViewState extends State<AdminIssueView> {
       children: [
         // ── Open issues badge ────────────────────────────────────────────
         if (viewModel.openCount > 0)
+          
           Container(
             margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             padding:
@@ -143,12 +148,13 @@ class _AdminIssueViewState extends State<AdminIssueView> {
             onChanged: (q) async {
               final token = await AdminIssueViewModel.getToken();
               if (token == null || !mounted) return;
+              if (!context.mounted) return;
               context
                   .read<AdminIssueViewModel>()
                   .onSearchChanged(q, token: token);
             },
             decoration: InputDecoration(
-              hintText: 'Search by user, resource or description…',
+              hintText: l10n.searchByUserResourceOrDescription,
               prefixIcon: Icon(Icons.search,
                   color: colorScheme.onSurfaceVariant),
               suffixIcon: _searchController.text.isNotEmpty
@@ -159,6 +165,7 @@ class _AdminIssueViewState extends State<AdminIssueView> {
                         final token =
                             await AdminIssueViewModel.getToken();
                         if (token == null || !mounted) return;
+                        if (!context.mounted) return;
                         context
                             .read<AdminIssueViewModel>()
                             .onSearchChanged('', token: token);
@@ -186,25 +193,24 @@ class _AdminIssueViewState extends State<AdminIssueView> {
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
               final (value, label) = _statuses[index];
+              
+
               final isSelected = viewModel.selectedStatus == value;
+
               return FilterChip(
                 label: Text(label),
                 selected: isSelected,
                 onSelected: (_) async {
                   final token = await AdminIssueViewModel.getToken();
                   if (token == null || !mounted) return;
-                  context
-                      .read<AdminIssueViewModel>()
-                      .selectStatus(value, token: token);
+                  context.read<AdminIssueViewModel>().selectStatus(value, token: token);
                 },
                 selectedColor: colorScheme.primaryContainer,
                 labelStyle: TextStyle(
                   color: isSelected
                       ? colorScheme.onPrimaryContainer
                       : colorScheme.onSurface,
-                  fontWeight: isSelected
-                      ? FontWeight.w600
-                      : FontWeight.normal,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                 ),
               );
             },
@@ -230,6 +236,7 @@ class _AdminIssueList extends StatelessWidget {
   final AdminIssueViewModel viewModel;
   final ScrollController scrollController;
   final Future<void> Function() onRefresh;
+  
 
   const _AdminIssueList({
     required this.viewModel,
@@ -239,6 +246,7 @@ class _AdminIssueList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (viewModel.isLoadingList) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -258,7 +266,7 @@ class _AdminIssueList extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'No issue reports found',
+              l10n.noIssueReportsFound,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -307,6 +315,7 @@ class _AdminIssueCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isOpen = issue.status == IssueStatus.open;
+    final l10n = AppLocalizations.of(context)!;
 
     return GestureDetector(
       onTap: () {
@@ -428,7 +437,7 @@ class _AdminIssueCard extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.block_rounded, size: 16),
-                        label: const Text('Dismiss'),
+                        label: Text(l10n.dismiss),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: colorScheme.error,
                           side:
@@ -484,31 +493,31 @@ class _IssueStatusBadge extends StatelessWidget {
   final IssueStatus status;
   const _IssueStatusBadge({required this.status});
 
+  // Configuration avec clés simples (static const est obligatoire ici)
   static const _config = {
-    IssueStatus.open: (Color(0xFF854F0B), Color(0xFFFAEEDA), 'Open'),
-    IssueStatus.inProgress: (
-      Color(0xFF185FA5),
-      Color(0xFFE6F1FB),
-      'In Progress'
-    ),
-    IssueStatus.resolved: (
-      Color(0xFF3B6D11),
-      Color(0xFFEAF3DE),
-      'Resolved'
-    ),
-    IssueStatus.dismissed: (
-      Color(0xFF5F5E5A),
-      Color(0xFFF1EFE8),
-      'Dismissed'
-    ),
+    IssueStatus.open: (Color(0xFF854F0B), Color(0xFFFAEEDA), 'open'),
+    IssueStatus.inProgress: (Color(0xFF185FA5), Color(0xFFE6F1FB), 'inProgress'),
+    IssueStatus.resolved: (Color(0xFF3B6D11), Color(0xFFEAF3DE), 'resolved'),
+    IssueStatus.dismissed: (Color(0xFF5F5E5A), Color(0xFFF1EFE8), 'dismissed'),
   };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final cfg = _config[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
-    final label = cfg?.$3 ?? status.label;
+    final key = cfg?.$3 ?? 'open';
+
+    // Traduction selon la clé
+    final label = switch (key) {
+      'open' => l10n.open,
+      'inProgress' => l10n.inProgress,
+      'resolved' => l10n.resolved,
+      'dismissed' => l10n.dismissed,
+      _ => key,
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -527,7 +536,6 @@ class _IssueStatusBadge extends StatelessWidget {
     );
   }
 }
-
 IconData _issueTypeIcon(IssueType type) {
   switch (type) {
     case IssueType.damage:

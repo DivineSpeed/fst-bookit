@@ -72,13 +72,13 @@ class _NavBarViewState extends State<NavBarView> {
             l10n.navLabelTypes,
             l10n.navLabelResources,
             l10n.navLabelReservations,
-            'Issues',
+            l10n.issues,
           ]
         : [
             l10n.navLabelHome,
             l10n.navLabelResources,
             l10n.navLabelReservations,
-            'Issues',
+            l10n.issues,
           ];
 
     final navIcons = isAdmin

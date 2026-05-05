@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/reservation/reservation_model.dart';
 import '../view_model/teacher_club_reservation_view_model.dart';
@@ -60,14 +61,14 @@ class _TeacherClubReservationViewState
     }
   }
 
-  static const _statuses = [
-    (null, 'All'),
-    ('pending', 'Pending'),
-    ('approved', 'Approved'),
-    ('rejected', 'Rejected'),
-    ('cancelled', 'Cancelled'),
-    ('completed', 'Completed'),
-  ];
+  List<(String?, String)> get _statuses => [
+  (null, AppLocalizations.of(context)!.all),
+  ('pending', AppLocalizations.of(context)!.pending),
+  ('approved', AppLocalizations.of(context)!.approved),
+  ('rejected', AppLocalizations.of(context)!.rejected),
+  ('cancelled', AppLocalizations.of(context)!.cancelled),
+  ('completed', AppLocalizations.of(context)!.completed),
+];
 
   // ── Build ──────────────────────────────────────────────────────────────────
 
@@ -75,7 +76,7 @@ class _TeacherClubReservationViewState
   Widget build(BuildContext context) {
     final viewModel = context.watch<TeacherClubReservationViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
-
+    final l10n = AppLocalizations.of(context)!;
     // surface errors
     final error = viewModel.errorMessage;
     if (error != null) {
@@ -130,7 +131,7 @@ class _TeacherClubReservationViewState
                   .onSearchChanged(q, token: token);
             },
             decoration: InputDecoration(
-              hintText: 'Search by resource name...',
+              hintText: l10n.searchByResourceName,
               prefixIcon: Icon(
                 Icons.search,
                 color: colorScheme.onSurfaceVariant,
@@ -223,6 +224,7 @@ class _ReservationList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (viewModel.isLoadingList) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -242,7 +244,7 @@ class _ReservationList extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'No reservations found',
+              l10n.noReservations,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -469,17 +471,37 @@ class _StatusBadge extends StatelessWidget {
   final String status;
   const _StatusBadge({required this.status});
 
-  static const _config = {
-    'pending': (Color(0xFF854F0B), Color(0xFFFAEEDA), 'Pending'),
-    'approved': (Color(0xFF3B6D11), Color(0xFFEAF3DE), 'Approved'),
-    'rejected': (Color(0xFFA32D2D), Color(0xFFFCEBEB), 'Rejected'),
-    'cancelled': (Color(0xFF5F5E5A), Color(0xFFF1EFE8), 'Cancelled'),
-    'completed': (Color(0xFF185FA5), Color(0xFFE6F1FB), 'Completed'),
-  };
+  Map<String, (Color, Color, String)> _config(BuildContext context) => {
+  'pending': (
+    const Color(0xFF854F0B),
+    const Color(0xFFFAEEDA),
+    AppLocalizations.of(context)!.statusPending
+  ),
+  'approved': (
+    const Color(0xFF3B6D11),
+    const Color(0xFFEAF3DE),
+    AppLocalizations.of(context)!.statusApproved
+  ),
+  'rejected': (
+    const Color(0xFFA32D2D),
+    const Color(0xFFFCEBEB),
+    AppLocalizations.of(context)!.statusRejected
+  ),
+  'cancelled': (
+    const Color(0xFF5F5E5A),
+    const Color(0xFFF1EFE8),
+    AppLocalizations.of(context)!.statusCancelled
+  ),
+  'completed': (
+    const Color(0xFF185FA5),
+    const Color(0xFFE6F1FB),
+    AppLocalizations.of(context)!.statusCompleted
+  ),
+};
 
   @override
   Widget build(BuildContext context) {
-    final cfg = _config[status];
+    final cfg = _config(context)[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final label = cfg?.$3 ?? status;

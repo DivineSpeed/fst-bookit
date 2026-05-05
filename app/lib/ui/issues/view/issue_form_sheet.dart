@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/issue/issue_model.dart';
 import '../../../data/models/resource/resource_model.dart';
@@ -59,9 +60,6 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
   // ── Convenience lookups ────────────────────────────────────────────────────
   ResourceTypeModel? get _selectedType =>
       _allTypes.where((t) => t.id == _selectedTypeId).firstOrNull;
-
-  ResourceModel? get _selectedResource =>
-      _resourcesForType.where((r) => r.id == _selectedResourceId).firstOrNull;
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
@@ -160,8 +158,9 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
   // ── Images ─────────────────────────────────────────────────────────────────
 
   Future<void> _pickGallery() async {
+    final l10n = AppLocalizations.of(context)!;
     if (_imagePaths.length >= 5) {
-      _setError('You can attach at most 5 photos.');
+      _setError(l10n.max5Photos);
       return;
     }
     final picked = await _picker.pickMultiImage(imageQuality: 75);
@@ -188,14 +187,15 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
 
   Future<void> _submit() async {
     setState(() => _localError = null);
+    final l10n = AppLocalizations.of(context)!;
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedTypeId == null) {
-      _setError('Please select a resource type.');
+      _setError(l10n.pleaseSelectResourceType);
       return;
     }
     if (_selectedResourceId == null) {
-      _setError('Please select a resource.');
+      _setError(l10n.pleaseSelectResource);
       return;
     }
 
@@ -225,6 +225,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
     final vm = context.watch<TeacherClubIssueViewModel>();
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // Surface VM errors.
     final vmError = vm.errorMessage;
@@ -254,7 +255,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
               Row(
                 children: [
                   Expanded(
-                    child: Text('Report an Issue',
+                    child: Text(l10n.reportAnIssue,
                         style: tt.titleLarge
                             ?.copyWith(fontWeight: FontWeight.bold)),
                   ),
@@ -267,7 +268,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
               const SizedBox(height: 20),
 
               // ── Step 1 — Resource type ──────────────────────────────────
-              _StepLabel(number: '1', label: 'Resource Type', cs: cs, tt: tt),
+              _StepLabel(number: '1', label: l10n.resourceType, cs: cs, tt: tt),
               const SizedBox(height: 8),
               if (_isPreFilled)
                 _ReadOnlyChip(
@@ -279,7 +280,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                 )
               else if (_isLoadingTypes)
                 _StatusField(
-                    text: 'Loading types…', loading: true, cs: cs, tt: tt)
+                    text: l10n.loadingTypes, loading: true, cs: cs, tt: tt)
               else if (_typesError != null)
                 _StatusField(
                     text: _typesError!, loading: false, cs: cs, tt: tt)
@@ -293,7 +294,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                             secondary: null,
                           ))
                       .toList(),
-                  hint: 'Select a resource type',
+                  hint: l10n.selectAResourceType,
                   prefixIcon: Icons.category_outlined,
                   onChanged: _onTypeIdChanged,
                   cs: cs,
@@ -302,7 +303,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
               const SizedBox(height: 16),
 
               // ── Step 2 — Resource ───────────────────────────────────────
-              _StepLabel(number: '2', label: 'Resource', cs: cs, tt: tt),
+              _StepLabel(number: '2', label: l10n.resource, cs: cs, tt: tt),
               const SizedBox(height: 8),
               if (_isPreFilled)
                 _ReadOnlyChip(
@@ -314,17 +315,20 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                 )
               else if (_selectedTypeId == null)
                 _StatusField(
-                    text: 'Select a type first',
+                    text: l10n.selectATypeFirst,
                     loading: false,
                     locked: true,
                     cs: cs,
                     tt: tt)
               else if (_isLoadingResources)
                 _StatusField(
-                    text: 'Loading resources…', loading: true, cs: cs, tt: tt)
+                    text: l10n.loadingResources,
+                    loading: true,
+                    cs: cs,
+                    tt: tt)
               else if (_resourcesForType.isEmpty)
                 _StatusField(
-                    text: 'No resources available for this type.',
+                    text: l10n.noResourcesAvailableForThisType,
                     loading: false,
                     cs: cs,
                     tt: tt)
@@ -338,7 +342,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                             secondary: r.location,
                           ))
                       .toList(),
-                  hint: 'Select a resource',
+                  hint: l10n.selectAResource,
                   prefixIcon: Icons.meeting_room_outlined,
                   onChanged: _onResourceIdChanged,
                   cs: cs,
@@ -347,7 +351,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
               const SizedBox(height: 16),
 
               // ── Step 3 — Issue type ─────────────────────────────────────
-              _StepLabel(number: '3', label: 'Issue Type', cs: cs, tt: tt),
+              _StepLabel(number: '3', label: l10n.issueType, cs: cs, tt: tt),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -378,13 +382,13 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
 
               // ── Step 4 — Description ────────────────────────────────────
               _StepLabel(
-                  number: '4', label: 'Description', cs: cs, tt: tt),
+                  number: '4', label: l10n.description, cs: cs, tt: tt),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _descriptionController,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: 'Describe the issue in detail…',
+                  hintText: l10n.describeTheIssueInDetail,
                   filled: true,
                   fillColor: cs.surfaceContainerLow,
                   border: OutlineInputBorder(
@@ -394,10 +398,10 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) {
-                    return 'Description is required.';
+                    return l10n.descriptionRequired;
                   }
                   if (v.trim().length < 10) {
-                    return 'Please provide more detail (min 10 chars).';
+                    return  l10n.pleaseProvideMoreDetail;
                   }
                   return null;
                 },
@@ -407,7 +411,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
               // ── Photos ──────────────────────────────────────────────────
               Row(
                 children: [
-                  Text('Photos (optional)', style: tt.labelLarge),
+                  Text(l10n.photosOptional, style: tt.labelLarge),
                   const Spacer(),
                   Text('${_imagePaths.length}/5',
                       style: tt.bodySmall?.copyWith(
@@ -523,7 +527,7 @@ class _IssueFormSheetState extends State<IssueFormSheet> {
                         )
                       : const Icon(Icons.send_rounded),
                   label: Text(
-                      vm.isCreating ? 'Submitting…' : 'Submit Report'),
+                      vm.isCreating ? l10n.submitting : l10n.submitReport),
                   style: FilledButton.styleFrom(
                       padding:
                           const EdgeInsets.symmetric(vertical: 16)),

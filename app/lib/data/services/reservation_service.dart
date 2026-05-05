@@ -66,10 +66,6 @@ class ReservationService {
 
     final response = await http.get(uri, headers: _headers(token));
 
-    print('>>> [getMyReservations] status: ${response.statusCode}');
-    print(
-      '>>> [getMyReservations] body: ${response.body.substring(0, response.body.length.clamp(0, 500))}',
-    );
 
     final body = jsonDecode(response.body);
 

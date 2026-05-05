@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/issue/issue_model.dart';
 import '../view_model/teacher_club_issue_view_model.dart';
@@ -73,19 +74,21 @@ class _TeacherClubIssueViewState extends State<TeacherClubIssueView> {
       ),
     );
   }
+  
 
   static const _statuses = [
-    (null, 'All'),
-    (IssueStatus.open, 'Open'),
-    (IssueStatus.inProgress, 'In Progress'),
-    (IssueStatus.resolved, 'Resolved'),
-    (IssueStatus.dismissed, 'Dismissed'),
-  ];
+  (null, 'all'),
+  (IssueStatus.open, 'open'),
+  (IssueStatus.inProgress, 'inProgress'),
+  (IssueStatus.resolved, 'resolved'),
+  (IssueStatus.dismissed, 'dismissed'),
+];
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<TeacherClubIssueViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // Surface errors.
     final error = viewModel.errorMessage;
@@ -126,6 +129,7 @@ class _TeacherClubIssueViewState extends State<TeacherClubIssueView> {
     }
 
     return Stack(
+     
       children: [
         Column(
           children: [
@@ -143,7 +147,7 @@ class _TeacherClubIssueViewState extends State<TeacherClubIssueView> {
                       .onSearchChanged(q, token: token);
                 },
                 decoration: InputDecoration(
-                  hintText: 'Search by resource or description…',
+                  hintText: l10n.searchByResourceOrDescription,
                   prefixIcon: Icon(Icons.search,
                       color: colorScheme.onSurfaceVariant),
                   suffixIcon: _searchController.text.isNotEmpty
@@ -180,30 +184,35 @@ class _TeacherClubIssueViewState extends State<TeacherClubIssueView> {
                 itemCount: _statuses.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
-                  final (value, label) = _statuses[index];
-                  final isSelected = viewModel.selectedStatus == value;
-                  return FilterChip(
-                    label: Text(label),
-                    selected: isSelected,
-                    onSelected: (_) async {
-                      final token =
-                          await TeacherClubIssueViewModel.getToken();
-                      if (token == null || !mounted) return;
-                      context
-                          .read<TeacherClubIssueViewModel>()
-                          .selectStatus(value, token: token);
-                    },
-                    selectedColor: colorScheme.primaryContainer,
-                    labelStyle: TextStyle(
-                      color: isSelected
-                          ? colorScheme.onPrimaryContainer
-                          : colorScheme.onSurface,
-                      fontWeight: isSelected
-                          ? FontWeight.w600
-                          : FontWeight.normal,
-                    ),
-                  );
-                },
+  final (value, key) = _statuses[index];
+  final l10n = AppLocalizations.of(context)!;
+
+  final label = switch (key) {
+    'all' => l10n.filterAll,
+    'open' => l10n.open,
+    'inProgress' => l10n.inProgress,
+    'resolved' => l10n.resolved,
+    'dismissed' => l10n.dismissed,
+    _ => key,
+  };
+
+  final isSelected = viewModel.selectedStatus == value;
+
+  return FilterChip(
+    label: Text(label),
+    selected: isSelected,
+    onSelected: (_) async {
+      final token = await TeacherClubIssueViewModel.getToken();
+      if (token == null || !mounted) return;
+      context.read<TeacherClubIssueViewModel>().selectStatus(value, token: token);
+    },
+    selectedColor: colorScheme.primaryContainer,
+    labelStyle: TextStyle(
+      color: isSelected ? colorScheme.onPrimaryContainer : colorScheme.onSurface,
+      fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+    ),
+  );
+},
               ),
             ),
 
@@ -225,7 +234,7 @@ class _TeacherClubIssueViewState extends State<TeacherClubIssueView> {
           child: FloatingActionButton.extended(
             onPressed: _openForm,
             icon: const Icon(Icons.add_circle_outline),
-            label: const Text('Report Issue'),
+            label: Text(l10n.reportAnIssue),
           ),
         ),
       ],
@@ -248,6 +257,7 @@ class _IssueList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (viewModel.isLoadingList) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -267,7 +277,7 @@ class _IssueList extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'No issue reports found',
+              l10n.noIssueReportsFound,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -458,28 +468,36 @@ class _IssueStatusBadge extends StatelessWidget {
   final IssueStatus status;
   const _IssueStatusBadge({required this.status});
 
-  static const _config = {
-    IssueStatus.open: (Color(0xFF854F0B), Color(0xFFFAEEDA), 'Open'),
+  Map<IssueStatus, (Color, Color, String)> _config(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+
+  return {
+    IssueStatus.open: (
+      const Color(0xFF854F0B),
+      const Color(0xFFFAEEDA),
+      l10n.issueOpen
+    ),
     IssueStatus.inProgress: (
-      Color(0xFF185FA5),
-      Color(0xFFE6F1FB),
-      'In Progress'
+      const Color(0xFF185FA5),
+      const Color(0xFFE6F1FB),
+      l10n.issueInProgress
     ),
     IssueStatus.resolved: (
-      Color(0xFF3B6D11),
-      Color(0xFFEAF3DE),
-      'Resolved'
+      const Color(0xFF3B6D11),
+      const Color(0xFFEAF3DE),
+      l10n.issueResolved
     ),
     IssueStatus.dismissed: (
-      Color(0xFF5F5E5A),
-      Color(0xFFF1EFE8),
-      'Dismissed'
+      const Color(0xFF5F5E5A),
+      const Color(0xFFF1EFE8),
+      l10n.issueDismissed
     ),
   };
+}
 
   @override
   Widget build(BuildContext context) {
-    final cfg = _config[status];
+    final cfg = _config(context)[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final label = cfg?.$3 ?? status.label;

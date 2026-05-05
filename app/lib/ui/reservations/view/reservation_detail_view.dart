@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../view_model/teacher_club_reservation_view_model.dart';
 
@@ -33,24 +34,25 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
   }
 
   Future<void> _cancel() async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cancel reservation'),
+        title:  Text(l10n.cancelReservation),
         content: const Text(
           'Are you sure you want to cancel this reservation? This action cannot be undone.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Keep it'),
+            child: Text(l10n.keepIt),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Cancel reservation'),
+            child:  Text(l10n.cancelReservation),
           ),
         ],
       ),
@@ -75,6 +77,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
     final viewModel = context.watch<TeacherClubReservationViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // surface errors
     final error = viewModel.errorMessage;
@@ -93,7 +96,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
 
     if (viewModel.isLoadingDetail || viewModel.selectedReservation == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Reservation')),
+        appBar: AppBar(title:  Text(l10n.reservation)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -105,7 +108,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        title: const Text('Reservation Details'),
+        title:  Text(l10n.reservationDetails),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -114,35 +117,35 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ── Status banner ────────────────────────────────────────────
-            _StatusBanner(status: r.status, adminNote: r.adminNote),
+            _StatusBanner(status: r.status, adminNote: r.adminNote ),
             const SizedBox(height: 20),
 
             // ── Resource ─────────────────────────────────────────────────
-            _SectionTitle('Resource'),
+            _SectionTitle(l10n.resource),
             _InfoTile(
               icon: Icons.meeting_room_outlined,
-              label: 'Name',
+              label: l10n.name,
               value: r.resource.name,
             ),
             if (r.resource.location != null)
               _InfoTile(
                 icon: Icons.location_on_outlined,
-                label: 'Location',
+                label: l10n.location,
                 value: r.resource.location!,
               ),
             const SizedBox(height: 16),
 
             // ── Schedule ─────────────────────────────────────────────────
-            _SectionTitle('Schedule'),
+            _SectionTitle(l10n.schedule),
             _InfoTile(
               icon: Icons.calendar_today_outlined,
-              label: 'Date',
+              label: l10n.date,
               value: DateFormat('EEEE, dd MMMM yyyy')
                   .format(r.startTime.toLocal()),
             ),
             _InfoTile(
               icon: Icons.access_time_rounded,
-              label: 'Time',
+              label: l10n.time,
               value:
                   '${DateFormat('HH:mm').format(r.startTime.toLocal())} → '
                   '${DateFormat('HH:mm').format(r.endTime.toLocal())}',
@@ -153,23 +156,23 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
             if (r.purpose != null ||
                 r.section != null ||
                 r.club != null) ...[
-              _SectionTitle('Details'),
+              _SectionTitle(l10n.details),
               if (r.purpose != null)
                 _InfoTile(
                   icon: Icons.description_outlined,
-                  label: 'Purpose',
+                  label: l10n.purpose,
                   value: r.purpose!,
                 ),
               if (r.section != null)
                 _InfoTile(
                   icon: Icons.group_outlined,
-                  label: 'Section',
+                  label: l10n.section,
                   value: r.section!,
                 ),
               if (r.club != null)
                 _InfoTile(
                   icon: Icons.people_outline,
-                  label: 'Club',
+                  label: l10n.club,
                   value: r.club!,
                 ),
               const SizedBox(height: 16),
@@ -178,8 +181,11 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
             // ── Submitted on ─────────────────────────────────────────────
             Text(
               r.createdAt != null
-                  ? 'Submitted on ${DateFormat('dd MMM yyyy, HH:mm').format(r.createdAt!.toLocal())}'
-                  : 'Submitted on unknown date',
+                  ? l10n.submittedOn(
+      DateFormat('dd MMM yyyy, HH:mm')
+          .format(r.createdAt!.toLocal()),
+    )
+  : l10n.submittedUnknown,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.45),
               ),
@@ -206,8 +212,8 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
                       : Icon(Icons.cancel_outlined, color: colorScheme.error),
                   label: Text(
                     viewModel.isCancelling
-                        ? 'Cancelling...'
-                        : 'Cancel this reservation',
+                        ? l10n.cancelling
+                        : l10n.cancelThisReservation,
                     style: TextStyle(color: colorScheme.error),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -275,8 +281,28 @@ class _StatusBanner extends StatelessWidget {
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final icon = cfg?.$3 ?? Icons.info_outline;
-    final title = cfg?.$4 ?? status;
-    final subtitle = cfg?.$5 ?? '';
+    final l10n = AppLocalizations.of(context)!;
+
+final key = cfg?.$4 ?? status;
+final subKey = cfg?.$5 ?? '';
+
+final title = switch (key) {
+  'pending' => l10n.pendingApproval,
+  'approved' => l10n.approved,
+  'rejected' => l10n.rejected,
+  'cancelled' => l10n.cancelled,
+  'completed' => l10n.completed,
+  _ => key,
+};
+
+final subtitle = switch (subKey) {
+  'pendingSubtitle' => l10n.pendingSubtitle,
+  'approvedSubtitle' => l10n.approvedSubtitle,
+  'rejectedSubtitle' => l10n.rejectedSubtitle,
+  'cancelledSubtitle' => l10n.cancelledSubtitle,
+  'completedSubtitle' => l10n.completedSubtitle,
+  _ => '',
+};
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -310,7 +336,7 @@ class _StatusBanner extends StatelessWidget {
           if (adminNote != null && adminNote!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Admin note: $adminNote',
+              l10n.adminNoteLabel(adminNote!),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: textColor,
                     fontStyle: FontStyle.italic,

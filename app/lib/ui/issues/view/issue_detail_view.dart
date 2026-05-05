@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 import '../../../data/models/issue/issue_model.dart';
 import '../view_model/teacher_club_issue_view_model.dart';
@@ -38,7 +39,7 @@ class _IssueDetailViewState extends State<IssueDetailView> {
     final viewModel = context.watch<TeacherClubIssueViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-
+    final l10n = AppLocalizations.of(context)!;
     final error = viewModel.errorMessage;
     if (error != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -53,7 +54,7 @@ class _IssueDetailViewState extends State<IssueDetailView> {
 
     if (viewModel.isLoadingDetail || viewModel.selectedIssue == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Issue Report')),
+        appBar: AppBar(title: Text(l10n.issueDetails)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -64,7 +65,7 @@ class _IssueDetailViewState extends State<IssueDetailView> {
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        title: const Text('Issue Report'),
+        title:  Text(l10n.issueDetails),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -78,38 +79,38 @@ class _IssueDetailViewState extends State<IssueDetailView> {
 
             // ── Resource ───────────────────────────────────────────────
             if (issue.resource != null) ...[
-              _SectionTitle('Resource'),
+              _SectionTitle(l10n.resource),
               _InfoTile(
                 icon: Icons.meeting_room_outlined,
-                label: 'Name',
+                label: l10n.name,
                 value: issue.resource!.name,
               ),
               if (issue.resource!.location != null)
                 _InfoTile(
                   icon: Icons.location_on_outlined,
-                  label: 'Location',
+                  label: l10n.location,
                   value: issue.resource!.location!,
                 ),
               const SizedBox(height: 16),
             ],
 
             // ── Issue details ──────────────────────────────────────────
-            _SectionTitle('Issue Details'),
+            _SectionTitle(l10n.issueDetails),
             _InfoTile(
               icon: _issueTypeIcon(issue.type),
-              label: 'Type',
+              label: l10n.issueType,
               value: issue.type.label,
             ),
             _InfoTile(
               icon: Icons.description_outlined,
-              label: 'Description',
+              label: l10n.description,
               value: issue.description,
             ),
             const SizedBox(height: 16),
 
             // ── Photos ─────────────────────────────────────────────────
             if (issue.images.isNotEmpty) ...[
-              _SectionTitle('Attached Photos'),
+              _SectionTitle(l10n.attachedPhotos),
               const SizedBox(height: 4),
               _PhotoGallery(urls: issue.images),
               const SizedBox(height: 16),
@@ -118,7 +119,8 @@ class _IssueDetailViewState extends State<IssueDetailView> {
             // ── Submitted ──────────────────────────────────────────────
             if (issue.createdAt != null)
               Text(
-                'Submitted on ${DateFormat('dd MMM yyyy, HH:mm').format(issue.createdAt!.toLocal())}',
+                l10n.submittedOn(DateFormat('dd MMM yyyy, HH:mm')
+                    .format(issue.createdAt!.toLocal())),
                 style: textTheme.bodySmall?.copyWith(
                   color:
                       colorScheme.onSurface.withValues(alpha: 0.45),
@@ -132,6 +134,7 @@ class _IssueDetailViewState extends State<IssueDetailView> {
 }
 
 // ── Status banner ─────────────────────────────────────────────────────────────
+// ── Status banner ─────────────────────────────────────────────────────────────
 
 class _IssueStatusBanner extends StatelessWidget {
   final IssueStatus status;
@@ -142,40 +145,58 @@ class _IssueStatusBanner extends StatelessWidget {
       Color(0xFF854F0B),
       Color(0xFFFAEEDA),
       Icons.flag_outlined,
-      'Open',
-      'Your report is awaiting review.'
+      'open',
+      'yourReportIsAwaitingReview'
     ),
     IssueStatus.inProgress: (
       Color(0xFF185FA5),
       Color(0xFFE6F1FB),
       Icons.build_outlined,
-      'In Progress 🔧',
-      'Our team is working on this.'
+      'inProgress',
+      'ourTeamIsWorkingOnThis'
     ),
     IssueStatus.resolved: (
       Color(0xFF3B6D11),
       Color(0xFFEAF3DE),
       Icons.check_circle_outline_rounded,
-      'Resolved ✅',
-      'This issue has been resolved.'
+      'resolved',
+      'thisIssueHasBeenResolved'
     ),
     IssueStatus.dismissed: (
       Color(0xFF5F5E5A),
       Color(0xFFF1EFE8),
       Icons.block_rounded,
-      'Dismissed',
-      'This report was dismissed.'
+      'dismissed',
+      'thisReportWasDismissed'
     ),
   };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final cfg = _config[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final icon = cfg?.$3 ?? Icons.info_outline;
-    final title = cfg?.$4 ?? status.label;
-    final subtitle = cfg?.$5 ?? '';
+    final key = cfg?.$4 ?? 'open';
+    final subtitleKey = cfg?.$5 ?? '';
+
+    final title = switch (key) {
+      'open' => l10n.open,
+      'inProgress' => l10n.inProgress,
+      'resolved' => l10n.resolved,
+      'dismissed' => l10n.dismissed,
+      _ => key,
+    };
+
+    final subtitle = switch (subtitleKey) {
+      'yourReportIsAwaitingReview' => l10n.yourReportIsAwaitingReview,
+      'ourTeamIsWorkingOnThis' => l10n.ourTeamIsWorkingOnThis,
+      'thisIssueHasBeenResolved' => l10n.thisIssueHasBeenResolved,
+      'thisReportWasDismissed' => l10n.thisReportWasDismissed,
+      _ => '',
+    };
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -225,6 +246,7 @@ class _PhotoGallery extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: urls.length,
+        // ignore: unnecessary_underscores
         separatorBuilder: (_, __) => const SizedBox(width: 10),
         itemBuilder: (context, index) {
           return GestureDetector(
@@ -236,6 +258,8 @@ class _PhotoGallery extends StatelessWidget {
                 width: 120,
                 height: 120,
                 fit: BoxFit.cover,
+                // ignore: unnecessary_underscores
+                // ignore: unnecessary_underscores
                 errorBuilder: (_, __, ___) => Container(
                   width: 120,
                   height: 120,
@@ -313,12 +337,10 @@ class _InfoTile extends StatelessWidget {
                 Text(
                   label,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color:
-                            colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: colorScheme.onSurface.withValues(alpha: 0.5),
                       ),
                 ),
-                Text(value,
-                    style: Theme.of(context).textTheme.bodyMedium),
+                Text(value, style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),
           ),
