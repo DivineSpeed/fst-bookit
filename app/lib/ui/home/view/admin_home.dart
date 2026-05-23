@@ -76,8 +76,7 @@ class _AdminHomeState extends State<AdminHome> {
               child: _QuickActions(
                 onReservations: () =>
                     context.read<NavBarViewModel>().setIndex(3),
-                onResources: () =>
-                    context.read<NavBarViewModel>().setIndex(2),
+                onResources: () => context.read<NavBarViewModel>().setIndex(2),
                 onTypes: () => context.read<NavBarViewModel>().setIndex(1),
               ),
             ),
@@ -99,9 +98,9 @@ class _AdminHomeState extends State<AdminHome> {
                     const SizedBox(width: 10),
                     Text(
                       l10n.awaitingApproval,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     if (vm.pendingCount > 0) ...[
                       const SizedBox(width: 8),
@@ -408,15 +407,15 @@ class _StatCard extends StatelessWidget {
               Text(
                 '$value',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: valuColor,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: valuColor,
+                ),
               ),
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: valuColor.withValues(alpha: 0.7),
-                    ),
+                  color: valuColor.withValues(alpha: 0.7),
+                ),
               ),
             ],
           ),
@@ -449,10 +448,9 @@ class _QuickActions extends StatelessWidget {
         children: [
           Text(
             l10n.quickActions,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
           Row(
@@ -622,8 +620,9 @@ class _PendingCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             reservation.resource.name,
-                            style: textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -680,8 +679,9 @@ class _PendingCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          DateFormat('EEE, d MMM yyyy')
-                              .format(reservation.startTime.toLocal()),
+                          DateFormat(
+                            'EEE, d MMM yyyy',
+                          ).format(reservation.startTime.toLocal()),
                           style: textTheme.bodySmall?.copyWith(
                             color: colorScheme.onSurface.withValues(alpha: 0.6),
                           ),
@@ -709,16 +709,18 @@ class _PendingCard extends StatelessWidget {
                           Icon(
                             Icons.description_outlined,
                             size: 13,
-                            color:
-                                colorScheme.onSurface.withValues(alpha: 0.45),
+                            color: colorScheme.onSurface.withValues(
+                              alpha: 0.45,
+                            ),
                           ),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
                               reservation.purpose!,
                               style: textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: 0.55),
+                                color: colorScheme.onSurface.withValues(
+                                  alpha: 0.55,
+                                ),
                                 fontStyle: FontStyle.italic,
                               ),
                               maxLines: 1,
@@ -747,7 +749,6 @@ class _EmptyPending extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -780,8 +781,8 @@ class _EmptyPending extends StatelessWidget {
             Text(
               l10n.noPendingReservations,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: const Color(0xFF3B6D11).withValues(alpha: 0.7),
-                  ),
+                color: const Color(0xFF3B6D11).withValues(alpha: 0.7),
+              ),
             ),
             const SizedBox(height: 16),
             OutlinedButton(

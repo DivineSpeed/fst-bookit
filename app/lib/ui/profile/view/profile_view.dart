@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../language/view/language_view.dart';
+import '../../logout/view/log_out_view.dart';
 import '../view_model/profile_view_model.dart';
 
 class ProfileView extends StatefulWidget {
@@ -53,33 +55,74 @@ class _ProfileViewState extends State<ProfileView> {
       body: viewModel.isLoading && profile == null
           ? const Center(child: CircularProgressIndicator())
           : profile == null
-          ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('No profile loaded yet.'),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: () => viewModel.loadProfile(forceRefresh: true),
-                    child: const Text('Load Profile'),
-                  ),
-                ],
-              ),
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                const SizedBox(height: 12),
+                const Icon(Icons.person_outline, size: 64),
+                const SizedBox(height: 12),
+                const Text(
+                  'No profile loaded yet.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => viewModel.loadProfile(forceRefresh: true),
+                  child: const Text('Load Profile'),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    LanguageSelectorButton(),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const LogOutView(),
+              ],
             )
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                CircleAvatar(
-                  radius: 44,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(44),
-                    child: Image.network(profile.imageURL),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: 36,
+                        backgroundImage: NetworkImage(profile.imageURL),
+                        onBackgroundImageError: (_, _) {},
+                        child: profile.imageURL.trim().isEmpty
+                            ? const Icon(Icons.person, size: 32)
+                            : null,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 _ProfileTile(label: 'Name', value: profile.name),
                 _ProfileTile(label: 'Email', value: profile.email),
                 _ProfileTile(label: 'Role', value: profile.role),
+                const SizedBox(height: 12),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.language),
+                        const SizedBox(width: 12),
+                        const Expanded(child: Text('Language')),
+                        const LanguageSelectorButton(),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const LogOutView(),
               ],
             ),
     );

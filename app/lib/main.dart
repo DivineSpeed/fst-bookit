@@ -228,6 +228,7 @@ class MyApp extends StatelessWidget {
       child: Consumer<LanguageViewModel>(
         builder: (context, languageVM, _) {
           return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
             title: 'FST BookIT',
             locale: languageVM.currentLocale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,

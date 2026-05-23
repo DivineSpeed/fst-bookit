@@ -30,20 +30,30 @@ class IssueView extends StatelessWidget {
     if (error != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error)));
         context.read<IssueViewModel>().clearError();
       });
     }
 
+    Widget content;
+
     if (viewModel.isLoadingRole && viewModel.role == null) {
-      return const Center(child: CircularProgressIndicator());
+      content = const Center(child: CircularProgressIndicator());
+    } else if (viewModel.isAdmin) {
+      content = const AdminIssueView();
+    } else {
+      content = const TeacherClubIssueView();
     }
 
-    if (viewModel.isAdmin) {
-      return const AdminIssueView();
-    }
-
-    return const TeacherClubIssueView();
+    return Scaffold(
+      appBar: viewModel.isAdmin
+          ? AppBar(
+              automaticallyImplyLeading: true,
+            )
+          : null,
+      body: content,
+    );
   }
 }

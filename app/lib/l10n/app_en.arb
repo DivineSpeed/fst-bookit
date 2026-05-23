@@ -1348,8 +1348,8 @@
   "dismiss": "Dismiss",
 
   "statusOpen": "Open — Awaiting Review",
-  "statusInProgress": "In Progress 🔧",
-  "statusResolved": "Resolved ✅",
+  "statusInProgress": "In Progress",
+  "statusResolved": "Resolved",
   "statusDismissed": "Dismissed",
 
   "submittedOn": "Submitted on {date}",
@@ -1389,7 +1389,7 @@
   "approve": "Approve",
 
   "statusPending": "Awaiting approval",
-  "statusApproved": "Approved ✅",
+  "statusApproved": "Approved",
   "statusRejected": "Rejected",
   "statusCancelled": "Cancelled by user",
   "statusCompleted": "Completed",

@@ -132,7 +132,7 @@ class AdminReservationViewModel extends ChangeNotifier {
       );
 
       _updateLocalReservation(updated);
-      _successMessage = 'Reservation approved ✅';
+      _successMessage = 'Reservation approved';
       return true;
     } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');

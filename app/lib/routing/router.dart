@@ -1,3 +1,4 @@
+import 'package:fst_book_it/ui/issues/view/issue_view.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/models/resource/resource_model.dart';
@@ -145,6 +146,12 @@ final router = GoRouter(
     GoRoute(
       path: StudentsView.routeName,
       builder: (context, state) => const StudentsView(),
+    ),
+
+    ///
+    GoRoute(
+      path: IssueView.routeName,
+      builder: (context, state) => const IssueView(),
     ),
   ],
 );

@@ -58,14 +58,14 @@ class _AdminReservationViewState extends State<AdminReservationView> {
     }
   }
 
-List<(String?, String)> get _statuses => [
-  (null, AppLocalizations.of(context)!.all),
-  ('pending', AppLocalizations.of(context)!.pending),
-  ('approved', AppLocalizations.of(context)!.approved),
-  ('rejected', AppLocalizations.of(context)!.rejected),
-  ('cancelled', AppLocalizations.of(context)!.cancelled),
-  ('completed', AppLocalizations.of(context)!.completed),
-];
+  List<(String?, String)> get _statuses => [
+    (null, AppLocalizations.of(context)!.all),
+    ('pending', AppLocalizations.of(context)!.pending),
+    ('approved', AppLocalizations.of(context)!.approved),
+    ('rejected', AppLocalizations.of(context)!.rejected),
+    ('cancelled', AppLocalizations.of(context)!.cancelled),
+    ('completed', AppLocalizations.of(context)!.completed),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -122,6 +122,7 @@ List<(String?, String)> get _statuses => [
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(
                   Icons.hourglass_top_rounded,
@@ -134,7 +135,7 @@ List<(String?, String)> get _statuses => [
                   style: const TextStyle(
                     color: Color(0xFF854F0B),
                     fontWeight: FontWeight.w600,
-                    fontSize: 13,
+                    fontSize: 10,
                   ),
                 ),
               ],
@@ -196,7 +197,7 @@ List<(String?, String)> get _statuses => [
             itemBuilder: (context, index) {
               final (value, label) = _statuses[index];
               final isSelected = viewModel.selectedStatus == value;
-    
+
               return FilterChip(
                 label: Text(label),
                 selected: isSelected,
@@ -315,7 +316,7 @@ class _AdminReservationCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isPending = reservation.status == 'pending';
-    final  l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -427,7 +428,7 @@ class _AdminReservationCard extends StatelessWidget {
                     Expanded(
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.close, size: 16),
-                        label:  Text(l10n.reject),
+                        label: Text(l10n.reject),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: colorScheme.error,
                           side: BorderSide(color: colorScheme.error),
@@ -441,7 +442,7 @@ class _AdminReservationCard extends StatelessWidget {
                     Expanded(
                       child: FilledButton.icon(
                         icon: const Icon(Icons.check, size: 16),
-                        label:  Text(l10n.approve),
+                        label: Text(l10n.approve),
                         style: FilledButton.styleFrom(
                           backgroundColor: Colors.green.shade700,
                           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -498,14 +499,14 @@ class _AdminReservationCard extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child:  Text(l10n.cancel),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child:  Text(l10n.reject),
+            child: Text(l10n.reject),
           ),
         ],
       ),
@@ -514,7 +515,7 @@ class _AdminReservationCard extends StatelessWidget {
     if (confirmed != true || !context.mounted) return;
     if (noteController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-         SnackBar(content: Text(l10n.adminNoteRequired)),
+        SnackBar(content: Text(l10n.adminNoteRequired)),
       );
       return;
     }
@@ -536,51 +537,51 @@ class _StatusBadge extends StatelessWidget {
   const _StatusBadge({required this.status});
 
   Map<String, (Color, Color, String)> _config(BuildContext context) => {
-  'pending': (
-    const Color(0xFF854F0B),
-    const Color(0xFFFAEEDA),
-    AppLocalizations.of(context)!.statusPending
-  ),
-  'approved': (
-    const Color(0xFF3B6D11),
-    const Color(0xFFEAF3DE),
-    AppLocalizations.of(context)!.statusApproved
-  ),
-  'rejected': (
-    const Color(0xFFA32D2D),
-    const Color(0xFFFCEBEB),
-    AppLocalizations.of(context)!.statusRejected
-  ),
-  'cancelled': (
-    const Color(0xFF5F5E5A),
-    const Color(0xFFF1EFE8),
-    AppLocalizations.of(context)!.statusCancelled
-  ),
-  'completed': (
-    const Color(0xFF185FA5),
-    const Color(0xFFE6F1FB),
-    AppLocalizations.of(context)!.statusCompleted
-  ),
-};
+    'pending': (
+      const Color(0xFF854F0B),
+      const Color(0xFFFAEEDA),
+      AppLocalizations.of(context)!.statusPending,
+    ),
+    'approved': (
+      const Color(0xFF3B6D11),
+      const Color(0xFFEAF3DE),
+      AppLocalizations.of(context)!.statusApproved,
+    ),
+    'rejected': (
+      const Color(0xFFA32D2D),
+      const Color(0xFFFCEBEB),
+      AppLocalizations.of(context)!.statusRejected,
+    ),
+    'cancelled': (
+      const Color(0xFF5F5E5A),
+      const Color(0xFFF1EFE8),
+      AppLocalizations.of(context)!.statusCancelled,
+    ),
+    'completed': (
+      const Color(0xFF185FA5),
+      const Color(0xFFE6F1FB),
+      AppLocalizations.of(context)!.statusCompleted,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
     final cfg = _config(context)[status];
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
-    
+
     final l10n = AppLocalizations.of(context)!;
 
-final key = cfg?.$3 ?? status;
+    final key = cfg?.$3 ?? status;
 
-final label = switch (key) {
-  'pending' => l10n.pending,
-  'approved' => l10n.approved,
-  'rejected' => l10n.rejected,
-  'cancelled' => l10n.cancelled,
-  'completed' => l10n.completed,
-  _ => key,
-};
+    final label = switch (key) {
+      'pending' => l10n.pending,
+      'approved' => l10n.approved,
+      'rejected' => l10n.rejected,
+      'cancelled' => l10n.cancelled,
+      'completed' => l10n.completed,
+      _ => key,
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

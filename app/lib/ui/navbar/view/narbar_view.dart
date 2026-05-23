@@ -23,7 +23,7 @@ import '../view_model/navbar_view_model.dart';
 /// Authenticated navigation shell for the app.
 ///
 /// Role-based page sets:
-/// - Admin    : Home | Types | Resources | Reservations | Issues (5 tabs)
+/// - Admin    : Home | Types | Resources | Reservations (4 tabs)
 /// - Teacher/Club: Home | Resources | Reservations | Issues (4 tabs)
 ///
 /// The Issues tab for admins shows a badge with the count of open (unreviewed)
@@ -75,7 +75,6 @@ class _NavBarViewState extends State<NavBarView> {
             l10n.navLabelTypes,
             l10n.navLabelResources,
             l10n.navLabelReservations,
-            l10n.issues,
           ]
         : [
             l10n.navLabelHome,
@@ -90,7 +89,6 @@ class _NavBarViewState extends State<NavBarView> {
             Icons.category,
             Icons.source,
             Icons.event,
-            Icons.report_problem_outlined,
           ]
         : const [
             Icons.home,
@@ -122,9 +120,25 @@ class _NavBarViewState extends State<NavBarView> {
     return Scaffold(
       appBar: CustomAppBar(
         leading: Builder(
-          builder: (appBarContext) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () => Scaffold.of(appBarContext).openDrawer(),
+          builder: (appBarContext) => Consumer<AdminIssueViewModel>(
+            builder: (context, issueVM, _) {
+              final badgeCount = isAdmin ? issueVM.openCountBadge : 0;
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.menu),
+                    onPressed: () => Scaffold.of(appBarContext).openDrawer(),
+                  ),
+                  if (badgeCount > 0)
+                    Positioned(
+                      right: 6,
+                      top: 6,
+                      child: _Badge(count: badgeCount),
+                    ),
+                ],
+              );
+            },
           ),
         ),
         actions: [
@@ -193,13 +207,12 @@ class _NavBarViewState extends State<NavBarView> {
             return const SizedBox.shrink();
           }
 
-          // Admin: 5 pages.  Teacher/Club: 4 pages (Issues replaces History).
+          // Admin: 4 pages. Teacher/Club: 4 pages (Issues replaces History).
           final adminPages = <Widget>[
             const HomeView(),
             const TypesView(),
             const ResourcesView(),
             const ReservationView(),
-            const IssueView(),
           ];
 
           final teacherClubPages = <Widget>[
@@ -214,133 +227,152 @@ class _NavBarViewState extends State<NavBarView> {
         },
       ),
 
-      // ── Bottom nav with conditional Issues badge for admin ─────────────
-      bottomNavigationBar: Consumer<AdminIssueViewModel>(
-        builder: (context, issueVM, _) {
-          // Index of the Issues tab (admin = 4, teacher/club = 3).
-          final issuesTabIndex = isAdmin ? 4 : 3;
-          final badgeCount = isAdmin ? issueVM.openCountBadge : 0;
-
-          return BottomNavigationBar(
-            currentIndex: currentIndex,
-            onTap: viewModel.setIndex,
-            type: BottomNavigationBarType.fixed,
-            items: List.generate(navIcons.length, (i) {
-              final icon = navIcons[i];
-              final label = navLabels[i];
-
-              // Attach badge only to the Issues tab for admins.
-              if (i == issuesTabIndex && badgeCount > 0) {
-                return BottomNavigationBarItem(
-                  label: label,
-                  icon: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Icon(icon),
-                      Positioned(
-                        right: -6,
-                        top: -4,
-                        child: _Badge(count: badgeCount),
-                      ),
-                    ],
-                  ),
-                );
-              }
-
-              return BottomNavigationBarItem(
-                icon: Icon(icon),
-                label: label,
-              );
-            }),
-          );
-        },
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+        onTap: viewModel.setIndex,
+        type: BottomNavigationBarType.fixed,
+        items: List.generate(
+          navIcons.length,
+          (i) => BottomNavigationBarItem(
+            icon: Icon(navIcons[i]),
+            label: navLabels[i],
+          ),
+        ),
       ),
 
       drawer: Drawer(
         child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(16.0),
+          child: Column(
             children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(16.0),
                   children: [
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundImage: imageUrl != null
-                          ? NetworkImage(imageUrl)
-                          : null,
-                      child: imageUrl == null
-                          ? const Icon(Icons.person, size: 28)
-                          : null,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
                         children: [
-                          Text(
-                            l10n.navDrawerWelcome,
-                            style: Theme.of(context).textTheme.labelLarge!
-                                .copyWith(
-                                  color: Colors.white,
-                                ),
+                          CircleAvatar(
+                            radius: 26,
+                            backgroundImage: imageUrl != null
+                                ? NetworkImage(imageUrl)
+                                : null,
+                            child: imageUrl == null
+                                ? const Icon(Icons.person, size: 28)
+                                : null,
                           ),
-                          Text(
-                            l10n.navDrawerName(displayName),
-                            style: Theme.of(context).textTheme.titleMedium!
-                                .copyWith(
-                                  color: Colors.white,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.navDrawerWelcome,
+                                  style: Theme.of(context).textTheme.labelLarge!
+                                      .copyWith(
+                                        color: Colors.white,
+                                      ),
                                 ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            l10n.navDrawerEmail(displayEmail),
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onPrimaryContainer,
+                                Text(
+                                  l10n.navDrawerName(displayName),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium!
+                                      .copyWith(
+                                        color: Colors.white,
+                                      ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            viewModel.role?.name ?? l10n.navDrawerRoleMember,
-                            style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onPrimaryContainer,
+                                const SizedBox(height: 2),
+                                Text(
+                                  l10n.navDrawerEmail(displayEmail),
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimaryContainer,
+                                      ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  viewModel.role?.name ??
+                                      l10n.navDrawerRoleMember,
+                                  style: Theme.of(context).textTheme.labelMedium
+                                      ?.copyWith(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimaryContainer,
+                                      ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    if (viewModel.isAdmin)
+                      Center(
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.group),
+                          title: Text(l10n.navDrawerStudents),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            context.push(StudentsView.routeName);
+                          },
+                        ),
+                      ),
+                    if (viewModel.isAdmin)
+                      Center(
+                        child: Consumer<AdminIssueViewModel>(
+                          builder: (context, issueVM, _) {
+                            return ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  const Icon(Icons.report_problem_outlined),
+                                  if (issueVM.openCountBadge > 0)
+                                    Positioned(
+                                      right: -6,
+                                      top: -4,
+                                      child: _Badge(
+                                        count: issueVM.openCountBadge,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              title: Text(l10n.issues),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                context.push(IssueView.routeName);
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    if (viewModel.isAdmin) const Divider(height: 16),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              if (viewModel.isAdmin)
-                ListTile(
-                  leading: const Icon(Icons.group),
-                  title: Text(l10n.navDrawerStudents),
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    context.push(StudentsView.routeName);
-                  },
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    LanguageSelectorButton(),
+                    const SizedBox(height: 8),
+                    LogOutView(),
+                  ],
                 ),
-              if (viewModel.isAdmin) const Divider(height: 16),
-              LogOutView(),
-              const SizedBox(height: 8),
-              LanguageSelectorButton(),
+              ),
             ],
           ),
         ),
@@ -349,7 +381,7 @@ class _NavBarViewState extends State<NavBarView> {
   }
 }
 
-// ── Badge widget (shared between notification bell and bottom nav) ─────────────
+// Badge widget (shared between notification bell and bottom nav)
 
 class _Badge extends StatelessWidget {
   final int count;

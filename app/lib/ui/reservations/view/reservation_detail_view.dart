@@ -28,9 +28,9 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
     final token = await TeacherClubReservationViewModel.getToken();
     if (token == null || !mounted) return;
     await context.read<TeacherClubReservationViewModel>().loadDetail(
-          token: token,
-          id: widget.reservationId,
-        );
+      token: token,
+      id: widget.reservationId,
+    );
   }
 
   Future<void> _cancel() async {
@@ -38,7 +38,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title:  Text(l10n.cancelReservation),
+        title: Text(l10n.cancelReservation),
         content: const Text(
           'Are you sure you want to cancel this reservation? This action cannot be undone.',
         ),
@@ -52,7 +52,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child:  Text(l10n.cancelReservation),
+            child: Text(l10n.cancelReservation),
           ),
         ],
       ),
@@ -96,7 +96,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
 
     if (viewModel.isLoadingDetail || viewModel.selectedReservation == null) {
       return Scaffold(
-        appBar: AppBar(title:  Text(l10n.reservation)),
+        appBar: AppBar(title: Text(l10n.reservation)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -108,7 +108,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
         backgroundColor: colorScheme.surface,
-        title:  Text(l10n.reservationDetails),
+        title: Text(l10n.reservationDetails),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -117,7 +117,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ── Status banner ────────────────────────────────────────────
-            _StatusBanner(status: r.status, adminNote: r.adminNote ),
+            _StatusBanner(status: r.status, adminNote: r.adminNote),
             const SizedBox(height: 20),
 
             // ── Resource ─────────────────────────────────────────────────
@@ -140,8 +140,9 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
             _InfoTile(
               icon: Icons.calendar_today_outlined,
               label: l10n.date,
-              value: DateFormat('EEEE, dd MMMM yyyy')
-                  .format(r.startTime.toLocal()),
+              value: DateFormat(
+                'EEEE, dd MMMM yyyy',
+              ).format(r.startTime.toLocal()),
             ),
             _InfoTile(
               icon: Icons.access_time_rounded,
@@ -153,9 +154,7 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
             const SizedBox(height: 16),
 
             // ── Details ──────────────────────────────────────────────────
-            if (r.purpose != null ||
-                r.section != null ||
-                r.club != null) ...[
+            if (r.purpose != null || r.section != null || r.club != null) ...[
               _SectionTitle(l10n.details),
               if (r.purpose != null)
                 _InfoTile(
@@ -182,10 +181,11 @@ class _ReservationDetailViewState extends State<ReservationDetailView> {
             Text(
               r.createdAt != null
                   ? l10n.submittedOn(
-      DateFormat('dd MMM yyyy, HH:mm')
-          .format(r.createdAt!.toLocal()),
-    )
-  : l10n.submittedUnknown,
+                      DateFormat(
+                        'dd MMM yyyy, HH:mm',
+                      ).format(r.createdAt!.toLocal()),
+                    )
+                  : l10n.submittedUnknown,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.45),
               ),
@@ -243,35 +243,35 @@ class _StatusBanner extends StatelessWidget {
       Color(0xFFFAEEDA),
       Icons.hourglass_top_rounded,
       'Pending approval',
-      'Your reservation is waiting for admin approval.'
+      'Your reservation is waiting for admin approval.',
     ),
     'approved': (
       Color(0xFF3B6D11),
       Color(0xFFEAF3DE),
       Icons.check_circle_outline_rounded,
-      'Approved ✅',
-      'Your reservation has been approved.'
+      'Approved',
+      'Your reservation has been approved.',
     ),
     'rejected': (
       Color(0xFFA32D2D),
       Color(0xFFFCEBEB),
       Icons.cancel_outlined,
       'Rejected',
-      'Your reservation was rejected.'
+      'Your reservation was rejected.',
     ),
     'cancelled': (
       Color(0xFF5F5E5A),
       Color(0xFFF1EFE8),
       Icons.block_rounded,
       'Cancelled',
-      'This reservation was cancelled.'
+      'This reservation was cancelled.',
     ),
     'completed': (
       Color(0xFF185FA5),
       Color(0xFFE6F1FB),
       Icons.done_all_rounded,
       'Completed',
-      'This reservation has been completed.'
+      'This reservation has been completed.',
     ),
   };
 
@@ -283,26 +283,26 @@ class _StatusBanner extends StatelessWidget {
     final icon = cfg?.$3 ?? Icons.info_outline;
     final l10n = AppLocalizations.of(context)!;
 
-final key = cfg?.$4 ?? status;
-final subKey = cfg?.$5 ?? '';
+    final key = cfg?.$4 ?? status;
+    final subKey = cfg?.$5 ?? '';
 
-final title = switch (key) {
-  'pending' => l10n.pendingApproval,
-  'approved' => l10n.approved,
-  'rejected' => l10n.rejected,
-  'cancelled' => l10n.cancelled,
-  'completed' => l10n.completed,
-  _ => key,
-};
+    final title = switch (key) {
+      'pending' => l10n.pendingApproval,
+      'approved' => l10n.approved,
+      'rejected' => l10n.rejected,
+      'cancelled' => l10n.cancelled,
+      'completed' => l10n.completed,
+      _ => key,
+    };
 
-final subtitle = switch (subKey) {
-  'pendingSubtitle' => l10n.pendingSubtitle,
-  'approvedSubtitle' => l10n.approvedSubtitle,
-  'rejectedSubtitle' => l10n.rejectedSubtitle,
-  'cancelledSubtitle' => l10n.cancelledSubtitle,
-  'completedSubtitle' => l10n.completedSubtitle,
-  _ => '',
-};
+    final subtitle = switch (subKey) {
+      'pendingSubtitle' => l10n.pendingSubtitle,
+      'approvedSubtitle' => l10n.approvedSubtitle,
+      'rejectedSubtitle' => l10n.rejectedSubtitle,
+      'cancelledSubtitle' => l10n.cancelledSubtitle,
+      'completedSubtitle' => l10n.completedSubtitle,
+      _ => '',
+    };
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -320,9 +320,9 @@ final subtitle = switch (subKey) {
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: textColor,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  color: textColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -330,17 +330,17 @@ final subtitle = switch (subKey) {
           Text(
             subtitle,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: textColor.withValues(alpha: 0.8),
-                ),
+              color: textColor.withValues(alpha: 0.8),
+            ),
           ),
           if (adminNote != null && adminNote!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
               l10n.adminNoteLabel(adminNote!),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: textColor,
-                    fontStyle: FontStyle.italic,
-                  ),
+                color: textColor,
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ],
         ],
@@ -362,9 +362,9 @@ class _SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primary,
-            ),
+          fontWeight: FontWeight.bold,
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }

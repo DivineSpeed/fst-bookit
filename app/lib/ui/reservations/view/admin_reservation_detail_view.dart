@@ -65,14 +65,14 @@ class _AdminReservationDetailViewState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child:  Text(l10n.cancel),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Colors.green.shade700,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child:  Text(l10n.approve),
+            child: Text(l10n.approve),
           ),
         ],
       ),
@@ -101,7 +101,7 @@ class _AdminReservationDetailViewState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title:  Text(l10n.rejectReservation),
+        title: Text(l10n.rejectReservation),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,14 +126,14 @@ class _AdminReservationDetailViewState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child:  Text(l10n.cancel),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child:  Text(l10n.reject),
+            child: Text(l10n.reject),
           ),
         ],
       ),
@@ -141,9 +141,8 @@ class _AdminReservationDetailViewState
 
     if (confirmed != true || !mounted) return;
     if (noteController.text.trim().isEmpty) {
-      
       ScaffoldMessenger.of(context).showSnackBar(
-         SnackBar(
+        SnackBar(
           content: Text(l10n.adminNoteRequired),
         ),
       );
@@ -287,11 +286,12 @@ class _AdminReservationDetailViewState
             if (r.createdAt != null)
               Text(
                 r.createdAt != null
-                  ? l10n.submittedOn(
-      DateFormat('dd MMM yyyy, HH:mm')
-          .format(r.createdAt!.toLocal()),
-    )
-  : l10n.submittedUnknown,
+                    ? l10n.submittedOn(
+                        DateFormat(
+                          'dd MMM yyyy, HH:mm',
+                        ).format(r.createdAt!.toLocal()),
+                      )
+                    : l10n.submittedUnknown,
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.45),
                 ),
@@ -381,7 +381,7 @@ class _StatusBanner extends StatelessWidget {
       Color(0xFF3B6D11),
       Color(0xFFEAF3DE),
       Icons.check_circle_outline_rounded,
-      'Approved ✅',
+      'Approved',
     ),
     'rejected': (
       Color(0xFFA32D2D),
@@ -409,19 +409,19 @@ class _StatusBanner extends StatelessWidget {
     final textColor = cfg?.$1 ?? Colors.grey.shade700;
     final bgColor = cfg?.$2 ?? Colors.grey.shade100;
     final icon = cfg?.$3 ?? Icons.info_outline;
-    
+
     final l10n = AppLocalizations.of(context)!;
 
-final key = cfg?.$4 ?? 'pending';
+    final key = cfg?.$4 ?? 'pending';
 
-final title = switch (key) {
-  'pending' => l10n.statusPending,
-  'approved' => l10n.statusApproved,
-  'rejected' => l10n.statusRejected,
-  'cancelled' => l10n.statusCancelled,
-  'completed' => l10n.statusCompleted,
-  _ => key,
-};
+    final title = switch (key) {
+      'pending' => l10n.statusPending,
+      'approved' => l10n.statusApproved,
+      'rejected' => l10n.statusRejected,
+      'cancelled' => l10n.statusCancelled,
+      'completed' => l10n.statusCompleted,
+      _ => key,
+    };
 
     return Container(
       padding: const EdgeInsets.all(16),

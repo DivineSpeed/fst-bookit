@@ -1349,8 +1349,8 @@
   "dismiss": "Rejeter",
 
   "statusOpen": "Ouvert — En attente de validation",
-  "statusInProgress": "En cours 🔧",
-  "statusResolved": "Résolu ✅",
+  "statusInProgress": "En cours",
+  "statusResolved": "Résolu",
   "statusDismissed": "Rejeté",
 
   "submittedOn": "Soumis le {date}",
@@ -1391,7 +1391,7 @@
   "approve": "Approuver",
 
   "statusPending": "En attente de validation",
-  "statusApproved": "Approuvée ✅",
+  "statusApproved": "Approuvée",
   "statusRejected": "Refusée",
   "statusCancelled": "Annulée ",
   "statusCompleted": "Terminée",
