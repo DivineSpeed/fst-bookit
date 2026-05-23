@@ -31,6 +31,8 @@ class NavBarViewModel extends ChangeNotifier {
   Stream<User?> get authState => _authRepository.authState;
 
   String? get profileImageUrl => _profileRepository.currentProfile?.imageURL;
+  String? get profileName => _profileRepository.currentProfile?.name;
+  String? get profileEmail => _profileRepository.currentProfile?.email;
   bool get isProfileLoading => _isProfileLoading;
   bool get hasAttemptedInitialProfileLoad => _hasAttemptedInitialProfileLoad;
   String? get errorMessage => _errorMessage;

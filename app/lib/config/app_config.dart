@@ -69,6 +69,7 @@ class AppConfig {
   static const String authMeEndpoint = '/auth/me';
   static const String resourceTypesEndpoint = '/resource-types';
   static const String resourcesEndpoint = '/resources';
+  static const String studentsEndpoint = '/students';
 
   /// Builds a full API URI from [apiBaseUrl] and a relative endpoint path.
   static Uri apiUri(String endpoint) => Uri.parse('$apiBaseUrl$endpoint');

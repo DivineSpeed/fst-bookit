@@ -49,6 +49,7 @@ dependencies:
   cloudinary_url_gen: ^1.8.0
   http: ^1.6.0
   lottie: ^3.3.2
+  file_picker: ^8.0.0
 
 
 

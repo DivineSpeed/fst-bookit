@@ -24,6 +24,227 @@
     "@langFrench": {
         "description": "French language label in the language selection dropdown"
     },
+    "navDrawerWelcome": "Welcome,",
+    "@navDrawerWelcome": {
+        "description": "Drawer header welcome message"
+    },
+    "navDrawerName": "Name: {name}",
+    "@navDrawerName": {
+        "description": "Drawer header label with user name",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "navDrawerEmail": "Email: {email}",
+    "@navDrawerEmail": {
+        "description": "Drawer header label with user email",
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "navDrawerDefaultName": "User",
+    "@navDrawerDefaultName": {
+        "description": "Fallback name when user name is missing"
+    },
+    "navDrawerNoEmail": "no-email",
+    "@navDrawerNoEmail": {
+        "description": "Fallback email when user email is missing"
+    },
+    "navDrawerRoleMember": "Member",
+    "@navDrawerRoleMember": {
+        "description": "Fallback role label when user role is missing"
+    },
+    "navDrawerStudents": "Students",
+    "@navDrawerStudents": {
+        "description": "Drawer navigation label for students"
+    },
+    "studentsRegistryTitle": "Student Registry",
+    "@studentsRegistryTitle": {
+        "description": "Title for the students screen"
+    },
+    "studentsTabUpload": "Upload",
+    "@studentsTabUpload": {
+        "description": "Students tab label for upload"
+    },
+    "studentsTabManage": "Manage",
+    "@studentsTabManage": {
+        "description": "Students tab label for manage"
+    },
+    "studentsSearchHint": "Search by name or email...",
+    "@studentsSearchHint": {
+        "description": "Search hint for students list"
+    },
+    "studentsFilterSections": "Sections",
+    "@studentsFilterSections": {
+        "description": "Filter dropdown label for sections"
+    },
+    "studentsFilterClubs": "Clubs",
+    "@studentsFilterClubs": {
+        "description": "Filter dropdown label for clubs"
+    },
+    "studentsFilterAll": "All Students",
+    "@studentsFilterAll": {
+        "description": "Filter chip label for all students"
+    },
+    "studentsFilterLoading": "Loading...",
+    "@studentsFilterLoading": {
+        "description": "Filter chip label while loading"
+    },
+    "studentsFilterNoData": "No data",
+    "@studentsFilterNoData": {
+        "description": "Filter chip label when no filters exist"
+    },
+    "studentsDeleteStudentTitle": "Delete student",
+    "@studentsDeleteStudentTitle": {
+        "description": "Dialog title for deleting a student"
+    },
+    "studentsDeleteStudentConfirm": "Delete {name}?",
+    "@studentsDeleteStudentConfirm": {
+        "description": "Dialog confirmation body for deleting a student",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "studentsDeleteCancel": "Cancel",
+    "@studentsDeleteCancel": {
+        "description": "Cancel button label in student dialogs"
+    },
+    "studentsDeleteConfirm": "Delete",
+    "@studentsDeleteConfirm": {
+        "description": "Delete button label in student dialogs"
+    },
+    "studentsDeleteAllTitle": "Delete all students",
+    "@studentsDeleteAllTitle": {
+        "description": "Dialog title for deleting all students"
+    },
+    "studentsDeleteAllConfirm": "This action will permanently remove all students. Continue?",
+    "@studentsDeleteAllConfirm": {
+        "description": "Dialog confirmation body for deleting all students"
+    },
+    "studentsDeleteAllAction": "Delete all",
+    "@studentsDeleteAllAction": {
+        "description": "Confirm button label for deleting all students"
+    },
+    "studentsDeleteSectionTitle": "Delete section students",
+    "@studentsDeleteSectionTitle": {
+        "description": "Dialog title for deleting students by section"
+    },
+    "studentsDeleteSectionConfirm": "This action will permanently remove all students in {section}. Continue?",
+    "@studentsDeleteSectionConfirm": {
+        "description": "Dialog confirmation body for deleting students by section",
+        "placeholders": {
+            "section": {
+                "type": "String"
+            }
+        }
+    },
+    "studentsDeleteSectionAction": "Delete section",
+    "@studentsDeleteSectionAction": {
+        "description": "Confirm button label for deleting students by section"
+    },
+    "studentsDeleteAllButton": "Delete all students",
+    "@studentsDeleteAllButton": {
+        "description": "Action button label to delete all students"
+    },
+    "studentsDeleteSectionButton": "Delete section students",
+    "@studentsDeleteSectionButton": {
+        "description": "Action button label to delete section students"
+    },
+    "studentsDeleteStudentSuccess": "Student deleted successfully.",
+    "@studentsDeleteStudentSuccess": {
+        "description": "Snackbar when student deletion succeeds"
+    },
+    "studentsDeleteStudentFailed": "Failed to delete student.",
+    "@studentsDeleteStudentFailed": {
+        "description": "Fallback snackbar when student deletion fails"
+    },
+    "studentsDeleteAllSuccess": "All students deleted successfully.",
+    "@studentsDeleteAllSuccess": {
+        "description": "Snackbar when all students deletion succeeds"
+    },
+    "studentsDeleteAllFailed": "Failed to delete all students.",
+    "@studentsDeleteAllFailed": {
+        "description": "Fallback snackbar when all students deletion fails"
+    },
+    "studentsDeleteSectionSuccess": "Students in {section} deleted successfully.",
+    "@studentsDeleteSectionSuccess": {
+        "description": "Snackbar when section students deletion succeeds",
+        "placeholders": {
+            "section": {
+                "type": "String"
+            }
+        }
+    },
+    "studentsDeleteSectionFailed": "Failed to delete section students.",
+    "@studentsDeleteSectionFailed": {
+        "description": "Fallback snackbar when section students deletion fails"
+    },
+    "studentsRetry": "Retry",
+    "@studentsRetry": {
+        "description": "Retry button label in students screen"
+    },
+    "studentsEmpty": "No students found.",
+    "@studentsEmpty": {
+        "description": "Empty state text when no students exist"
+    },
+    "studentsDeleteTooltip": "Delete student",
+    "@studentsDeleteTooltip": {
+        "description": "Tooltip for delete student button"
+    },
+    "studentsUploadBulkTitle": "Bulk Operations",
+    "@studentsUploadBulkTitle": {
+        "description": "Heading for bulk operations section"
+    },
+    "studentsUploadTitle": "Upload Students Data",
+    "@studentsUploadTitle": {
+        "description": "Heading for students upload section"
+    },
+    "studentsUploadSelectCsv": "Tap to select CSV",
+    "@studentsUploadSelectCsv": {
+        "description": "Tap target label for selecting CSV"
+    },
+    "studentsUploadChange": "Change",
+    "@studentsUploadChange": {
+        "description": "Button label to change selected file"
+    },
+    "studentsUploadRemoveFileTooltip": "Remove file",
+    "@studentsUploadRemoveFileTooltip": {
+        "description": "Tooltip for removing selected CSV file"
+    },
+    "studentsUploadGuidelinesTitle": "CSV Format Guidelines",
+    "@studentsUploadGuidelinesTitle": {
+        "description": "Title for CSV guidelines section"
+    },
+    "studentsUploadGuidelinesBody": "Columns must be exactly: name, email, section, club.",
+    "@studentsUploadGuidelinesBody": {
+        "description": "CSV guidelines text for required columns"
+    },
+    "studentsUploadProcess": "Process Upload",
+    "@studentsUploadProcess": {
+        "description": "Button label for processing upload"
+    },
+    "studentsUploadDownloadSample": "Download CSV Sample",
+    "@studentsUploadDownloadSample": {
+        "description": "Button label for downloading CSV sample"
+    },
+    "studentsUploadSelectFirst": "Select a CSV file first.",
+    "@studentsUploadSelectFirst": {
+        "description": "Snackbar when user tries to upload without selecting a file"
+    },
+    "studentsUploadInvalidCsv": "Please select a valid CSV file.",
+    "@studentsUploadInvalidCsv": {
+        "description": "Snackbar when user picks a non-CSV file"
+    },
+    "studentsUploadPickerFailed": "Failed to open file picker.",
+    "@studentsUploadPickerFailed": {
+        "description": "Snackbar when file picker fails"
+    },
     "signUpAddProfilePhoto": "Add Profile Photo",
     "@signUpAddProfilePhoto": {
         "description": "Label under avatar picker in sign-up screen"

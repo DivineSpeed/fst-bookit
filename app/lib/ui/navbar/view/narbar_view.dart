@@ -1,23 +1,24 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:fst_book_it/ui/issues/view/issue_view.dart';
-import 'package:fst_book_it/ui/reservations/view/reservation_view.dart';
-import 'package:fst_book_it/ui/resources/view/resources_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../core/shared/custom_app_bar.dart';
 import '../../home/view/home_view.dart';
+import '../../issues/view/issue_view.dart';
 import '../../issues/view_model/admin_issue_view_model.dart';
 import '../../notification/view/notification_view.dart';
 import '../../notification/view_model/notification_view_model.dart';
 import '../../language/view/language_view.dart';
-import '../../types/view/types_view.dart';
-import '../view_model/navbar_view_model.dart';
 import '../../logout/view/log_out_view.dart';
 import '../../onboarding/view/onboarding_view.dart';
 import '../../profile/view/profile_view.dart';
+import '../../reservations/view/reservation_view.dart';
+import '../../resources/view/resources_view.dart';
+import '../../students/view/students_view.dart';
+import '../../types/view/types_view.dart';
+import '../view_model/navbar_view_model.dart';
 
 /// Authenticated navigation shell for the app.
 ///
@@ -49,9 +50,7 @@ class _NavBarViewState extends State<NavBarView> {
       // Load open-issue count for admin badge (no-op for non-admin token).
       final issueToken = await AdminIssueViewModel.getToken();
       if (issueToken != null && mounted) {
-        context
-            .read<AdminIssueViewModel>()
-            .loadOpenCount(token: issueToken);
+        context.read<AdminIssueViewModel>().loadOpenCount(token: issueToken);
       }
     });
   }
@@ -65,7 +64,11 @@ class _NavBarViewState extends State<NavBarView> {
 
     // ── Role-based nav config ──────────────────────────────────────────────
     final isAdmin = viewModel.isAdmin;
-
+    final displayName =
+        viewModel.profileName ??
+        viewModel.profileEmail?.split('@').first ??
+        l10n.navDrawerDefaultName;
+    final displayEmail = viewModel.profileEmail ?? l10n.navDrawerNoEmail;
     final navLabels = isAdmin
         ? [
             l10n.navLabelHome,
@@ -109,8 +112,9 @@ class _NavBarViewState extends State<NavBarView> {
     if (error != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error)));
         context.read<NavBarViewModel>().clearError();
       });
     }
@@ -135,9 +139,9 @@ class _NavBarViewState extends State<NavBarView> {
                     onPressed: () async {
                       final token = await NotificationViewModel.getToken();
                       if (token == null || !context.mounted) return;
-                      context
-                          .read<NotificationViewModel>()
-                          .loadNotifications(token: token);
+                      context.read<NotificationViewModel>().loadNotifications(
+                        token: token,
+                      );
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -166,8 +170,7 @@ class _NavBarViewState extends State<NavBarView> {
             borderRadius: BorderRadius.circular(12.0),
             child: CircleAvatar(
               radius: 16.0,
-              backgroundImage:
-                  imageUrl != null ? NetworkImage(imageUrl) : null,
+              backgroundImage: imageUrl != null ? NetworkImage(imageUrl) : null,
               child: imageUrl == null ? const Text('A') : null,
             ),
           ),
@@ -255,16 +258,90 @@ class _NavBarViewState extends State<NavBarView> {
 
       drawer: Drawer(
         child: SafeArea(
-          child: Padding(
+          child: ListView(
             padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 16,
-              children: const [
-                LogOutView(),
-                LanguageSelectorButton(),
-              ],
-            ),
+            children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 26,
+                      backgroundImage: imageUrl != null
+                          ? NetworkImage(imageUrl)
+                          : null,
+                      child: imageUrl == null
+                          ? const Icon(Icons.person, size: 28)
+                          : null,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.navDrawerWelcome,
+                            style: Theme.of(context).textTheme.labelLarge!
+                                .copyWith(
+                                  color: Colors.white,
+                                ),
+                          ),
+                          Text(
+                            l10n.navDrawerName(displayName),
+                            style: Theme.of(context).textTheme.titleMedium!
+                                .copyWith(
+                                  color: Colors.white,
+                                ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.navDrawerEmail(displayEmail),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onPrimaryContainer,
+                                ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            viewModel.role?.name ?? l10n.navDrawerRoleMember,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onPrimaryContainer,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              if (viewModel.isAdmin)
+                ListTile(
+                  leading: const Icon(Icons.group),
+                  title: Text(l10n.navDrawerStudents),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    context.push(StudentsView.routeName);
+                  },
+                ),
+              if (viewModel.isAdmin) const Divider(height: 16),
+              LogOutView(),
+              const SizedBox(height: 8),
+              LanguageSelectorButton(),
+            ],
           ),
         ),
       ),

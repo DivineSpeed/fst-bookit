@@ -27,17 +27,19 @@ class PaginationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final safeTotalPages = totalPages < 1 ? 1 : totalPages;
+    final safeCurrentPage = currentPage.clamp(1, safeTotalPages);
 
     // Calculate the 3 visible page numbers centered around currentPage
-    int start = (currentPage - 1).clamp(1, totalPages);
-    int end = (currentPage + 1).clamp(1, totalPages);
+    int start = (safeCurrentPage - 1).clamp(1, safeTotalPages);
+    int end = (safeCurrentPage + 1).clamp(1, safeTotalPages);
 
     // Ensure we always show 3 numbers when possible
-    if (end - start < 2 && totalPages >= 3) {
+    if (end - start < 2 && safeTotalPages >= 3) {
       if (start == 1) {
         end = 3;
-      } else if (end == totalPages) {
-        start = totalPages - 2;
+      } else if (end == safeTotalPages) {
+        start = safeTotalPages - 2;
       }
     }
 
@@ -46,7 +48,7 @@ class PaginationBar extends StatelessWidget {
       children: [
         // Jump to first page
         IconButton(
-          onPressed: currentPage > 1 ? () => onPageSelected(1) : null,
+          onPressed: safeCurrentPage > 1 ? () => onPageSelected(1) : null,
           icon: const Icon(Icons.first_page),
         ),
 
@@ -54,7 +56,7 @@ class PaginationBar extends StatelessWidget {
         for (int page = start; page <= end; page++)
           _PageButton(
             page: page,
-            isSelected: page == currentPage,
+            isSelected: page == safeCurrentPage,
             onTap: () => onPageSelected(page),
             textTheme: textTheme,
             colorScheme: colorScheme,
@@ -62,8 +64,8 @@ class PaginationBar extends StatelessWidget {
 
         // Jump to last page
         IconButton(
-          onPressed: currentPage < totalPages
-              ? () => onPageSelected(totalPages)
+          onPressed: safeCurrentPage < safeTotalPages
+              ? () => onPageSelected(safeTotalPages)
               : null,
           icon: const Icon(Icons.last_page),
         ),

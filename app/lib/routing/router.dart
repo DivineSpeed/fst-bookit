@@ -15,6 +15,7 @@ import '../ui/resources/view/edit_resource_view.dart';
 import '../ui/resources/view/resource_detail_view.dart';
 import '../ui/resources/view/resources_view.dart';
 import '../ui/signup/view/sign_up_view.dart';
+import '../ui/students/view/students_view.dart';
 import '../ui/types/view/add_type_view.dart';
 import '../ui/types/view/edit_type_view.dart';
 import '../ui/types/view/type_detail_view.dart';
@@ -138,6 +139,12 @@ final router = GoRouter(
     GoRoute(
       path: HistoryView.routeName,
       builder: (context, state) => const HistoryView(),
+    ),
+
+    /// Route for the students screen.
+    GoRoute(
+      path: StudentsView.routeName,
+      builder: (context, state) => const StudentsView(),
     ),
   ],
 );

@@ -15,6 +15,7 @@ import 'data/repositories/profile_repository.dart';
 import 'data/repositories/reservation_repository.dart';
 import 'data/repositories/resource_repository.dart';
 import 'data/repositories/resource_type_repository.dart';
+import 'data/repositories/student_repository.dart';
 import 'data/services/auth_service.dart';
 import 'data/services/cache_service.dart';
 import 'data/services/issue_service.dart';
@@ -24,6 +25,7 @@ import 'data/services/profile_image_service.dart';
 import 'data/services/reservation_service.dart';
 import 'data/services/resource_service.dart';
 import 'data/services/resource_type_service.dart';
+import 'data/services/student_service.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'routing/router.dart';
@@ -49,6 +51,7 @@ import 'ui/reservations/view_model/reservation_view_model.dart';
 import 'ui/reservations/view_model/teacher_club_reservation_view_model.dart';
 import 'ui/resources/view_model/resources_view_model.dart';
 import 'ui/signup/view_model/sign_up_view_model.dart';
+import 'ui/students/view_model/students_view_model.dart';
 import 'ui/types/view_model/types_view_model.dart';
 
 void main() async {
@@ -97,6 +100,7 @@ class MyApp extends StatelessWidget {
     final reservationService = ReservationService();
     final notificationService = NotificationService();
     final issueService = IssueService();
+    final studentService = StudentService(authService: authService);
 
     // ── Repositories ────────────────────────────────────────────────────────
     final authRepository = AuthRepository(
@@ -107,20 +111,22 @@ class MyApp extends StatelessWidget {
     final localeRepository = LocaleRepository(localeService: localeService);
     final profileRepository = ProfileRepository(authRepository: authRepository);
     final resourceRepository = ResourceRepository(service: resourceService);
-    final resourceTypeRepository =
-        ResourceTypeRepository(service: resourceTypeService);
-    final reservationRepository =
-        ReservationRepository(reservationService: reservationService);
-    final notificationRepository =
-        NotificationRepository(notificationService: notificationService);
+    final resourceTypeRepository = ResourceTypeRepository(
+      service: resourceTypeService,
+    );
+    final reservationRepository = ReservationRepository(
+      reservationService: reservationService,
+    );
+    final notificationRepository = NotificationRepository(
+      notificationService: notificationService,
+    );
     final issueRepository = IssueRepository(issueService: issueService);
+    final studentRepository = StudentRepository(service: studentService);
 
     return MultiProvider(
       providers: [
-
         Provider<ResourceRepository>.value(value: resourceRepository),
-Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
-
+        Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
 
         ChangeNotifierProvider<LanguageViewModel>(
           create: (_) => LanguageViewModel(repository: localeRepository),
@@ -145,20 +151,17 @@ Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
             reservationRepository: reservationRepository,
           ),
         ),
-
         // ── Issues ────────────────────────────────────────────────────────
         ChangeNotifierProvider<IssueViewModel>(
           create: (_) => IssueViewModel(profileRepository: profileRepository),
         ),
         ChangeNotifierProvider<AdminIssueViewModel>(
-          create: (_) =>
-              AdminIssueViewModel(issueRepository: issueRepository),
+          create: (_) => AdminIssueViewModel(issueRepository: issueRepository),
         ),
         ChangeNotifierProvider<TeacherClubIssueViewModel>(
           create: (_) =>
               TeacherClubIssueViewModel(issueRepository: issueRepository),
         ),
-
         // ── Other ─────────────────────────────────────────────────────────
         ChangeNotifierProvider<NotificationViewModel>(
           create: (_) => NotificationViewModel(
@@ -204,12 +207,10 @@ Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
           ),
         ),
         ChangeNotifierProvider<ProfileViewModel>(
-          create: (_) =>
-              ProfileViewModel(profileRepository: profileRepository),
+          create: (_) => ProfileViewModel(profileRepository: profileRepository),
         ),
         ChangeNotifierProvider<EmailVerifViewModel>(
-          create: (_) =>
-              EmailVerifViewModel(authRepository: authRepository),
+          create: (_) => EmailVerifViewModel(authRepository: authRepository),
         ),
         ChangeNotifierProvider<LogOutViewModel>(
           create: (_) => LogOutViewModel(authRepository: authRepository),
@@ -221,7 +222,7 @@ Provider<ResourceTypeRepository>.value(value: resourceTypeRepository),
         ),
         ChangeNotifierProvider(
           create: (_) =>
-              TypesViewModel(resourceTypeRepository: resourceTypeRepository),
+              StudentsViewModel(studentRepository: studentRepository),
         ),
       ],
       child: Consumer<LanguageViewModel>(
